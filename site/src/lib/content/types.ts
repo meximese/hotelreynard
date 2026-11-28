@@ -1,5 +1,6 @@
 import type {PortableTextBlock} from "@portabletext/types";
 import type {Image, Slug} from "@sanity/types";
+import type {PageParent} from "../../../../shared/content-routes";
 
 export interface SanityImage extends Image {
   alt?: string;
@@ -18,6 +19,7 @@ export interface SanityDocumentIdentity {
 export interface InternalLinkReference extends SanityDocumentIdentity {
   title?: string;
   slug?: Slug;
+  section?: PageParent;
 }
 
 export interface SanityLink {
@@ -56,7 +58,7 @@ export interface MenuSection {
 
 export interface Menu {
   _id: string;
-  _type?: string;
+  _type: "menu";
   title: string;
   slug: Slug;
   intro?: string;
@@ -77,7 +79,7 @@ export interface NewsletterSignup {
 
 export interface Room {
   _id: string;
-  _type?: string;
+  _type: "room";
   title: string;
   slug: Slug;
   shortDescription?: string;
@@ -91,7 +93,7 @@ export interface Room {
 
 export interface Event {
   _id: string;
-  _type?: string;
+  _type: "event";
   title: string;
   slug: Slug;
   summary?: string;
@@ -132,6 +134,7 @@ export interface PageSection {
   items?: string[];
   questions?: FaqItem[];
   rooms?: Room[];
+  artists?: Artist[];
   content?: PortableTextBlock[];
   entries?: HoursEntry[];
   limit?: number;
@@ -154,15 +157,20 @@ export interface PageHero {
   callsToAction?: SanityLink[];
 }
 
-export interface GenericPage {
+export interface ContentPage {
   _id: string;
   _type: string;
   hero?: PageHero;
   title: string;
   pageIntro?: PortableTextBlock[];
-  slug: Slug;
   sections?: PageSection[];
   seo?: SeoSettings;
+}
+
+export interface GenericPage extends ContentPage {
+  _type: "page";
+  slug: Slug;
+  section?: PageParent;
 }
 
 export interface HomePageData extends SanityDocumentIdentity {
@@ -173,10 +181,20 @@ export interface HomePageData extends SanityDocumentIdentity {
   seo?: SeoSettings;
 }
 
-export interface EventsPageData extends SanityDocumentIdentity {
-  hero?: PageHero;
-  title: string;
-  pageIntro?: PortableTextBlock[];
-  sections?: PageSection[];
-  seo?: SeoSettings;
+export interface Artist extends ContentPage {
+  _type: "artist";
+  slug: Slug;
+  summary?: string;
 }
+
+export interface Offer extends ContentPage {
+  _type: "offer";
+  slug: Slug;
+  summary?: string;
+}
+
+export interface SectionLandingPageData extends ContentPage {
+  menus?: Menu[];
+}
+
+export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;

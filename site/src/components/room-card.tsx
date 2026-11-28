@@ -8,7 +8,7 @@ import { BuiHeadline, BuiText } from "@/components/ui/typography";
 import { createSanityDataAttribute } from "@/lib/sanity/preview";
 
 export function RoomCard({ room }: { room: Room }) {
-  const href = room.slug.current ? `/rooms/${room.slug.current}` : "/stay";
+  const href = room.slug.current ? `/rooms/${room.slug.current}` : "/rooms";
   const cardAttr =
     room._id && room._type
       ? createSanityDataAttribute({ id: room._id, type: room._type, path: ["title"] })

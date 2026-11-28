@@ -11,6 +11,7 @@ export default defineType({
     defineArrayMember({type: 'imageTextBlock'}),
     defineArrayMember({type: 'quoteBlock'}),
     defineArrayMember({type: 'roomFeedBlock'}),
+    defineArrayMember({type: 'artistFeedBlock'}),
     defineArrayMember({type: 'bookingEmbedBlock'}),
     defineArrayMember({type: 'openTableEmbedBlock'}),
     defineArrayMember({type: 'newsletterSignup'}),

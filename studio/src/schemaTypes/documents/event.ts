@@ -1,5 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {defineField, defineType} from 'sanity'
+import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 
 export default defineType({
   name: 'event',
@@ -28,8 +29,8 @@ export default defineType({
       description: 'The path used for this event in the website URL.',
       type: 'slug',
       group: 'page',
-      options: {source: 'title', maxLength: 96},
-      validation: (Rule) => Rule.required(),
+      options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
+      validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
     defineField({
       name: 'eventType',
@@ -121,12 +122,13 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
+      slug: 'slug.current',
       startDateTime: 'startDateTime',
       status: 'status',
       media: 'heroImage',
     },
-    prepare({media, startDateTime, status, title}) {
-      const parts = [status, startDateTime].filter(Boolean)
+    prepare({media, slug, startDateTime, status, title}) {
+      const parts = [slug ? `/events/${slug}` : null, status, startDateTime].filter(Boolean)
 
       return {
         title: title || 'Event',

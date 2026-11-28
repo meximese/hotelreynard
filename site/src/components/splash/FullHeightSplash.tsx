@@ -6,6 +6,7 @@ import { useLenis } from "lenis/react";
 import { BookNowButton } from "@/components/book-now-button";
 import { NewsletterDialog } from "@/components/newsletter-dialog";
 import { CrestMark } from "@/components/svg/crest-mark";
+import { CrestHatched } from "@/components/svg/crest-hatched";
 import { LogoSolidMark } from "@/components/svg/logo-solid-mark";
 import { BuiHeadline, BuiText } from "@/components/ui/typography";
 import { InstagramLink } from "../instagram-link";
@@ -56,7 +57,9 @@ export function FullHeightSplash({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsHeaderVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        setIsHeaderVisible(
+          !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        );
       },
       { rootMargin: "-20px 0px 0px 0px" },
     );
@@ -94,21 +97,21 @@ export function FullHeightSplash({
         ) : null}
         <div className="splash-backdrop__center">
           <h1 className="splash-backdrop__composite">
+            <CrestHatched
+              className="splash-backdrop__crest"
+              color="var(--color-accent)"
+              aria-label="In Flumine Columbia"
+            />
             <LogoSolidMark
               className="splash-backdrop__logo"
               color="var(--color-accent)"
               aria-label="Hotel Reynard"
             />
-            <CrestMark
-              className="splash-backdrop__crest"
-              color="var(--color-accent)"
-              aria-label="In Flumine Columbia"
-            />
           </h1>
           {isRowLayout ? (
             <>
               <BuiHeadline as="h2" className="splash-backdrop__headline">
-                Rooms and Tavern
+                Rooms & Neighborhood Restaurant
               </BuiHeadline>
               <div className="splash-backdrop__detail-row">
                 <BookNowButton label="Book a Room" />

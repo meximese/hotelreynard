@@ -1,36 +1,80 @@
-import {StructureBuilder} from 'sanity/structure'
+import {BookIcon} from '@sanity/icons/Book'
+import {CalendarIcon} from '@sanity/icons/Calendar'
+import {CogIcon} from '@sanity/icons/Cog'
+import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {HomeIcon} from '@sanity/icons/Home'
+import {TagIcon} from '@sanity/icons/Tag'
+import {UserIcon} from '@sanity/icons/User'
+import type {StructureResolver} from 'sanity/structure'
+import {siteSections} from '../../shared/content-routes'
 
-const singletonTypes = [
-  {schemaType: 'siteSettings', title: 'Site Settings'},
-  {schemaType: 'homePage', title: 'Home Page'},
-  {schemaType: 'restaurantPage', title: 'Restaurant Page'},
-  {schemaType: 'eventsPage', title: 'Events Page'},
-]
+const sectionIcons = {
+  rooms: HomeIcon,
+  offers: TagIcon,
+  restaurant: BookIcon,
+  events: CalendarIcon,
+  artists: UserIcon,
+}
 
-export const deskStructure = (S: StructureBuilder) =>
+export const deskStructure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
+    .title('Website')
     .items([
       S.listItem()
-        .title('Core Pages')
-        .child(
-          S.list()
-            .title('Core Pages')
-            .items(
-              singletonTypes.map((item) =>
+        .id('home')
+        .title('Home /')
+        .icon(HomeIcon)
+        .child(S.editor().schemaType('homePage').documentId('homePage')),
+      ...siteSections.map((section) =>
+        S.listItem()
+          .id(section.id)
+          .title(`${section.title} /${section.id}`)
+          .icon(sectionIcons[section.id])
+          .child(
+            S.list()
+              .id(section.id)
+              .title(section.title)
+              .items([
                 S.listItem()
-                  .title(item.title)
+                  .id(`${section.id}-overview`)
+                  .title(`Overview /${section.id}`)
+                  .icon(sectionIcons[section.id])
+                  .child(S.editor().schemaType(section.landingType).documentId(section.landingType)),
+                S.listItem()
+                  .id(`${section.id}-children`)
+                  .title('Child pages')
+                  .icon(DocumentTextIcon)
                   .child(
-                    S.editor()
-                      .id(item.schemaType)
-                      .schemaType(item.schemaType)
-                      .documentId(item.schemaType),
+                    S.documentList()
+                      .id(`${section.id}-children`)
+                      .title(`${section.title} child pages`)
+                      .filter('_type == $detailType || (_type == "page" && section == $section)')
+                      .params({detailType: section.detailType, section: section.id})
+                      .defaultOrdering([{field: 'title', direction: 'asc'}])
+                      .initialValueTemplates([
+                        S.initialValueTemplateItem(section.detailType),
+                        S.initialValueTemplateItem(`page-${section.id}`),
+                      ]),
                   ),
-              ),
-            ),
+              ]),
+          ),
+      ),
+      S.listItem()
+        .id('root-pages')
+        .title('Other top-level pages')
+        .icon(DocumentTextIcon)
+        .child(
+          S.documentList()
+            .id('root-pages')
+            .title('Other top-level pages')
+            .schemaType('page')
+            .filter('_type == "page" && coalesce(section, "root") == "root"')
+            .initialValueTemplates([S.initialValueTemplateItem('page')]),
         ),
-      S.documentTypeListItem('room').title('Rooms'),
-      S.documentTypeListItem('menu').title('Menus'),
-      S.documentTypeListItem('event').title('Events'),
-      S.documentTypeListItem('page').title('Pages'),
+      S.divider(),
+      S.listItem()
+        .id('settings')
+        .title('Site settings')
+        .icon(CogIcon)
+        .child(S.editor().schemaType('siteSettings').documentId('siteSettings')),
     ])
