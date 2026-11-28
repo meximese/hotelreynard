@@ -5,13 +5,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { BookNowButton } from "@/components/book-now-button";
 import { NewsletterDialog } from "@/components/newsletter-dialog";
-import { CrestMark } from "@/components/svg/crest-mark";
-import { CrestHatched } from "@/components/svg/crest-hatched";
 import { LogoSolidMark } from "@/components/svg/logo-solid-mark";
 import { BuiHeadline, BuiText } from "@/components/ui/typography";
 import { InstagramLink } from "../instagram-link";
 import { OpenTableButton } from "../opentable-button";
 import { FloatingSplashHeader } from "./FloatingSplashHeader";
+import { CrestHatched } from "../svg/crest-hatched";
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(Math.max(value, min), max);
@@ -111,7 +110,7 @@ export function FullHeightSplash({
           {isRowLayout ? (
             <>
               <BuiHeadline as="h2" className="splash-backdrop__headline">
-                Rooms & Neighborhood Restaurant
+                Rooms &amp; Neighborhood Restaurant
               </BuiHeadline>
               <div className="splash-backdrop__detail-row">
                 <BookNowButton label="Book a Room" />
