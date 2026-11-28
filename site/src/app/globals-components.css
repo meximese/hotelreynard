@@ -257,15 +257,22 @@ body .mews-book-now-button:disabled {
 }
 
 .splash-backdrop__logo {
-  width: min(70vw, 18rem);
   margin-bottom: 2rem;
+  width: min(70vw, 553px);
+  /* width: 553px; */
+  /* height: 325px; */
 }
 
 .splash-backdrop__crest {
-  width: min(52vw, 14rem);
+  margin-bottom: 2rem;
+  width: min(52vw, 167px);
+  /* width: 167px; */
+  /* height: 135px; */
 }
 
 .splash-backdrop__headline {
+  text-align: center;
+  font-size: var(--type-h1);
   margin: var(--space-md) 0 var(--space-xs);
   color: var(--color-accent);
 }
@@ -933,10 +940,10 @@ body .mews-book-now-button:disabled {
     padding-inline: 1.5rem;
   }
   .splash-backdrop__logo {
-    width: min(32vw, 600px);
+    width: min(32vw, 553px);
   }
   .splash-backdrop__crest {
-    width: min(24vw, 400px);
+    width: min(24vw, 167px);
   }
   .splash-backdrop__detail-row {
     width: min(100vw - 3rem, 46rem);
