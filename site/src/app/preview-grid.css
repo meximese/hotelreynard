@@ -31,12 +31,12 @@ body:has(.preview-grid-toggle__input:checked) .preview-grid {
 .preview-grid__document {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: repeat(var(--grid-guide-columns), minmax(0, 1fr));
+  gap: var(--grid-guide-gap);
   width: min(calc(100% - 2 * var(--gutter)), var(--document-width));
   height: 100%;
   margin-inline: auto;
-  border-inline: 1px solid rgb(172 46 70 / 45%);
+  box-shadow: inset 1px 0 rgb(172 46 70 / 45%), inset -1px 0 rgb(172 46 70 / 45%);
 }
 .preview-grid__document > span {
   background: rgb(172 46 70 / 5%);
@@ -69,17 +69,11 @@ body:has(.preview-grid-toggle__input:checked) .layout-column::after {
   background: rgb(172 46 70 / 3%);
 }
 @media (max-width: 1023px) {
-  .preview-grid__document {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
   .preview-grid__document > span:nth-child(n + 9) {
     display: none;
   }
 }
 @media (max-width: 767px) {
-  .preview-grid__document {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .preview-grid__document > span:nth-child(n + 5) {
     display: none;
   }

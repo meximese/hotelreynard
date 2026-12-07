@@ -88,6 +88,9 @@ Section padding is owned by `PageSections`; the outer list has no gap. Existing
 sections default to bottom padding using the section spacing token. Columns use a
 smaller default between their sections. Unset tablet/desktop padding inherits from
 smaller screens; explicit None means zero. Column gap is controlled on the row.
+All four padding sliders are labeled 0–8, mapping to 0–2 grid-guide steps in quarter-step increments.
+A step is one guide column plus its gap, derived in CSS from the document width
+and the responsive 4/8/12-column guides.
 
 Reusable sections are ordinary Sanity documents containing one section. Insert a
 reference from a page or column. Publish the shared document to update every use.
@@ -101,8 +104,11 @@ the images.
 ### Section widths and preview guides
 
 Content width uses four page rails: Full bleed (edge to edge), Full width (viewport
-minus page gutters), Document (up to 1,000px), and Narrow (up to 42rem). Widths inside
-layout columns stay within their column. The page shell and sections share CSS grid
+minus page gutters), Document (up to 1,000px), and Narrow (up to 42rem). Blocks inside
+layout columns fill their column. Content width, image size, and block alignment are
+hidden there; CSS ignores their saved values without changing the document. Grids,
+feeds, and galleries are available outside columns. Rows control column gaps; blocks
+retain their padding and artwork controls. The page shell and sections share CSS grid
 tracks, so full bleed does not use overflowing viewport-width elements.
 
 Draft previews start with Grid guides enabled. The checkbox toggles the CSS overlay,
@@ -117,7 +123,7 @@ New image blocks fill their section by default.
 
 ### Section artwork
 
-Every section supports an ordered Decorative artwork list in its Layout tab,
+Every section supports an ordered Decorative artwork list in its Artwork tab,
 including layout rows, sections inside columns, and reusable sections. Each image
 can sit behind the section content (Background) or above it (Foreground). Layers
 are scoped to their section; later items on the same layer appear on top.

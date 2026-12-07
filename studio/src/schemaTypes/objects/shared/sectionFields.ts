@@ -1,6 +1,7 @@
 import {defineArrayMember, defineField} from 'sanity'
 import {sectionWidths} from '../../../../../shared/content-layout'
 import {SectionWidthInput} from '../../../components/SectionWidthInput'
+import {isInLayoutColumn} from './layoutFields'
 
 export const sectionFields = [
   defineField({
@@ -45,10 +46,11 @@ export const sectionFields = [
     name: 'contentWidth',
     title: 'Content width',
     description:
-      'Full bleed reaches the screen edges; Full width keeps page gutters; Document is up to 1,000px; Narrow is up to 42rem. Inside a column, widths stay within that column.',
+      'Full bleed reaches the screen edges; Full width keeps page gutters; Document is up to 1,000px; Narrow is up to 42rem. Blocks inside columns fill the column.',
     type: 'string',
     group: 'layout',
     initialValue: 'document',
+    hidden: isInLayoutColumn,
     components: {input: SectionWidthInput},
     options: {
       list: [...sectionWidths],

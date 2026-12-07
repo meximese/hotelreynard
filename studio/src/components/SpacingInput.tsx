@@ -1,6 +1,11 @@
 import {useState} from 'react'
 import {set, setIfMissing, unset, type ObjectInputProps} from 'sanity'
-import {spacingOptions, type SectionSpacing} from '../../../shared/content-layout'
+import {
+  gridSpacingOptions,
+  sectionSpacingOptions,
+  spacingOptions,
+  type SectionSpacing,
+} from '../../../shared/content-layout'
 
 const breakpoints = [
   {key: 'base', title: 'Mobile / base'},
@@ -45,8 +50,7 @@ export function SpacingInput({
         ))}
       </div>
       <p style={{fontSize: 12}}>
-        Padding inside this section. Unset overrides inherit from smaller screens. Reset restores
-        the website defaults.
+        Each position adds a quarter grid-guide step. Unset overrides inherit from smaller screens.
       </p>
       <div
         style={{
@@ -57,44 +61,67 @@ export function SpacingInput({
           border: '1px dashed var(--card-border-color)',
         }}
       >
-        {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
-          <label
-            key={side}
-            style={{
-              gridArea: positions[side],
-              display: 'grid',
-              gap: 6,
-              fontSize: 12,
-              textAlign: 'center',
-              textTransform: 'capitalize',
-            }}
-          >
-            {side}
-            <select
-              disabled={readOnly}
-              value={value?.[breakpoint]?.[side] || ''}
-              style={{font: 'inherit', padding: 6, width: '100%', minWidth: 0}}
-              onChange={(event) =>
-                onChange(
-                  event.target.value
-                    ? [
-                        setIfMissing({_type: 'sectionSpacing'}),
-                        setIfMissing({}, [breakpoint]),
-                        set(event.target.value, [breakpoint, side]),
-                      ]
-                    : unset([breakpoint, side]),
-                )
-              }
+        {(['top', 'right', 'bottom', 'left'] as const).map((side) => {
+          const saved = value?.[breakpoint]?.[side]
+          const selectedIndex = gridSpacingOptions.findIndex((option) => option.value === saved)
+          const defaultLabel = breakpoint === 'base' ? 'Default' : 'Inherit'
+          const savedLabel = [...spacingOptions, ...sectionSpacingOptions].find(
+            (option) => option.value === saved,
+          )?.title
+          const stepLabel =
+            selectedIndex >= 0
+              ? `${selectedIndex} of 8`
+              : saved
+                ? `Saved: ${savedLabel || saved}`
+                : defaultLabel
+          return (
+            <label
+              key={side}
+              style={{
+                gridArea: positions[side],
+                display: 'grid',
+                gap: 6,
+                fontSize: 12,
+                textAlign: 'center',
+                textTransform: 'capitalize',
+              }}
             >
-              <option value="">{breakpoint === 'base' ? 'Website default' : 'Inherit'}</option>
-              {spacingOptions.map(({title, value: token}) => (
-                <option key={token} value={token}>
-                  {title}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
+              {side}
+              <input
+                type="range"
+                aria-label={`${side} padding`}
+                aria-valuetext={stepLabel}
+                min={0}
+                max={8}
+                step={1}
+                value={selectedIndex >= 0 ? selectedIndex : 0}
+                disabled={readOnly}
+                style={{width: '100%', minWidth: 0, margin: 0}}
+                onChange={(event) => {
+                  const option = gridSpacingOptions[Number(event.target.value)]
+                  onChange([
+                    setIfMissing({_type: 'sectionSpacing'}),
+                    setIfMissing({}, [breakpoint]),
+                    set(option.value, [breakpoint, side]),
+                  ])
+                }}
+              />
+              <span style={{display: 'flex', justifyContent: 'space-between'}} aria-hidden="true">
+                {gridSpacingOptions.map((option, index) => (
+                  <span key={option.value}>{index}</span>
+                ))}
+              </span>
+              <button
+                type="button"
+                disabled={readOnly || !saved}
+                aria-label={`${side}: ${defaultLabel.toLowerCase()}`}
+                onClick={() => onChange(unset([breakpoint, side]))}
+              >
+                {defaultLabel}
+              </button>
+            </label>
+          )
+        })}
         <span style={{gridArea: '2 / 2', alignSelf: 'center', textAlign: 'center', fontSize: 12}}>
           Content
         </span>

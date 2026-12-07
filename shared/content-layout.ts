@@ -36,9 +36,38 @@ export const spacingOptions = [
 ] as const;
 
 export type SpacingToken = (typeof spacingOptions)[number]["value"];
+
+export const sectionSpacingOptions = [
+  { title: "None", value: "none", gutters: 0 },
+  { title: "Gutter", value: "gutter", gutters: 1 },
+  { title: "Double gutter", value: "gutter2", gutters: 2 },
+  { title: "Section", value: "gutter4", gutters: 4 },
+] as const;
+
+export const gridSpacingOptions = [
+  { value: "grid0", steps: 0 },
+  { value: "grid025", steps: 0.25 },
+  { value: "grid05", steps: 0.5 },
+  { value: "grid075", steps: 0.75 },
+  { value: "grid1", steps: 1 },
+  { value: "grid125", steps: 1.25 },
+  { value: "grid15", steps: 1.5 },
+  { value: "grid175", steps: 1.75 },
+  { value: "grid2", steps: 2 },
+] as const;
+
+export type SectionSpacingToken =
+  | SpacingToken
+  | (typeof sectionSpacingOptions)[number]["value"]
+  | (typeof gridSpacingOptions)[number]["value"]
+  // Preserve already-saved values from the previous slider range.
+  | "grid25"
+  | "grid3"
+  | "grid35"
+  | "grid4";
 export type RowLayout = (typeof rowLayouts)[number]["value"];
 export type SpacingSides = Partial<
-  Record<"top" | "right" | "bottom" | "left", SpacingToken>
+  Record<"top" | "right" | "bottom" | "left", SectionSpacingToken>
 >;
 export interface SectionSpacing {
   base?: SpacingSides;
@@ -46,7 +75,7 @@ export interface SectionSpacing {
   desktop?: SpacingSides;
 }
 
-export const spacingValues: Record<SpacingToken, string> = {
+export const spacingValues: Record<SectionSpacingToken, string> = {
   none: "0",
   xs: "var(--space-xs)",
   sm: "var(--space-sm)",
@@ -55,4 +84,20 @@ export const spacingValues: Record<SpacingToken, string> = {
   xl: "var(--space-xl)",
   "2xl": "var(--space-2xl)",
   section: "var(--section-space)",
+  gutter: "var(--gutter)",
+  gutter2: "calc(var(--gutter) * 2)",
+  gutter4: "calc(var(--gutter) * 4)",
+  grid0: "0",
+  grid025: "calc(var(--grid-guide-step) * 0.25)",
+  grid05: "calc(var(--grid-guide-step) * 0.5)",
+  grid075: "calc(var(--grid-guide-step) * 0.75)",
+  grid1: "var(--grid-guide-step)",
+  grid125: "calc(var(--grid-guide-step) * 1.25)",
+  grid15: "calc(var(--grid-guide-step) * 1.5)",
+  grid175: "calc(var(--grid-guide-step) * 1.75)",
+  grid2: "calc(var(--grid-guide-step) * 2)",
+  grid25: "calc(var(--grid-guide-step) * 2.5)",
+  grid3: "calc(var(--grid-guide-step) * 3)",
+  grid35: "calc(var(--grid-guide-step) * 3.5)",
+  grid4: "calc(var(--grid-guide-step) * 4)",
 };

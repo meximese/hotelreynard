@@ -4,7 +4,7 @@ import {rowLayouts, spacingOptions} from '../../../../shared/content-layout'
 import {VisualOptionsInput} from '../../components/VisualOptionsInput'
 import {ColumnsInput} from '../../components/ColumnsInput'
 import {sectionFields} from './shared/sectionFields'
-import {sectionMembers, reusableSectionMember, sectionInsertMenu} from './shared/sectionMembers'
+import {columnSectionMembers, reusableSectionMember, sectionInsertMenu} from './shared/sectionMembers'
 import {sectionGroups} from './shared/sectionGroups'
 
 export default defineType({
@@ -69,10 +69,10 @@ export default defineType({
             defineField({
               name: 'content',
               title: 'Content',
-              description: 'Add sections to this column. Layout rows cannot be nested.',
+              description: 'Add blocks that fill this column. Grids, feeds, and galleries belong outside layout rows.',
               type: 'array',
-              of: [...sectionMembers, reusableSectionMember],
-              options: {insertMenu: sectionInsertMenu},
+              of: [...columnSectionMembers, reusableSectionMember],
+              options: {insertMenu: {filter: true, views: sectionInsertMenu.views}},
             }),
           ],
           preview: {

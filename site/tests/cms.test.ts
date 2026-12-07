@@ -378,17 +378,32 @@ test("GROQ resolves reusable sections and links at both page and column levels",
 test("spacing preserves explicit zero and emits only recognized design tokens", () => {
   assert.deepEqual(
     sectionSpacingStyle({
-      base: { bottom: "none" },
-      tablet: { top: "lg" },
-      desktop: { right: "section" },
+      base: { bottom: "none", left: "gutter" },
+      tablet: { top: "lg", bottom: "gutter2" },
+      desktop: { right: "section", bottom: "gutter4" },
     }),
     {
       "--section-bottom-base": "0",
+      "--section-left-base": "var(--gutter)",
       "--section-top-tablet": "var(--space-lg)",
+      "--section-bottom-tablet": "calc(var(--gutter) * 2)",
       "--section-right-desktop": "var(--section-space)",
+      "--section-bottom-desktop": "calc(var(--gutter) * 4)",
     },
   );
   assert.deepEqual(sectionSpacingStyle({ base: { top: "bad" as never } }), {});
+  assert.deepEqual(
+    sectionSpacingStyle({
+      base: { left: "grid0", right: "grid05" },
+      desktop: { left: "grid1", right: "grid2" },
+    }),
+    {
+      "--section-left-base": "0",
+      "--section-right-base": "calc(var(--grid-guide-step) * 0.5)",
+      "--section-left-desktop": "var(--grid-guide-step)",
+      "--section-right-desktop": "calc(var(--grid-guide-step) * 2)",
+    },
+  );
 });
 
 test("redirects collapse chains, preserve temporary status, and reject cycles and unsafe addresses", () => {
