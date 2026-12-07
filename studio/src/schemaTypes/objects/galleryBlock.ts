@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
+import {imageFields} from './shared/imageFields'
+import {blockAlignField} from './shared/layoutFields'
 
 export default defineType({
   name: 'galleryBlock',
@@ -17,6 +19,7 @@ export default defineType({
         layout: 'radio',
         list: [
           {title: 'Grid', value: 'grid'},
+          {title: 'Image repeater', value: 'repeater'},
           {title: 'Vertical', value: 'vertical'},
           {title: 'Custom', value: 'custom'},
           {title: 'Sticky scroll', value: 'stickyScroll'},
@@ -24,6 +27,11 @@ export default defineType({
       },
       validation: (Rule) => Rule.required(),
       group: 'layout',
+    }),
+    defineField({
+      ...blockAlignField,
+      group: 'layout',
+      hidden: ({parent}) => parent?.displayMode !== 'repeater',
     }),
     defineField({
       name: 'eyebrow',
@@ -59,19 +67,29 @@ export default defineType({
     defineField({
       name: 'images',
       title: 'Images',
-      description: 'Add the images for this gallery here.',
+      description: 'Add the images for this gallery here. Image repeaters use one or two images.',
       type: 'array',
       of: [
         defineArrayMember({
           type: 'image',
           options: {hotspot: true},
           fields: [
-            {
-              name: 'alt',
-              title: 'Alternative text',
-              description: 'Describe the image for accessibility and screen readers.',
+            ...imageFields,
+            defineField({
+              name: 'size',
+              title: 'Repeater size',
+              description:
+                'Used by image repeaters. Choose each image size independently; two big images share the row equally.',
               type: 'string',
-            },
+              initialValue: 'big',
+              options: {
+                layout: 'radio',
+                list: [
+                  {title: 'Big', value: 'big'},
+                  {title: 'Small', value: 'small'},
+                ],
+              },
+            }),
             {
               name: 'fullWidth',
               title: 'Full width / wide',
@@ -100,6 +118,14 @@ export default defineType({
           ],
         }),
       ],
+      validation: (Rule) =>
+        Rule.custom((images, context) => {
+          const parent = context.parent as {displayMode?: string} | undefined
+          if (parent?.displayMode !== 'repeater') return true
+          return images && images.length >= 1 && images.length <= 2
+            ? true
+            : 'Image repeaters need one or two images.'
+        }),
       group: 'content',
     }),
     defineField({
@@ -118,6 +144,7 @@ export default defineType({
     prepare({title, displayMode, media}) {
       const modeLabels: Record<string, string> = {
         grid: 'Grid',
+        repeater: 'Image repeater',
         vertical: 'Vertical',
         custom: 'Custom',
         stickyScroll: 'Sticky scroll',

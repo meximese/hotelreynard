@@ -1,25 +1,21 @@
-import { SanityImageView } from "@/components/sanity-image";
+import { ImageFigure } from "@/components/image-figure";
 import { BuiText } from "@/components/ui/typography";
 import type { PageSection } from "@/lib/content/types";
 
-export function ImageBlockSection({
-  section,
-}: {
-  section: PageSection;
-}) {
+export function ImageBlockSection({ section }: { section: PageSection }) {
   return (
-    <>
-      {section.media ? (
-        <SanityImageView
-          image={section.media}
-          alt={section.media.alt || section.title}
-          width={1400}
-          height={1000}
-          sizes="100vw"
-          className="feature-image"
-        />
-      ) : null}
-      {section.body ? <BuiText>{section.body}</BuiText> : null}
-    </>
+    <div
+      className="image-block"
+      data-align={section.blockAlign || "center"}
+      data-width={section.imageWidth || "full"}
+    >
+      <ImageFigure
+        image={section.media}
+        alt={section.title}
+        className="image-block__figure"
+        sizes="(max-width: 767px) 100vw, 1000px"
+      />
+      {section.body ? <BuiText className="image-block__copy">{section.body}</BuiText> : null}
+    </div>
   );
 }

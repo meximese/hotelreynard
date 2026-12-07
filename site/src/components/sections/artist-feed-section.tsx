@@ -1,4 +1,5 @@
 import { ArtistCard } from "@/components/artist-card";
+import { CardGrid } from "@/components/card-grid";
 import { BuiText } from "@/components/ui/typography";
 import type { PageSection } from "@/lib/content/types";
 
@@ -10,11 +11,11 @@ export function ArtistFeedSection({ section }: { section: PageSection }) {
   return (
     <>
       {section.body ? <BuiText className="lede">{section.body}</BuiText> : null}
-      <div className="card-grid">
+      <CardGrid>
         {section.artists.map((artist) => (
           <ArtistCard key={artist._id} artist={artist} />
         ))}
-      </div>
+      </CardGrid>
     </>
   );
 }

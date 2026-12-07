@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {sectionGroupsWithMedia} from './shared/sectionGroups'
+import {blockAlignField} from './shared/layoutFields'
 
 export default defineType({
   name: 'imageBlock',
@@ -8,6 +9,23 @@ export default defineType({
   type: 'object',
   groups: sectionGroupsWithMedia,
   fields: [
+    {...blockAlignField, initialValue: 'center', group: 'layout'},
+    defineField({
+      name: 'imageWidth',
+      title: 'Image width',
+      description: 'Choose how much of the section width the image occupies.',
+      type: 'string',
+      initialValue: 'wide',
+      options: {
+        list: [
+          {title: 'Small — 25%', value: 'small'},
+          {title: 'Big — 50%', value: 'big'},
+          {title: 'Wide — 75%', value: 'wide'},
+          {title: 'Full — 100%', value: 'full'},
+        ],
+      },
+      group: 'layout',
+    }),
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',

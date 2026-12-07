@@ -4,9 +4,13 @@ import type {PageParent} from "../../../../shared/content-routes";
 
 export interface SanityImage extends Image {
   alt?: string;
+  caption?: string;
+  credit?: string;
 }
 
 export interface GalleryImage extends SanityImage {
+  _key?: string;
+  size?: "big" | "small";
   fullWidth?: boolean;
   layout?: "center" | "wide" | "half";
 }
@@ -116,6 +120,14 @@ export interface FaqItem {
   answer?: PortableTextBlock[];
 }
 
+export interface ImageGridCard {
+  _key?: string;
+  title?: string;
+  body?: string;
+  media?: SanityImage;
+  callsToAction?: SanityLink[];
+}
+
 export interface PageSection {
   _key?: string;
   _type: string;
@@ -125,12 +137,16 @@ export interface PageSection {
   quote?: string;
   attribution?: string;
   layout?: "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
-  displayMode?: "grid" | "vertical" | "custom" | "stickyScroll";
+  displayMode?: "grid" | "vertical" | "custom" | "stickyScroll" | "repeater";
+  blockAlign?: "left" | "center" | "right";
+  verticalAlign?: "top" | "center" | "bottom";
+  imageWidth?: "small" | "big" | "wide" | "full";
   textAlign?: "left" | "center" | "right";
   showGalleryHeader?: boolean;
   showGalleryProgress?: boolean;
   media?: SanityImage;
   images?: GalleryImage[];
+  cards?: ImageGridCard[];
   items?: string[];
   questions?: FaqItem[];
   rooms?: Room[];

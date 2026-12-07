@@ -24,6 +24,7 @@ import faqItem from './objects/faqItem'
 import galleryBlock from './objects/galleryBlock'
 import heroBlock from './objects/heroBlock'
 import imageBlock from './objects/imageBlock'
+import imageGridBlock from './objects/imageGridBlock'
 import imageTextBlock from './objects/imageTextBlock'
 import inquiryBlock from './objects/inquiryBlock'
 import link from './objects/link'
@@ -87,6 +88,7 @@ export const schemaTypes = [
   heroBlock,
   galleryBlock,
   imageBlock,
+  imageGridBlock,
   imageTextBlock,
   quoteBlock,
   roomFeedBlock,

@@ -26,14 +26,14 @@ const pageSectionsProjection = groq`
   "sections": sections[]{
     ...,
     _type == "artistFeedBlock" => {
-      "artists": artists[]->{
+      "artists": (artists[]->{
         _id,
         _type,
         title,
         slug,
         summary,
         hero{media}
-      }[defined(slug.current)]
+      })[defined(slug.current)]
     },
     _type == "roomFeedBlock" => {
       ...,
@@ -68,6 +68,12 @@ const pageSectionsProjection = groq`
     _type == "imageTextBlock" => {
       ...,
       "callsToAction": callsToAction[]${linkProjection}
+    },
+    _type == "imageGridBlock" => {
+      cards[]{
+        ...,
+        "callsToAction": callsToAction[]${linkProjection}
+      }
     },
     _type == "inquiryBlock" => {
       ...,

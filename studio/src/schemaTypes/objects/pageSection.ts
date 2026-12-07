@@ -9,6 +9,7 @@ export default defineType({
     defineArrayMember({type: 'galleryBlock'}),
     defineArrayMember({type: 'imageBlock'}),
     defineArrayMember({type: 'imageTextBlock'}),
+    defineArrayMember({type: 'imageGridBlock'}),
     defineArrayMember({type: 'quoteBlock'}),
     defineArrayMember({type: 'roomFeedBlock'}),
     defineArrayMember({type: 'artistFeedBlock'}),

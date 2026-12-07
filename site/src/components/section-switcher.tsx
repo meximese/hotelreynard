@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { PrivateEventsInquiry } from "@/components/private-events-inquiry";
 import { SectionBody } from "@/components/section-body";
 import { BookingEmbedBlockSection } from "@/components/sections/booking-embed-block-section";
@@ -6,6 +7,7 @@ import { FaqBlockSection } from "@/components/sections/faq-block-section";
 import { GalleryBlockSection } from "@/components/sections/gallery-block-section";
 import { ImageBlockSection } from "@/components/sections/image-block-section";
 import { ImageTextBlockSection } from "@/components/sections/image-text-block-section";
+import { ImageGridBlockSection } from "@/components/sections/image-grid-block-section";
 import { NewsletterSignupSection } from "@/components/sections/newsletter-signup-section";
 import { OpenTableEmbedBlockSection } from "@/components/sections/open-table-embed-block-section";
 import { QuoteBlockSection } from "@/components/sections/quote-block-section";
@@ -33,9 +35,11 @@ export function sectionHasHeader(section: PageSection) {
 export function SectionSwitcher({
   section,
   upcomingEvents = [],
+  header,
 }: {
   section: PageSection;
   upcomingEvents?: Event[];
+  header?: ReactNode;
 }) {
   const textAlignClass = getSectionTextAlignClass(section.textAlign);
 
@@ -45,7 +49,7 @@ export function SectionSwitcher({
 
   if (section._type === "imageBlock") {
     return (
-      <SectionBody alignClassName={textAlignClass} stack>
+      <SectionBody alignClassName={textAlignClass} className="section__content--wide">
         <ImageBlockSection section={section} />
       </SectionBody>
     );
@@ -53,8 +57,16 @@ export function SectionSwitcher({
 
   if (section._type === "imageTextBlock") {
     return (
-      <SectionBody alignClassName={textAlignClass}>
-        <ImageTextBlockSection section={section} textAlignClass={textAlignClass} />
+      <SectionBody className="section__content--wide">
+        <ImageTextBlockSection section={section} textAlignClass={textAlignClass} header={header} />
+      </SectionBody>
+    );
+  }
+
+  if (section._type === "imageGridBlock") {
+    return (
+      <SectionBody className="section__content--wide">
+        <ImageGridBlockSection section={section} />
       </SectionBody>
     );
   }
