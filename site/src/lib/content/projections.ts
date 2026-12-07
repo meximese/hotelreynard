@@ -24,6 +24,11 @@ const sectionSourceProjection = groq`
     "_sourceKey": select(_type == "reference" => @->.sections[0]._key)
 `;
 
+const artworkPlacementProjection = groq`
+  ...,
+  image{asset->{url, metadata{dimensions{width, height}}}}
+`;
+
 const sectionContentProjection = groq`    ...,
     _type == "artistFeedBlock" => {
       "artists": (artists[]->{
@@ -89,7 +94,13 @@ const sectionContentProjection = groq`    ...,
       "successRedirect": successRedirect${linkProjection}
     },
     // sectionBody is plain text; older documents may still contain Portable Text.
-    "body": coalesce(string(body), pt::text(body))
+    "body": coalesce(string(body), pt::text(body)),
+    artwork[]{
+      ...,
+      mobile{${artworkPlacementProjection}},
+      tablet{${artworkPlacementProjection}},
+      desktop{${artworkPlacementProjection}}
+    }
 `;
 
 export const pageSectionsProjection = groq`

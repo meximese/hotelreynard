@@ -1,8 +1,27 @@
-import {defineField} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
 import {sectionWidths} from '../../../../../shared/content-layout'
 import {SectionWidthInput} from '../../../components/SectionWidthInput'
 
 export const sectionFields = [
+  defineField({
+    name: 'artwork',
+    title: 'Decorative artwork',
+    description:
+      'Add responsive backgrounds, badges, or stickers. Artwork is positioned over this section without adding to its height. Later items appear above earlier items on the same layer.',
+    type: 'array',
+    group: 'layout',
+    of: [defineArrayMember({type: 'sectionArtwork'})],
+  }),
+  defineField({
+    name: 'clipArtwork',
+    title: 'Clip artwork to section edges',
+    description:
+      'Turn off to let artwork extend past the section edges. Clipping is on by default.',
+    type: 'boolean',
+    group: 'layout',
+    initialValue: true,
+    hidden: ({parent}) => !parent?.artwork?.length,
+  }),
   defineField({
     name: 'hidden',
     title: 'Hide section',

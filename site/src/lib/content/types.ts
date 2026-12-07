@@ -7,6 +7,7 @@ import type {
 import type { PortableTextBlock } from "@portabletext/types";
 import type { Image, Slug } from "@sanity/types";
 import type { PageParent } from "../../../../shared/content-routes";
+import type { SectionArtworkLayer } from "../../../../shared/section-artwork";
 
 export interface SanityImage extends Image {
   alt?: string;
@@ -146,6 +147,8 @@ export interface LayoutColumn {
 }
 
 export interface PageSection {
+  artwork?: SectionArtworkLayer[];
+  clipArtwork?: boolean;
   hidden?: boolean;
   anchor?: string;
   contentWidth?: SectionWidth | "default";

@@ -115,6 +115,26 @@ staggered large/small image compositions; use a Layout row and image blocks for 
 arranged columns. Image controls appear only for the gallery modes that use them.
 New image blocks fill their section by default.
 
+### Section artwork
+
+Every section supports an ordered Decorative artwork list in its Layout tab,
+including layout rows, sections inside columns, and reusable sections. Each image
+can sit behind the section content (Background) or above it (Foreground). Layers
+are scoped to their section; later items on the same layer appear on top.
+
+Mobile / base sets the image, anchor, percentage width, pixel offsets, rotation,
+and visibility. Tablet (768px+) and Desktop (1024px+) inherit unset values from
+smaller screens, including the image. If only a larger-screen image is supplied,
+it also serves as the base image. Explicit zero and false values override inherited
+settings. Transparent PNGs retain their proportions and alpha; CDN resizing never
+crops the artwork itself.
+
+Artwork is absolutely positioned and does not add section height. Use section
+spacing when more room is needed. Artwork clips to section edges by default;
+turn off Clip artwork to section edges to let badges hang outside. These layers
+are decorative, hidden from screen readers, and do not intercept clicks or text
+selection. Use ordinary content images for information guests need to read.
+
 ## Search and structured data
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example,

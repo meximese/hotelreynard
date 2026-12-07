@@ -7,6 +7,12 @@ import { ImageTextBlockSection } from "../src/components/sections/image-text-blo
 import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
 import { PreviewGrid } from "../src/components/preview-grid";
+import { SectionArtwork } from "../src/components/section-artwork";
+import {
+  artworkImageUrl,
+  artworkPlacementStyle,
+  resolveArtworkPlacements,
+} from "../src/lib/content/section-artwork";
 import { resolveSectionWidth } from "../../shared/content-layout";
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
 import {
@@ -28,6 +34,123 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("artwork inherits responsive settings and preserves explicit zero and false overrides", () => {
+  const image = {
+    asset: {
+      url: "https://cdn.sanity.io/images/project/dataset/sticker-200x200.png",
+    },
+  };
+  const tabletImage = {
+    asset: {
+      url: "https://cdn.sanity.io/images/project/dataset/tablet-200x300.png",
+    },
+  };
+  const placements = resolveArtworkPlacements({
+    mobile: {
+      image,
+      width: 30,
+      offsetX: 15,
+      rotation: -12,
+      position: "topRight",
+      hidden: true,
+    },
+    tablet: { image: tabletImage, width: 20 },
+    desktop: { offsetX: 0, rotation: 0, hidden: false },
+  });
+  assert.equal(placements.mobile.image?.asset?.url, image.asset.url);
+  assert.equal(placements.desktop.image?.asset?.url, tabletImage.asset.url);
+  assert.equal(placements.desktop.width, 20);
+  assert.equal(placements.desktop.position, "topRight");
+  assert.equal(placements.desktop.offsetX, 0);
+  assert.equal(placements.desktop.hidden, false);
+  const style = artworkPlacementStyle(placements) as Record<string, string>;
+  assert.equal(style["--artwork-rotation-desktop"], "0deg");
+  assert.equal(style["--artwork-display-mobile"], "none");
+  assert.equal(style["--artwork-display-desktop"], "block");
+  assert.equal(style["--artwork-tx-mobile"], "-100%");
+  assert.equal(style["--artwork-width-tablet"], "20%");
+  assert.equal(
+    resolveArtworkPlacements({ desktop: { image } }).mobile.image?.asset?.url,
+    image.asset.url,
+  );
+  assert.match(artworkImageUrl(image, 768) || "", /fit=max&auto=format$/);
+});
+
+test("section artwork resolves image assets in sections, columns, and reusable references", async () => {
+  const section = {
+    _key: "copy",
+    _type: "richTextBlock",
+    artwork: [
+      {
+        _key: "badge",
+        layer: "foreground",
+        desktop: {
+          image: {
+            _type: "image",
+            asset: { _type: "reference", _ref: "image-sticker" },
+          },
+        },
+      },
+    ],
+  };
+  const dataset = [
+    {
+      _id: "image-sticker",
+      _type: "sanity.imageAsset",
+      url: "https://cdn.sanity.io/images/project/dataset/sticker-200x200.png",
+      metadata: { dimensions: { width: 200, height: 200 } },
+    },
+    { _id: "shared", _type: "reusableSection", sections: [section] },
+    {
+      _id: "page",
+      sections: [
+        section,
+        { _type: "reference", _ref: "shared", _key: "reuse" },
+        {
+          _type: "layoutRow",
+          columns: [
+            {
+              content: [{ _type: "reference", _ref: "shared", _key: "nested" }],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const result = await (
+    await evaluate(parse(`*[_id == "page"][0]{${pageSectionsProjection}}`), {
+      dataset,
+    })
+  ).get();
+  for (const item of [
+    result.sections[0],
+    result.sections[1],
+    result.sections[2].columns[0].content[0],
+  ]) {
+    assert.equal(
+      item.artwork[0].desktop.image.asset.metadata.dimensions.width,
+      200,
+    );
+    const markup = renderToStaticMarkup(
+      createElement(PageSections, { sections: [item] }),
+    );
+    assert.match(markup, /data-has-artwork="true"/);
+    assert.match(
+      markup,
+      /class="section-artwork" aria-hidden="true" data-layer="foreground"/,
+    );
+    assert.match(markup, /<source media="\(min-width: 1024px\)"/);
+    assert.match(markup, /alt=""/);
+    assert.doesNotMatch(markup, /data-artwork-overflow="visible"/);
+  }
+  assert.equal(
+    renderToStaticMarkup(
+      createElement(SectionArtwork, { artwork: [{ mobile: {} }] }),
+    ),
+    "",
+  );
+});
 
 test("page widths normalize old defaults and expose four explicit section widths", () => {
   assert.equal(resolveSectionWidth(), "document");

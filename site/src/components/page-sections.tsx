@@ -2,6 +2,7 @@ import { stegaClean } from "next-sanity";
 import { resolveSectionWidth } from "../../../shared/content-layout";
 import { sectionSpacingStyle } from "@/lib/content/section-layout";
 import { SectionHeader } from "@/components/section-header";
+import { SectionArtwork } from "@/components/section-artwork";
 import {
   getSectionTextAlignClass,
   sectionHasHeader,
@@ -67,7 +68,12 @@ export function PageSections({
               stegaClean(section.contentWidth),
             )}
             data-sanity={sectionAttr}
+            data-has-artwork={section.artwork?.length ? true : undefined}
+            data-artwork-overflow={
+              section.clipArtwork === false ? "visible" : undefined
+            }
           >
+            <SectionArtwork artwork={section.artwork} />
             {section._type === "imageTextBlock" ? null : header}
             <SectionSwitcher
               section={section}

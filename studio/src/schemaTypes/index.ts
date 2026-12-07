@@ -1,4 +1,6 @@
 import redirect from './documents/redirect'
+import sectionArtwork from './objects/sectionArtwork'
+import sectionArtworkPlacement from './objects/sectionArtworkPlacement'
 import layoutRow from './objects/layoutRow'
 import sectionSpacing from './objects/sectionSpacing'
 import reusableSection from './documents/reusableSection'
@@ -55,6 +57,8 @@ import socialLink from './objects/socialLink'
 import standardPortableText from './objects/standardPortableText'
 
 export const schemaTypes = [
+  sectionArtwork,
+  sectionArtworkPlacement,
   layoutRow,
   sectionSpacing,
   reusableSection,
