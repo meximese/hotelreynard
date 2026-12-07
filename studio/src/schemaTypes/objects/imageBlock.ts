@@ -1,3 +1,5 @@
+import {VisualOptionsInput} from '../../components/VisualOptionsInput'
+import {sectionFields} from './shared/sectionFields'
 import {defineField, defineType} from 'sanity'
 import {sectionGroupsWithMedia} from './shared/sectionGroups'
 import {blockAlignField} from './shared/layoutFields'
@@ -9,9 +11,11 @@ export default defineType({
   type: 'object',
   groups: sectionGroupsWithMedia,
   fields: [
+    ...sectionFields,
     {...blockAlignField, initialValue: 'center', group: 'layout'},
     defineField({
       name: 'imageWidth',
+      components: {input: VisualOptionsInput},
       title: 'Image width',
       description: 'Choose how much of the section width the image occupies.',
       type: 'string',

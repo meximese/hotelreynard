@@ -1,3 +1,7 @@
+import redirect from './documents/redirect'
+import layoutRow from './objects/layoutRow'
+import sectionSpacing from './objects/sectionSpacing'
+import reusableSection from './documents/reusableSection'
 import event from './documents/event'
 import artist from './documents/artist'
 import artworkPage from './documents/artworkPage'
@@ -51,6 +55,10 @@ import socialLink from './objects/socialLink'
 import standardPortableText from './objects/standardPortableText'
 
 export const schemaTypes = [
+  layoutRow,
+  sectionSpacing,
+  reusableSection,
+  redirect,
   siteSettings,
   homePage,
   menu,

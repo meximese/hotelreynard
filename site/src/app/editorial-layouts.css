@@ -3,6 +3,131 @@
   min-width: 0;
 }
 
+/* PageSections owns section-to-section spacing. Parents add no competing gap. */
+.page-sections {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+.page-sections > .page-section {
+  --section-top-base: initial;
+  --section-right-base: initial;
+  --section-bottom-base: initial;
+  --section-left-base: initial;
+  --section-top-tablet: initial;
+  --section-right-tablet: initial;
+  --section-bottom-tablet: initial;
+  --section-left-tablet: initial;
+  --section-top-desktop: initial;
+  --section-right-desktop: initial;
+  --section-bottom-desktop: initial;
+  --section-left-desktop: initial;
+  min-width: 0;
+  padding-top: var(--section-top-base, 0);
+  padding-right: var(--section-right-base, 0);
+  padding-bottom: var(
+    --section-bottom-base,
+    var(--section-default-bottom, var(--section-space))
+  );
+  padding-left: var(--section-left-base, 0);
+  scroll-margin-top: var(--header-offset);
+}
+.page-sections--nested {
+  --section-default-bottom: var(--space-lg);
+}
+.page-sections--nested > .page-section:last-child {
+  --section-default-bottom: 0;
+}
+.page-sections--nested > .page-section > .section__head {
+  padding-bottom: 0;
+}
+.page-section[data-content-width="narrow"] {
+  width: min(100%, 42rem);
+  justify-self: center;
+}
+.page-section[data-content-width="full"]
+  > :where(.section__content, .section__head),
+.page-section[data-content-width="full"]
+  :where(
+    .rich-body,
+    .quote-block,
+    .gallery-grid,
+    .gallery-vertical,
+    .gallery-custom
+  ) {
+  width: 100%;
+  max-width: none;
+}
+.layout-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  min-width: 0;
+}
+.layout-row[data-reverse-mobile="true"] {
+  flex-direction: column-reverse;
+}
+.layout-column {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .page-sections > .page-section {
+    padding-top: var(--section-top-tablet, var(--section-top-base, 0));
+    padding-right: var(--section-right-tablet, var(--section-right-base, 0));
+    padding-bottom: var(
+      --section-bottom-tablet,
+      var(
+        --section-bottom-base,
+        var(--section-default-bottom, var(--section-space))
+      )
+    );
+    padding-left: var(--section-left-tablet, var(--section-left-base, 0));
+  }
+  .layout-row {
+    display: grid;
+    grid-template-columns: var(--layout-columns);
+    align-items: start;
+  }
+  .layout-row[data-layout="quarters"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layout-column[data-align="center"] {
+    align-self: center;
+  }
+  .layout-column[data-align="bottom"] {
+    align-self: end;
+  }
+}
+@media (min-width: 1024px) {
+  .layout-row[data-layout="quarters"] {
+    grid-template-columns: var(--layout-columns);
+  }
+  .page-sections > .page-section {
+    padding-top: var(
+      --section-top-desktop,
+      var(--section-top-tablet, var(--section-top-base, 0))
+    );
+    padding-right: var(
+      --section-right-desktop,
+      var(--section-right-tablet, var(--section-right-base, 0))
+    );
+    padding-bottom: var(
+      --section-bottom-desktop,
+      var(
+        --section-bottom-tablet,
+        var(
+          --section-bottom-base,
+          var(--section-default-bottom, var(--section-space))
+        )
+      )
+    );
+    padding-left: var(
+      --section-left-desktop,
+      var(--section-left-tablet, var(--section-left-base, 0))
+    );
+  }
+}
+
 .image-figure {
   display: flex;
   flex-direction: column;

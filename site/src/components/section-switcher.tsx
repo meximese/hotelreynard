@@ -1,3 +1,7 @@
+import {
+  LayoutRowSection,
+  type SectionEditingContext,
+} from "@/components/sections/layout-row-section";
 import type { ReactNode } from "react";
 import { PrivateEventsInquiry } from "@/components/private-events-inquiry";
 import { SectionBody } from "@/components/section-body";
@@ -36,12 +40,27 @@ export function SectionSwitcher({
   section,
   upcomingEvents = [],
   header,
+  documentId,
+  documentType,
+  sectionPath,
 }: {
   section: PageSection;
   upcomingEvents?: Event[];
   header?: ReactNode;
-}) {
+} & SectionEditingContext) {
   const textAlignClass = getSectionTextAlignClass(section.textAlign);
+
+  if (section._type === "layoutRow") {
+    return (
+      <LayoutRowSection
+        section={section}
+        upcomingEvents={upcomingEvents}
+        documentId={documentId}
+        documentType={documentType}
+        sectionPath={sectionPath}
+      />
+    );
+  }
 
   if (section._type === "galleryBlock") {
     return <GalleryBlockSection section={section} />;
@@ -49,7 +68,10 @@ export function SectionSwitcher({
 
   if (section._type === "imageBlock") {
     return (
-      <SectionBody alignClassName={textAlignClass} className="section__content--wide">
+      <SectionBody
+        alignClassName={textAlignClass}
+        className="section__content--wide"
+      >
         <ImageBlockSection section={section} />
       </SectionBody>
     );
@@ -58,7 +80,11 @@ export function SectionSwitcher({
   if (section._type === "imageTextBlock") {
     return (
       <SectionBody className="section__content--wide">
-        <ImageTextBlockSection section={section} textAlignClass={textAlignClass} header={header} />
+        <ImageTextBlockSection
+          section={section}
+          textAlignClass={textAlignClass}
+          header={header}
+        />
       </SectionBody>
     );
   }

@@ -1,3 +1,4 @@
+import {sectionFields} from './shared/sectionFields'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
@@ -10,6 +11,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -35,7 +37,8 @@ export default defineType({
     defineField({
       name: 'questions',
       title: 'Questions',
-      description: 'Add and reorder questions about arrival, parking, stairs, pets, or room arrangements.',
+      description:
+        'Add and reorder questions about arrival, parking, stairs, pets, or room arrangements.',
       type: 'array',
       of: [defineArrayMember({type: 'faqItem'})],
       group: 'content',

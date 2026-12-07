@@ -1,3 +1,5 @@
+import {VisualOptionsInput} from '../../components/VisualOptionsInput'
+import {sectionFields} from './shared/sectionFields'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
 import {imageFields} from './shared/imageFields'
@@ -9,8 +11,10 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'displayMode',
+      components: {input: VisualOptionsInput},
       title: 'Display mode',
       description: 'Choose how this gallery should be laid out on the website.',
       type: 'string',

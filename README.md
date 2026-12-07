@@ -60,6 +60,9 @@ npm run lint --workspace=@hotelreynard/site
 # Sanity Studio
 npm run dev --workspace=@hotelreynard/studio
 
+# CMS regression checks
+npm run test:cms
+
 # Email previews
 npm run email:dev
 ```
@@ -73,3 +76,49 @@ npm run email:dev
 ## NOTE:
 
 The archived Reynard wordmark morph lives in [site/src/components/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/src/components/archive/reynard-wordmark-morph) with source SVGs in [site/public/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/public/archive/reynard-wordmark-morph).
+
+## CMS layouts
+
+Pages with a Sections field support layout rows, hidden sections, section anchors,
+content widths, and responsive padding. Rows contain up to four columns; each column
+has its own ordered sections. Mobile stacks columns by default, with an optional
+reverse order. Changing a row layout preserves its existing columns.
+
+Section padding is owned by `PageSections`; the outer list has no gap. Existing
+sections default to bottom padding using the section spacing token. Columns use a
+smaller default between their sections. Unset tablet/desktop padding inherits from
+smaller screens; explicit None means zero. Column gap is controlled on the row.
+
+Reusable sections are ordinary Sanity documents containing one section. Insert a
+reference from a page or column. Publish the shared document to update every use.
+Rows and references cannot be nested inside a reusable section.
+
+Studio thumbnails are temporary matches from SanityPress. Replace the files in
+`studio/static/section-thumbnails` or update the mapping in
+`studio/src/schemaTypes/objects/shared/sectionMembers.ts`. Attribution is alongside
+the images.
+
+## Search and structured data
+
+Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example,
+`https://your-hotel.example`), without a path. This is required for canonical URLs,
+sitemap URLs, and JSON-LD identifiers. Without a configured production origin,
+production responses carry `X-Robots-Tag: noindex` and the sitemap stays empty.
+Other deployment hosts also receive `noindex`.
+
+Page SEO overrides fall back to Site settings. Titles, descriptions, social images,
+canonicals, and No index are connected to the frontend. The sitemap includes only
+published, indexable, unambiguous public routes and omits redirected addresses and
+disabled room pages.
+
+JSON-LD uses the Hotel and Restaurant details in Site settings, event records,
+and page breadcrumbs. Missing facts are omitted. Hours remain editorial text and
+are not guessed into machine-readable opening times. No duplicated Markdown or
+LLM-specific content is maintained.
+
+Redirects in Studio accept an exact old path and a local path or HTTPS destination.
+They are resolved by page routes at render time and cached for up to two minutes;
+no redeploy is needed. Draft previews bypass redirects. Chains are collapsed and
+cycles/duplicate sources are ignored. The existing code-defined legacy redirects
+remain in Next configuration and take precedence. Redirects do not target API or
+static asset paths.

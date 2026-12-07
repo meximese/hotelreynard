@@ -1,29 +1,28 @@
-import {PortableText} from "@portabletext/react";
-import {ContentSeparator} from "@/components/content-separator";
-import {CtaActions} from "@/components/cta-actions";
-import {portableTextComponents} from "@/components/portable-text";
-import {PageSections} from "@/components/page-sections";
-import {SanityImageView} from "@/components/sanity-image";
-import {SplashLayoutScaffold} from "@/components/splash/SplashLayoutScaffold";
-import {BuiText} from "@/components/ui/typography";
-import {getHomePage, getUpcomingEvents} from "@/lib/content/loaders";
-import {createSanityDataAttribute} from "@/lib/sanity/preview";
-import {metadataForSeo} from "@/lib/seo/metadata";
+import { redirectForPath } from "@/lib/seo/redirects";
+import { PortableText } from "@portabletext/react";
+import { ContentSeparator } from "@/components/content-separator";
+import { CtaActions } from "@/components/cta-actions";
+import { portableTextComponents } from "@/components/portable-text";
+import { PageSections } from "@/components/page-sections";
+import { SanityImageView } from "@/components/sanity-image";
+import { SplashLayoutScaffold } from "@/components/splash/SplashLayoutScaffold";
+import { BuiText } from "@/components/ui/typography";
+import {
+  getHomePage,
+  getUpcomingEventsForSections,
+} from "@/lib/content/loaders";
+import { createSanityDataAttribute } from "@/lib/sanity/preview";
+import { metadataForPage } from "@/lib/seo/metadata";
 
 export async function generateMetadata() {
   const page = await getHomePage();
 
-  return metadataForSeo(page.seo);
+  return metadataForPage(page, "/");
 }
 
 export default async function HomePage() {
+  await redirectForPath("/");
   const page = await getHomePage();
-  const eventFeedLimit = Math.max(
-    0,
-    ...(page.sections
-      ?.filter((section) => section._type === "eventFeedBlock")
-      .map((section) => section.limit || 3) || [0]),
-  );
   const introAttr = createSanityDataAttribute({
     id: page._id,
     type: page._type,
@@ -34,7 +33,7 @@ export default async function HomePage() {
     type: page._type,
     path: ["hero"],
   });
-  const upcomingEvents = eventFeedLimit > 0 ? await getUpcomingEvents(eventFeedLimit) : [];
+  const upcomingEvents = await getUpcomingEventsForSections(page.sections);
 
   return (
     <SplashLayoutScaffold>
@@ -76,7 +75,10 @@ export default async function HomePage() {
           <section className="home-intro">
             <div className="home-intro-copy" data-sanity={introAttr}>
               <div className="home-intro-lede">
-                <PortableText components={portableTextComponents} value={page.pageIntro} />
+                <PortableText
+                  components={portableTextComponents}
+                  value={page.pageIntro}
+                />
               </div>
             </div>
           </section>

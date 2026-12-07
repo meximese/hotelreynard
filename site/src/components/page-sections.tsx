@@ -1,3 +1,5 @@
+import { stegaClean } from "next-sanity";
+import { sectionSpacingStyle } from "@/lib/content/section-layout";
 import { SectionHeader } from "@/components/section-header";
 import {
   getSectionTextAlignClass,
@@ -12,22 +14,33 @@ export function PageSections({
   documentId,
   documentType,
   upcomingEvents = [],
+  path = "sections",
+  nested = false,
 }: {
   sections: PageSection[];
   documentId?: string;
   documentType?: string;
   upcomingEvents?: Event[];
+  path?: string;
+  nested?: boolean;
 }) {
   return (
-    <div className="section-stack">
+    <div className={`page-sections${nested ? " page-sections--nested" : ""}`}>
       {sections.map((section, index) => {
-        const key = `${section._type}-${index}`;
-        const sectionPath = section._key ? `sections[_key=="${section._key}"]` : `sections[${index}]`;
+        if (!section._type || section.hidden) return null;
+        const key = section._key || `${section._type}-${index}`;
+        const sectionPath = section._sourceId
+          ? `sections[_key=="${section._sourceKey}"]`
+          : section._key
+            ? `${path}[_key=="${section._key}"]`
+            : `${path}[${index}]`;
+        const sourceId = section._sourceId || documentId;
+        const sourceType = section._sourceId ? "reusableSection" : documentType;
         const sectionAttr =
-          documentId && documentType
+          sourceId && sourceType
             ? createSanityDataAttribute({
-                id: documentId,
-                type: documentType,
+                id: sourceId,
+                type: sourceType,
                 path: [sectionPath],
               })
             : undefined;
@@ -47,11 +60,17 @@ export function PageSections({
             className={`section page-section ${
               section._type === "galleryBlock" ? "gallery-section" : ""
             }`.trim()}
+            id={stegaClean(section.anchor) || undefined}
+            style={sectionSpacingStyle(section.spacing)}
+            data-content-width={stegaClean(section.contentWidth) || undefined}
             data-sanity={sectionAttr}
           >
             {section._type === "imageTextBlock" ? null : header}
             <SectionSwitcher
               section={section}
+              documentId={sourceId}
+              documentType={sourceType}
+              sectionPath={sectionPath}
               upcomingEvents={upcomingEvents}
               header={section._type === "imageTextBlock" ? header : undefined}
             />
