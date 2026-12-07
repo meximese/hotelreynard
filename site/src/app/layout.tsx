@@ -2,6 +2,7 @@ import { siteMetadata } from "@/lib/seo/metadata";
 import { getSiteSettings } from "@/lib/seo/site-settings";
 import { businessStructuredData } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/json-ld";
+import { PreviewGrid } from "@/components/preview-grid";
 import { draftMode } from "next/headers";
 import Script from "next/script";
 import { VisualEditing } from "next-sanity/visual-editing";
@@ -40,6 +41,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="striped">
+        {draft.isEnabled ? <PreviewGrid /> : null}
         <JsonLd data={businessStructuredData(settings)} />
         <Providers>
           <OpenTableProvider>

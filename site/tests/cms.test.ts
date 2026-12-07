@@ -5,6 +5,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
 import { CrestHatched } from "../src/components/svg/crest-hatched";
+import { PageSections } from "../src/components/page-sections";
+import { PreviewGrid } from "../src/components/preview-grid";
+import { resolveSectionWidth } from "../../shared/content-layout";
+import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
 import {
   pageSectionsProjection,
   pageHeroProjection,
@@ -24,6 +28,89 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("page widths normalize old defaults and expose four explicit section widths", () => {
+  assert.equal(resolveSectionWidth(), "document");
+  assert.equal(resolveSectionWidth("default"), "document");
+  for (const contentWidth of ["bleed", "full", "document", "narrow"] as const) {
+    const markup = renderToStaticMarkup(
+      createElement(PageSections, {
+        sections: [
+          {
+            _key: contentWidth,
+            _type: "richTextBlock",
+            contentWidth,
+            content: [],
+          },
+        ],
+      }),
+    );
+    assert.match(markup, new RegExp(`data-content-width="${contentWidth}"`));
+  }
+});
+
+test("preview guides start checked and keep decorative markup hidden from accessibility", () => {
+  const markup = renderToStaticMarkup(createElement(PreviewGrid));
+  assert.match(markup, /type="checkbox"[^>]*checked/);
+  assert.match(markup, /class="preview-grid" aria-hidden="true"/);
+  assert.equal((markup.match(/<span>/g) || []).length, 12);
+});
+
+test("gallery image controls find their mode through keyed columns and reusable documents", () => {
+  const gallery = {
+    _type: "galleryBlock",
+    _key: "gallery",
+    displayMode: "repeater",
+    images: [{ _key: "image" }],
+  };
+  const document = {
+    _id: "page",
+    _type: "page",
+    _createdAt: "",
+    _updatedAt: "",
+    _rev: "",
+    sections: [
+      { _key: "row", columns: [{ _key: "column", content: [gallery] }] },
+    ],
+  };
+  const path = [
+    "sections",
+    { _key: "row" },
+    "columns",
+    { _key: "column" },
+    "content",
+    { _key: "gallery" },
+    "images",
+    { _key: "image" },
+    "size",
+  ];
+  assert.equal(
+    galleryModeForImageField({
+      document,
+      path,
+      parent: {},
+      value: undefined,
+      currentUser: null,
+    }),
+    "repeater",
+  );
+  assert.equal(
+    galleryModeForImageField({
+      document: { ...document, _type: "reusableSection", sections: [gallery] },
+      path: [
+        "sections",
+        { _key: "gallery" },
+        "images",
+        { _key: "image" },
+        "size",
+      ],
+      parent: {},
+      value: undefined,
+      currentUser: null,
+    }),
+    "repeater",
+  );
+});
 
 test("saved Portable Text bodies render through the current plain-text section contract", async () => {
   const body = [

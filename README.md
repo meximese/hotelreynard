@@ -98,6 +98,23 @@ Studio thumbnails are temporary matches from SanityPress. Replace the files in
 `studio/src/schemaTypes/objects/shared/sectionMembers.ts`. Attribution is alongside
 the images.
 
+### Section widths and preview guides
+
+Content width uses four page rails: Full bleed (edge to edge), Full width (viewport
+minus page gutters), Document (up to 1,000px), and Narrow (up to 42rem). Widths inside
+layout columns stay within their column. The page shell and sections share CSS grid
+tracks, so full bleed does not use overflowing viewport-width elements.
+
+Draft previews start with Grid guides enabled. The checkbox toggles the CSS overlay,
+with 4/8/12 document columns by breakpoint, page-width boundaries, and outlines around
+the actual layout columns. Guides ignore pointer events and do not appear on ordinary
+published pages. They do not need a separate image asset or client-side toggle script.
+
+The former Image repeater is labeled Editorial image pair. It remains available for
+staggered large/small image compositions; use a Layout row and image blocks for freely
+arranged columns. Image controls appear only for the gallery modes that use them.
+New image blocks fill their section by default.
+
 ## Search and structured data
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example,

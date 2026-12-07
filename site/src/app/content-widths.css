@@ -1,0 +1,65 @@
+/* Shared page rails let sections break out without viewport-width overflow. */
+:root {
+  --document-width: var(--max-width);
+  --narrow-width: 42rem;
+  --page-grid: [bleed-start] var(--gutter) [full-start] minmax(0, 1fr)
+    [document-start] minmax(0, var(--document-width)) [document-end]
+    minmax(0, 1fr) [full-end] var(--gutter) [bleed-end];
+}
+
+.page-shell,
+.home-shell {
+  display: grid;
+  grid-template-columns: var(--page-grid);
+  width: 100%;
+  min-width: 0;
+}
+.page-shell > *,
+.home-shell > * {
+  grid-column: document-start / document-end;
+  min-width: 0;
+}
+.page-shell > .page-sections,
+.home-shell > .home-section--stacked,
+.home-section--stacked > .page-sections {
+  grid-column: bleed-start / bleed-end;
+  grid-template-columns: subgrid;
+  row-gap: 0;
+}
+.page-sections > .page-section {
+  grid-column: document-start / document-end;
+}
+.page-sections > .page-section[data-content-width="bleed"] {
+  grid-column: bleed-start / bleed-end;
+}
+.page-sections > .page-section[data-content-width="full"] {
+  grid-column: full-start / full-end;
+}
+.page-sections > .page-section[data-content-width="narrow"] {
+  width: min(100%, var(--narrow-width));
+  justify-self: center;
+}
+.page-sections--nested {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page-sections--nested > .page-section[data-content-width] {
+  grid-column: 1 / -1;
+}
+.page-sections--nested > .page-section[data-content-width="document"] {
+  width: min(100%, var(--document-width));
+  justify-self: center;
+}
+
+/* The section width replaces the older independent gallery/prose width caps. */
+.page-section[data-content-width] > :where(.section__content, .section__head),
+.page-section[data-content-width]
+  :where(
+    .rich-body,
+    .quote-block,
+    .gallery-grid,
+    .gallery-vertical,
+    .gallery-custom
+  ) {
+  width: 100%;
+  max-width: none;
+}

@@ -16,16 +16,17 @@ export default defineType({
     defineField({
       name: 'imageWidth',
       components: {input: VisualOptionsInput},
-      title: 'Image width',
-      description: 'Choose how much of the section width the image occupies.',
+      title: 'Image size within section',
+      description:
+        'Use Fill section in a Layout row. Content width controls the section width on the page.',
       type: 'string',
-      initialValue: 'wide',
+      initialValue: 'full',
       options: {
         list: [
           {title: 'Small — 25%', value: 'small'},
           {title: 'Big — 50%', value: 'big'},
           {title: 'Wide — 75%', value: 'wide'},
-          {title: 'Full — 100%', value: 'full'},
+          {title: 'Fill section — 100%', value: 'full'},
         ],
       },
       group: 'layout',

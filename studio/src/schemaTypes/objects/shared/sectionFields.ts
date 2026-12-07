@@ -1,4 +1,6 @@
 import {defineField} from 'sanity'
+import {sectionWidths} from '../../../../../shared/content-layout'
+import {SectionWidthInput} from '../../../components/SectionWidthInput'
 
 export const sectionFields = [
   defineField({
@@ -23,15 +25,14 @@ export const sectionFields = [
   defineField({
     name: 'contentWidth',
     title: 'Content width',
-    description: 'Choose the width of the section within the page.',
+    description:
+      'Full bleed reaches the screen edges; Full width keeps page gutters; Document is up to 1,000px; Narrow is up to 42rem. Inside a column, widths stay within that column.',
     type: 'string',
     group: 'layout',
+    initialValue: 'document',
+    components: {input: SectionWidthInput},
     options: {
-      list: [
-        {title: 'Website default', value: 'default'},
-        {title: 'Narrow', value: 'narrow'},
-        {title: 'Full available width', value: 'full'},
-      ],
+      list: [...sectionWidths],
     },
   }),
   defineField({

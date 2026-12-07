@@ -1,4 +1,5 @@
 import { stegaClean } from "next-sanity";
+import { resolveSectionWidth } from "../../../shared/content-layout";
 import { sectionSpacingStyle } from "@/lib/content/section-layout";
 import { SectionHeader } from "@/components/section-header";
 import {
@@ -62,7 +63,9 @@ export function PageSections({
             }`.trim()}
             id={stegaClean(section.anchor) || undefined}
             style={sectionSpacingStyle(section.spacing)}
-            data-content-width={stegaClean(section.contentWidth) || undefined}
+            data-content-width={resolveSectionWidth(
+              stegaClean(section.contentWidth),
+            )}
             data-sanity={sectionAttr}
           >
             {section._type === "imageTextBlock" ? null : header}

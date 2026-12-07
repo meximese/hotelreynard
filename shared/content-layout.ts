@@ -1,5 +1,5 @@
 export const rowLayouts = [
-  { title: "Full width", value: "full", columns: [1] },
+  { title: "One column", value: "full", columns: [1] },
   { title: "50 / 50", value: "50-50", columns: [1, 1] },
   { title: "33 / 66", value: "33-66", columns: [1, 2] },
   { title: "66 / 33", value: "66-33", columns: [2, 1] },
@@ -8,6 +8,21 @@ export const rowLayouts = [
   { title: "Three columns", value: "thirds", columns: [1, 1, 1] },
   { title: "Four columns", value: "quarters", columns: [1, 1, 1, 1] },
 ] as const;
+
+export const sectionWidths = [
+  { title: "Full bleed", value: "bleed" },
+  { title: "Full width", value: "full" },
+  { title: "Document", value: "document" },
+  { title: "Narrow", value: "narrow" },
+] as const;
+
+export type SectionWidth = (typeof sectionWidths)[number]["value"];
+
+export function resolveSectionWidth(value?: string): SectionWidth {
+  return (
+    sectionWidths.find((option) => option.value === value)?.value || "document"
+  );
+}
 
 export const spacingOptions = [
   { title: "None", value: "none" },

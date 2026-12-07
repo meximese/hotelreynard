@@ -2,6 +2,7 @@ import type {
   RowLayout,
   SectionSpacing,
   SpacingToken,
+  SectionWidth,
 } from "../../../../shared/content-layout";
 import type { PortableTextBlock } from "@portabletext/types";
 import type { Image, Slug } from "@sanity/types";
@@ -147,7 +148,7 @@ export interface LayoutColumn {
 export interface PageSection {
   hidden?: boolean;
   anchor?: string;
-  contentWidth?: "default" | "narrow" | "full";
+  contentWidth?: SectionWidth | "default";
   spacing?: SectionSpacing;
   columns?: LayoutColumn[];
   gap?: SpacingToken;

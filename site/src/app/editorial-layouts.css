@@ -41,23 +41,6 @@
 .page-sections--nested > .page-section > .section__head {
   padding-bottom: 0;
 }
-.page-section[data-content-width="narrow"] {
-  width: min(100%, 42rem);
-  justify-self: center;
-}
-.page-section[data-content-width="full"]
-  > :where(.section__content, .section__head),
-.page-section[data-content-width="full"]
-  :where(
-    .rich-body,
-    .quote-block,
-    .gallery-grid,
-    .gallery-vertical,
-    .gallery-custom
-  ) {
-  width: 100%;
-  max-width: none;
-}
 .layout-row {
   display: flex;
   flex-direction: column;
