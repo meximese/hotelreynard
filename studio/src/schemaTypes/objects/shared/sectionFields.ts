@@ -9,7 +9,7 @@ export const sectionFields = [
     description:
       'Add responsive backgrounds, badges, or stickers. Artwork is positioned over this section without adding to its height. Later items appear above earlier items on the same layer.',
     type: 'array',
-    group: 'layout',
+    group: 'artwork',
     of: [defineArrayMember({type: 'sectionArtwork'})],
   }),
   defineField({
@@ -18,7 +18,7 @@ export const sectionFields = [
     description:
       'Turn off to let artwork extend past the section edges. Clipping is on by default.',
     type: 'boolean',
-    group: 'layout',
+    group: 'artwork',
     initialValue: true,
     hidden: ({parent}) => !parent?.artwork?.length,
   }),
@@ -27,7 +27,7 @@ export const sectionFields = [
     title: 'Hide section',
     description: 'Keep this content in the editor without displaying it on the website.',
     type: 'boolean',
-    group: 'layout',
+    group: 'content',
     initialValue: false,
   }),
   defineField({
@@ -35,7 +35,7 @@ export const sectionFields = [
     title: 'Section anchor',
     description: 'An optional link target, such as amenities. Link to it with #amenities.',
     type: 'string',
-    group: 'layout',
+    group: 'content',
     validation: (Rule) =>
       Rule.regex(/^[a-z][a-z0-9-]*$/).error(
         'Use lowercase letters, numbers, and hyphens; start with a letter.',
