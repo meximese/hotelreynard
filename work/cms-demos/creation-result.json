@@ -1,8 +1,9 @@
 {
-  "transactionId": "4aGZFUoFrG220seNoYdVe7",
+  "transactionId": "FWA0bQuxiYBPs4xcqRtjYZ",
+  "dataset": "development",
   "documentIds": [
     "page-demo-stay-and-dine",
-    "page-demo-around-the-table"
-  ],
-  "originalTestRevision": "3phuaUoa4kkjouYhkHtcOi"
+    "page-demo-around-the-table",
+    "drafts.page-demo-around-the-table"
+  ]
 }

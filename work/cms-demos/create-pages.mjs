@@ -1,9 +1,45 @@
 import fs from 'node:fs/promises'
 import {isDeepStrictEqual} from 'node:util'
 import {createClient} from '@sanity/client'
+import {spawnSync} from 'node:child_process'
+import {gridSpacingOptions} from '../../shared/content-layout.ts'
+import {columnSectionMembers} from '../../studio/src/schemaTypes/objects/shared/sectionMembers.ts'
 
-// Prepare first; --publish creates only these two new development pages.
-// Never replace documents: subsequent editorial changes belong in Studio.
+// node --import tsx work/cms-demos/create-pages.mjs [--publish | --regenerate | --verify]
+// Prepare first. --publish creates; --regenerate replaces only these two demo pages
+// and any existing drafts. Both write modes validate against the current Studio schema.
+const demoIds = ['page-demo-stay-and-dine', 'page-demo-around-the-table']
+const outputDirectory = 'work/cms-demos'
+
+async function validatePages() {
+  const result = spawnSync('npm', ['exec', '--', 'sanity', 'documents', 'validate',
+    '--file', '../work/cms-demos/pages.ndjson', '--yes', '--format', 'ndjson'], {
+    cwd: 'studio', encoding: 'utf8', maxBuffer: 4 * 1024 * 1024,
+  })
+  if (result.status !== 0) throw new Error('Sanity document validation failed. No pages were written.')
+  const findings = result.stdout.trim().split('\n').filter(Boolean).map((line) => JSON.parse(line))
+  await fs.writeFile(`${outputDirectory}/validation.json`, JSON.stringify(findings, null, 2) + '\n')
+  if (findings.some((finding) => finding.markers?.length)) {
+    console.log(JSON.stringify(findings))
+    throw new Error('Generated pages have schema findings. No pages were written.')
+  }
+  console.log('Both generated pages passed Studio document validation without warnings.')
+}
+
+async function verifyPages(client, expected) {
+  const ids = expected.flatMap(({_id}) => [_id, `drafts.${_id}`])
+  const current = await client.getDocuments(ids)
+  for (const [index, actual] of current.entries()) {
+    if (!actual && ids[index].startsWith('drafts.')) continue
+    if (!actual) throw new Error(`Missing demo page: ${ids[index]}`)
+    const {_createdAt, _updatedAt, _rev, _system, ...content} = actual
+    const page = expected.find(({_id}) => _id === actual._id.replace(/^drafts\./, ''))
+    if (!isDeepStrictEqual({...page, _id: actual._id}, content)) {
+      throw new Error(`Saved content differs from the prepared page: ${actual._id}`)
+    }
+  }
+  console.log('Verified published pages and any drafts match the generated content exactly.')
+}
 function getClient() {
   process.loadEnvFile('studio/.env.local')
   process.loadEnvFile('site/.env.local')
@@ -16,16 +52,7 @@ function getClient() {
 async function main() {
   if (process.argv.includes('--verify')) {
     const expected = JSON.parse(await fs.readFile('work/cms-demos/pages.json', 'utf8'))
-    const receipt = JSON.parse(await fs.readFile('work/cms-demos/creation-result.json', 'utf8'))
-    const current = await getClient().getDocuments([...expected.map(({_id}) => _id), 'page-test'])
-    for (const [index, page] of expected.entries()) {
-      const actual = current[index]
-      if (!actual || !isDeepStrictEqual(page, Object.fromEntries(Object.keys(page).map((name) => [name, actual[name]])))) {
-        throw new Error(`Published content differs from the prepared page: ${page._id}`)
-      }
-    }
-    if (receipt.originalTestRevision && current[2]?._rev !== receipt.originalTestRevision) throw new Error('The original test page revision has changed.')
-    console.log('Verified both published demo documents, noIndex settings, artwork, photos, and unchanged original test page.')
+    await verifyPages(getClient(), expected)
     return
   }
   const previews = JSON.parse(await fs.readFile('work/cms-demos/assets.json', 'utf8'))
@@ -38,8 +65,15 @@ async function main() {
     children: [{_key: key(), _type: 'span', marks: [], text}],
   })
   const link = (label, href) => ({_key: key(), _type: 'link', linkType: 'relative', label, href})
+  // Use the editor's 0–8 slider positions, never its obsolete spacing presets.
+  const spacingLevel = (sides) => Object.fromEntries(Object.entries(sides).map(([side, level]) => {
+    const option = Number.isInteger(level) && gridSpacingOptions[level]
+    if (!option) throw new Error(`Invalid spacing level: ${level}`)
+    return [side, option.value]
+  }))
   const spacing = (base = {}, tablet, desktop) => ({
-    _type: 'sectionSpacing', base, ...(tablet && {tablet}), ...(desktop && {desktop}),
+    _type: 'sectionSpacing', base: spacingLevel(base),
+    ...(tablet && {tablet: spacingLevel(tablet)}), ...(desktop && {desktop: spacingLevel(desktop)}),
   })
   const section = (_type, fields) => ({_key: key(), _type, ...(_type !== 'layoutRow' && {textAlign: 'left'}), ...fields})
   const text = (eyebrow, title, paragraphs, fields = {}) => section('richTextBlock', {
@@ -48,11 +82,18 @@ async function main() {
   const image = (index, alt, fields = {}) => section('imageBlock', {
     imageWidth: 'full', blockAlign: 'center', media: photo(index, alt), ...fields,
   })
+  const columnTypes = new Set(columnSectionMembers.map(({type}) => type))
   const column = (title, content, verticalAlign = 'center') => ({
-    _key: key(), _type: 'layoutColumn', title, verticalAlign, content,
+    _key: key(), _type: 'layoutColumn', title, verticalAlign,
+    content: content.map((item) => {
+      if (!columnTypes.has(item._type)) throw new Error(`Unsupported column block: ${item._type}`)
+      // These controls are hidden in columns and must not be emitted there.
+      const {contentWidth, imageWidth, blockAlign, ...block} = item
+      return block
+    }),
   })
   const row = (layout, columns, fields = {}) => section('layoutRow', {
-    layout, columns, gap: '2xl', contentWidth: 'document', ...fields,
+    layout, columns, gap: 'lg', contentWidth: 'document', ...fields,
   })
   const flowers = previews[1]
   const wordmark = previews[0]
@@ -70,7 +111,7 @@ async function main() {
   )
   const brandFlourish = () => text(undefined, undefined, [], {
     anchor: 'see-you-at-reynard', contentWidth: 'document',
-    spacing: spacing({top: '2xl', bottom: '2xl'}, {top: 'section', bottom: 'section'}),
+    spacing: spacing({top: 2, bottom: 2}, {top: 3, bottom: 3}, {top: 4, bottom: 4}),
     artwork: [artwork(wordmark, 'A colorful Reynard sign-off', 'background',
       {position: 'center', width: 80, rotation: -3},
       {width: 58, rotation: -3}, {width: 46, rotation: -3})],
@@ -100,7 +141,7 @@ async function main() {
           'Put down your bags, find your favorite corner, and let the weekend find its own rhythm. Warm colors, thoughtful details, and a room that feels like yours for a while.',
           'Start with a wander. Come back for a drink. Let dinner turn into a long conversation, with your room just upstairs.',
         ])]),
-      ], {anchor: 'settle-in', reverseOnMobile: true, spacing: spacing({bottom: 'section'}, undefined, {bottom: 'section'})}),
+      ], {anchor: 'settle-in', reverseOnMobile: true, spacing: spacing({bottom: 2}, undefined, {bottom: 4})}),
       text('Your time, your pace', 'The best plan is a loose one.', [
         'There is room here for a little of everything: a book you have been meaning to finish, a walk with no particular destination, and a table worth lingering over. Pick a few favorites. Leave the rest open.',
       ], {contentWidth: 'narrow', textAlign: 'center'}),
@@ -110,7 +151,7 @@ async function main() {
         column('03 · Gather', [text('03 / Gather', 'Save room for dinner.', ['Meet downstairs, order something to share, and settle into the good part of the evening.'])], 'top'),
       ], {anchor: 'your-weekend', contentWidth: 'full'}),
       image(2, 'The restaurant dining room at Hotel Reynard, with wood tables and tall windows', {
-        contentWidth: 'bleed', anchor: 'downstairs', spacing: spacing({bottom: 'none'}),
+        contentWidth: 'bleed', anchor: 'downstairs', spacing: spacing({bottom: 0}),
         artwork: [artwork(flowers, 'Flowers tucked into the dining-room corner', 'foreground',
           {position: 'bottomLeft', width: 28, offsetX: -18, offsetY: 20, rotation: 14},
           {width: 20, offsetX: -28, offsetY: 30}, {width: 15, offsetX: -32, offsetY: 38})],
@@ -123,7 +164,7 @@ async function main() {
           callsToAction: [link('Explore the restaurant', '/restaurant'), link('See the dinner menu', '/restaurant/dinner')],
         })]),
         column('Something to share', [image(16, 'A spread of plates ready to share at the restaurant')]),
-      ], {spacing: spacing({top: 'section', bottom: 'section'})}),
+      ], {spacing: spacing({top: 2, bottom: 2}, undefined, {top: 4, bottom: 4})}),
       row('50-50', [
         column('Book a room', [bookRoom('Make a weekend of it.', 'Choose a room for your next little escape. Bring a book, good company, or just yourself.')], 'top'),
         column('Book a table', [bookTable('Pull up a chair.', 'Plan dinner alongside your stay. Rooms and restaurant tables are reserved separately, so choose a time that suits your evening.')], 'top'),
@@ -156,14 +197,13 @@ async function main() {
           body: 'Start with a drink and see where the evening goes. Explore the dinner menu, pick a few favorites, and let another story find its way around the table.',
           callsToAction: [link('See the dinner menu', '/restaurant/dinner')],
         })], 'top'),
-      ], {anchor: 'menus', contentWidth: 'full', gap: 'xl'}),
+      ], {anchor: 'menus', contentWidth: 'full'}),
       text('An open invitation', 'The occasion can be as simple as getting together.', [
         'A birthday. A reunion. A long-overdue dinner with friends. You do not need a grand reason to gather the people you love around a table.',
       ], {contentWidth: 'narrow', textAlign: 'center'}),
       row('33-66', [
         column('A room for the night', [image(10, 'A cozy guest-room sitting area with an orange sofa', {
-          imageWidth: 'wide', blockAlign: 'right',
-          spacing: spacing({bottom: 'lg', left: 'lg'}),
+          spacing: spacing({bottom: 1, left: 1}),
           artwork: [artwork(flowers, 'Flowers behind the guest-room photo', 'background',
             {position: 'bottomLeft', width: 32, offsetX: 0, offsetY: 0, rotation: -15},
             {width: 40}, {width: 45, rotation: -20})],
@@ -189,20 +229,40 @@ async function main() {
       brandFlourish(),
     ])
 
-  const pages = [stay, dining]
+  const pages = JSON.parse(JSON.stringify([stay, dining]))
   await fs.writeFile('work/cms-demos/pages.json', JSON.stringify(pages, null, 2) + '\n')
   await fs.writeFile('work/cms-demos/pages.ndjson', pages.map((doc) => JSON.stringify(doc)).join('\n') + '\n')
   console.log(JSON.stringify(pages.map((doc) => ({id: doc._id, path: `/${doc.slug.current}`, sections: doc.sections.length, noIndex: doc.seo.noIndex}))))
-  if (!process.argv.includes('--publish')) return
+  const regenerate = process.argv.includes('--regenerate')
+  if (!process.argv.includes('--publish') && !regenerate && !process.argv.includes('--validate')) return
+
+  await validatePages()
+  if (process.argv.includes('--validate')) return
 
   const client = getClient()
-  const existing = await client.fetch(`*[_type == "page" && (_id in $ids || (coalesce(section, "root") == "root" && slug.current in $slugs))]{_id}`, {
+  if (pages.length !== demoIds.length || pages.some(({_id}) => !demoIds.includes(_id))) throw new Error('Unexpected demo document IDs.')
+  const existing = await client.fetch(`*[_id in $ids || (_type == "page" && coalesce(section, "root") == "root" && slug.current in $slugs)]{_id,_type}`, {
     ids: pages.flatMap(({_id}) => [_id, `drafts.${_id}`]), slugs: pages.map(({slug}) => slug.current),
   })
-  if (existing.length) throw new Error('One of the demo pages already exists; refusing to overwrite it.')
-  const result = await pages.reduce((transaction, doc) => transaction.create(doc), client.transaction()).commit()
-  await fs.writeFile('work/cms-demos/creation-result.json', JSON.stringify({transactionId: result.transactionId, documentIds: pages.map(({_id}) => _id)}, null, 2) + '\n')
-  console.log('Created both pages in the development dataset.')
+  if (existing.some((doc) => doc._type !== 'page' || !demoIds.includes(doc._id.replace(/^drafts\./, '')))) {
+    throw new Error('A demo URL or ID is owned by another document; refusing to overwrite it.')
+  }
+  if (existing.length && !regenerate) throw new Error('Demo pages already exist; use --regenerate to replace them.')
+  let transaction = client.transaction()
+  const documentIds = []
+  for (const page of pages) {
+    transaction = regenerate ? transaction.createOrReplace(page) : transaction.create(page)
+    documentIds.push(page._id)
+    const draftId = `drafts.${page._id}`
+    if (regenerate && existing.some(({_id}) => _id === draftId)) {
+      transaction = transaction.createOrReplace({...page, _id: draftId})
+      documentIds.push(draftId)
+    }
+  }
+  const result = await transaction.commit()
+  await fs.writeFile('work/cms-demos/creation-result.json', JSON.stringify({transactionId: result.transactionId, dataset: 'development', documentIds}, null, 2) + '\n')
+  await verifyPages(client, pages)
+  console.log(`${regenerate ? 'Regenerated' : 'Created'} both pages in the development dataset.`)
 }
 
 main().catch((error) => { console.error(`Demo creation failed: ${error.message}`); process.exitCode = 1 })

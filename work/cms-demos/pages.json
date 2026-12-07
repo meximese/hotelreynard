@@ -60,8 +60,6 @@
                 "_key": "editorial-2",
                 "_type": "imageBlock",
                 "textAlign": "left",
-                "imageWidth": "full",
-                "blockAlign": "center",
                 "media": {
                   "_type": "sectionImage",
                   "asset": {
@@ -157,17 +155,17 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "anchor": "settle-in",
         "reverseOnMobile": true,
         "spacing": {
           "_type": "sectionSpacing",
           "base": {
-            "bottom": "section"
+            "bottom": "grid05"
           },
           "desktop": {
-            "bottom": "section"
+            "bottom": "grid1"
           }
         }
       },
@@ -294,7 +292,7 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "full",
         "anchor": "your-weekend"
       },
@@ -317,7 +315,7 @@
         "spacing": {
           "_type": "sectionSpacing",
           "base": {
-            "bottom": "none"
+            "bottom": "grid0"
           }
         },
         "artwork": [
@@ -404,8 +402,6 @@
                 "_key": "editorial-33",
                 "_type": "imageBlock",
                 "textAlign": "left",
-                "imageWidth": "full",
-                "blockAlign": "center",
                 "media": {
                   "_type": "sectionImage",
                   "asset": {
@@ -418,13 +414,17 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "spacing": {
           "_type": "sectionSpacing",
           "base": {
-            "top": "section",
-            "bottom": "section"
+            "top": "grid05",
+            "bottom": "grid05"
+          },
+          "desktop": {
+            "top": "grid1",
+            "bottom": "grid1"
           }
         }
       },
@@ -472,7 +472,7 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "anchor": "plan-your-stay"
       },
@@ -486,12 +486,16 @@
         "spacing": {
           "_type": "sectionSpacing",
           "base": {
-            "top": "2xl",
-            "bottom": "2xl"
+            "top": "grid05",
+            "bottom": "grid05"
           },
           "tablet": {
-            "top": "section",
-            "bottom": "section"
+            "top": "grid075",
+            "bottom": "grid075"
+          },
+          "desktop": {
+            "top": "grid1",
+            "bottom": "grid1"
           }
         },
         "artwork": [
@@ -640,8 +644,6 @@
                 "_key": "editorial-52",
                 "_type": "imageBlock",
                 "textAlign": "left",
-                "imageWidth": "full",
-                "blockAlign": "center",
                 "media": {
                   "_type": "sectionImage",
                   "asset": {
@@ -692,7 +694,7 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "anchor": "welcome"
       },
@@ -770,7 +772,7 @@
             ]
           }
         ],
-        "gap": "xl",
+        "gap": "lg",
         "contentWidth": "full",
         "anchor": "menus"
       },
@@ -813,8 +815,6 @@
                 "_key": "editorial-66",
                 "_type": "imageBlock",
                 "textAlign": "left",
-                "imageWidth": "wide",
-                "blockAlign": "right",
                 "media": {
                   "_type": "sectionImage",
                   "asset": {
@@ -826,8 +826,8 @@
                 "spacing": {
                   "_type": "sectionSpacing",
                   "base": {
-                    "bottom": "lg",
-                    "left": "lg"
+                    "bottom": "grid025",
+                    "left": "grid025"
                   }
                 },
                 "artwork": [
@@ -899,7 +899,7 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "anchor": "gatherings"
       },
@@ -947,7 +947,7 @@
             ]
           }
         ],
-        "gap": "2xl",
+        "gap": "lg",
         "contentWidth": "document",
         "anchor": "reservations"
       },
@@ -1033,12 +1033,16 @@
         "spacing": {
           "_type": "sectionSpacing",
           "base": {
-            "top": "2xl",
-            "bottom": "2xl"
+            "top": "grid05",
+            "bottom": "grid05"
           },
           "tablet": {
-            "top": "section",
-            "bottom": "section"
+            "top": "grid075",
+            "bottom": "grid075"
+          },
+          "desktop": {
+            "top": "grid1",
+            "bottom": "grid1"
           }
         },
         "artwork": [
