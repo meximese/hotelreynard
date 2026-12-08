@@ -179,11 +179,6 @@
   min-width: 0;
 }
 
-.split-feature__media .image-figure__image {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
 .split-feature__copy {
   display: flex;
   flex-direction: column;

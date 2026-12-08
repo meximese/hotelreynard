@@ -8,6 +8,7 @@ import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
 import { PreviewGrid } from "../src/components/preview-grid";
 import { SectionArtwork } from "../src/components/section-artwork";
+import { getImageDimensions } from "../src/components/sanity-image";
 import {
   artworkImageUrl,
   artworkPlacementStyle,
@@ -34,6 +35,30 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
+  const image = {
+    _type: "image",
+    asset: { _type: "reference" as const, _ref: "image-photo-1000x800-jpg" },
+  };
+  assert.deepEqual(getImageDimensions(image), { width: 1000, height: 800 });
+  assert.deepEqual(
+    getImageDimensions({
+      ...image,
+      crop: { _type: "sanity.imageCrop", left: 0.1, right: 0.2, top: 0.25, bottom: 0.125 },
+    }),
+    { width: 700, height: 500 },
+  );
+  assert.deepEqual(
+    getImageDimensions({
+      ...image,
+      asset: { ...image.asset, _ref: "image-photo-3024x4032-jpg" },
+      crop: { _type: "sanity.imageCrop", left: 0, right: 0, top: 0.10338345864661655, bottom: 0.14681765524257692 },
+    }),
+    { width: 3024, height: 3023 },
+  );
+  assert.equal(getImageDimensions({ _type: "image" }), null);
+});
 
 test("artwork inherits responsive settings and preserves explicit zero and false overrides", () => {
   const image = {

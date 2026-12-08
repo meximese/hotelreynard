@@ -17,9 +17,9 @@ export const sectionMembers = [
   defineArrayMember({type: 'faqBlock'}),
 ]
 
-// Columns contain simple blocks; grids, feeds, and galleries stay at page level.
+// Composed sections stay at page level; columns contain independent content blocks.
 export const columnSectionMembers = sectionMembers.filter(
-  ({type}) => !['imageGridBlock', 'roomFeedBlock', 'artistFeedBlock', 'eventFeedBlock', 'galleryBlock'].includes(type),
+  ({type}) => !['imageTextBlock', 'imageGridBlock', 'roomFeedBlock', 'artistFeedBlock', 'eventFeedBlock', 'galleryBlock'].includes(type),
 )
 
 export const reusableSectionMember = defineArrayMember({

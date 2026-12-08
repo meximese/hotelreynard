@@ -84,6 +84,10 @@ content widths, and responsive padding. Rows contain up to four columns; each co
 has its own ordered sections. Mobile stacks columns by default, with an optional
 reverse order. Changing a row layout preserves its existing columns.
 
+Demo page content lives in `work/cms-demos/source-pages.json`, including authored
+image crops and artwork. Run `node --import tsx work/cms-demos/create-pages.mjs --regenerate`
+to validate and replace the two development demo pages and any existing drafts.
+
 Section padding is owned by `PageSections`; the outer list has no gap. Existing
 sections default to bottom padding using the section spacing token. Columns use a
 smaller default between their sections. Unset tablet/desktop padding inherits from
@@ -107,8 +111,9 @@ Content width uses four page rails: Full bleed (edge to edge), Full width (viewp
 minus page gutters), Document (up to 1,000px), and Narrow (up to 42rem). Blocks inside
 layout columns fill their column. Content width, image size, and block alignment are
 hidden there; CSS ignores their saved values without changing the document. Grids,
-feeds, and galleries are available outside columns. Rows control column gaps; blocks
-retain their padding and artwork controls. The page shell and sections share CSS grid
+Image + Text sections, feeds, and galleries are available outside columns. Use an
+Image block followed by Rich text for stacked content in a column. Rows control
+column gaps; blocks retain their padding and artwork controls. The page shell and sections share CSS grid
 tracks, so full bleed does not use overflowing viewport-width elements.
 
 Draft previews start with Grid guides enabled. The checkbox toggles the CSS overlay,
