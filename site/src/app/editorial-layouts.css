@@ -1,13 +1,30 @@
+:root {
+  --section-stack-gap: var(--space-2xl); /* 48px between sibling sections. */
+  --section-spacing-unit: calc(var(--grid-guide-step) / 4);
+  --section-spacing-step-0: 0px;
+  --section-spacing-step-1: var(--section-spacing-unit);
+  --section-spacing-step-2: calc(var(--section-spacing-unit) * 2);
+  --section-spacing-step-3: calc(var(--section-spacing-unit) * 3);
+  --section-spacing-step-4: calc(var(--section-spacing-unit) * 4);
+  --section-spacing-step-5: calc(var(--section-spacing-unit) * 5);
+  --section-spacing-step-6: calc(var(--section-spacing-unit) * 6);
+  --section-spacing-step-7: calc(var(--section-spacing-unit) * 7);
+  --section-spacing-step-8: calc(var(--section-spacing-unit) * 8);
+}
+
 .section__content--wide {
   width: 100%;
   min-width: 0;
 }
 
-/* PageSections owns section-to-section spacing. Parents add no competing gap. */
+/* Sibling margins provide the baseline gap; slider padding stays inside sections. */
 .page-sections {
   display: grid;
   gap: 0;
   min-width: 0;
+}
+.page-sections > section + section {
+  margin-top: var(--section-stack-gap);
 }
 .page-sections > .page-section {
   --section-top-base: initial;
@@ -25,18 +42,9 @@
   min-width: 0;
   padding-top: var(--section-top-base, 0);
   padding-right: var(--section-right-base, 0);
-  padding-bottom: var(
-    --section-bottom-base,
-    var(--section-default-bottom, var(--section-space))
-  );
+  padding-bottom: var(--section-bottom-base, 0);
   padding-left: var(--section-left-base, 0);
   scroll-margin-top: var(--header-offset);
-}
-.page-sections--nested {
-  --section-default-bottom: var(--space-lg);
-}
-.page-sections--nested > .page-section:last-child {
-  --section-default-bottom: 0;
 }
 .page-sections--nested > .page-section > .section__head {
   padding-bottom: 0;
@@ -57,13 +65,7 @@
   .page-sections > .page-section {
     padding-top: var(--section-top-tablet, var(--section-top-base, 0));
     padding-right: var(--section-right-tablet, var(--section-right-base, 0));
-    padding-bottom: var(
-      --section-bottom-tablet,
-      var(
-        --section-bottom-base,
-        var(--section-default-bottom, var(--section-space))
-      )
-    );
+    padding-bottom: var(--section-bottom-tablet, var(--section-bottom-base, 0));
     padding-left: var(--section-left-tablet, var(--section-left-base, 0));
   }
   .layout-row {
@@ -96,13 +98,7 @@
     );
     padding-bottom: var(
       --section-bottom-desktop,
-      var(
-        --section-bottom-tablet,
-        var(
-          --section-bottom-base,
-          var(--section-default-bottom, var(--section-space))
-        )
-      )
+      var(--section-bottom-tablet, var(--section-bottom-base, 0))
     );
     padding-left: var(
       --section-left-desktop,

@@ -423,10 +423,10 @@ test("spacing preserves explicit zero and emits only recognized design tokens", 
       desktop: { left: "grid1", right: "grid2" },
     }),
     {
-      "--section-left-base": "0",
-      "--section-right-base": "calc(var(--grid-guide-step) * 0.5)",
-      "--section-left-desktop": "var(--grid-guide-step)",
-      "--section-right-desktop": "calc(var(--grid-guide-step) * 2)",
+      "--section-left-base": "var(--section-spacing-step-0)",
+      "--section-right-base": "var(--section-spacing-step-2)",
+      "--section-left-desktop": "var(--section-spacing-step-4)",
+      "--section-right-desktop": "var(--section-spacing-step-8)",
     },
   );
 });

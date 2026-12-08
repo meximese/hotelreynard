@@ -88,13 +88,18 @@ Demo page content lives in `work/cms-demos/source-pages.json`, including authore
 image crops and artwork. Run `node --import tsx work/cms-demos/create-pages.mjs --regenerate`
 to validate and replace the two development demo pages and any existing drafts.
 
-Section padding is owned by `PageSections`; the outer list has no gap. Existing
-sections default to bottom padding using the section spacing token. Columns use a
-smaller default between their sections. Unset tablet/desktop padding inherits from
-smaller screens; explicit None means zero. Column gap is controlled on the row.
+Sibling sections have a 48px top margin using `.page-sections > section + section`,
+including sections inside columns. Adjust `--section-stack-gap` in
+`site/src/app/editorial-layouts.css` to change that baseline. Slider padding is
+additional space inside each section and defaults to zero. Unset tablet/desktop
+padding inherits from smaller screens; explicit zero removes padding. Column gap
+is controlled on the row.
 All four padding sliders are labeled 0–8, mapping to 0–2 grid-guide steps in quarter-step increments.
 A step is one guide column plus its gap, derived in CSS from the document width
 and the responsive 4/8/12-column guides.
+The slider positions map to `--section-spacing-step-0` through
+`--section-spacing-step-8` in `site/src/app/editorial-layouts.css`. Each can be
+adjusted individually; `--section-spacing-unit` controls their shared increment.
 
 Reusable sections are ordinary Sanity documents containing one section. Insert a
 reference from a page or column. Publish the shared document to update every use.
