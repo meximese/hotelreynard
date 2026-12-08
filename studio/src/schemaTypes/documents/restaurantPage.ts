@@ -39,8 +39,8 @@ export default defineType({
     }),
     defineField({
       name: 'menus',
-      title: 'Menus',
-      description: 'Choose and order the menus shown as child pages of the restaurant.',
+      title: 'Featured menus',
+      description: 'Choose and order menu links on the overview. Every menu has its own page under /restaurant.',
       type: 'array',
       of: [
         defineArrayMember({

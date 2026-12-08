@@ -1,6 +1,7 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
+import {verticalAlignField} from './shared/layoutFields'
 
 export default defineType({
   name: 'imageTextBlock',
@@ -10,6 +11,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    {...verticalAlignField, initialValue: 'center', group: 'layout'},
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',

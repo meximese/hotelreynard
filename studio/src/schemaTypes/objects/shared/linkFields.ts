@@ -2,7 +2,14 @@ import {defineField} from 'sanity'
 
 export const internalLinkTargetTypes = [
   {type: 'homePage'},
+  {type: 'roomsPage'},
+  {type: 'offersPage'},
+  {type: 'restaurantPage'},
   {type: 'eventsPage'},
+  {type: 'artworkPage'},
+  {type: 'artist'},
+  {type: 'offer'},
+  {type: 'menu'},
   {type: 'page'},
   {type: 'event'},
   {type: 'room'},

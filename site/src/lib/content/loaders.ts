@@ -1,7 +1,9 @@
 import groq from "groq";
+import {cache} from "react";
+import {getSection, type SiteSection} from "../../../../shared/content-routes";
 import {hasSanityConfig} from "@/lib/sanity/client";
 import {DEFAULT_SANITY_REVALIDATE, sanityFetch} from "@/lib/sanity/fetch";
-import type {Event, EventsPageData, GenericPage, HomePageData, Menu, Room} from "./types";
+import type {Event, GenericPage, HomePageData, PageSection, Room, SectionChild, SectionLandingPageData} from "./types";
 
 const linkProjection = groq`
   {
@@ -14,7 +16,8 @@ const linkProjection = groq`
       _id,
       _type,
       title,
-      slug
+      slug,
+      section
     }
   }
 `;
@@ -22,6 +25,16 @@ const linkProjection = groq`
 const pageSectionsProjection = groq`
   "sections": sections[]{
     ...,
+    _type == "artistFeedBlock" => {
+      "artists": (artists[]->{
+        _id,
+        _type,
+        title,
+        slug,
+        summary,
+        hero{media}
+      })[defined(slug.current)]
+    },
     _type == "roomFeedBlock" => {
       ...,
       "rooms": rooms[]->{
@@ -55,6 +68,12 @@ const pageSectionsProjection = groq`
     _type == "imageTextBlock" => {
       ...,
       "callsToAction": callsToAction[]${linkProjection}
+    },
+    _type == "imageGridBlock" => {
+      cards[]{
+        ...,
+        "callsToAction": callsToAction[]${linkProjection}
+      }
     },
     _type == "inquiryBlock" => {
       ...,
@@ -116,16 +135,6 @@ function emptyHomePage(): HomePageData {
   };
 }
 
-function emptyEventsPage(): EventsPageData {
-  return {
-    _id: "eventsPage",
-    _type: "eventsPage",
-    title: "",
-    pageIntro: [],
-    sections: [],
-  };
-}
-
 export async function getHomePage(): Promise<HomePageData> {
   if (!hasSanityConfig()) {
     return emptyHomePage();
@@ -178,98 +187,37 @@ export async function getUpcomingEvents(limit = 6): Promise<Event[]> {
   return data;
 }
 
-export async function getEventBySlug(slug: string): Promise<Event | null> {
-  if (!hasSanityConfig()) {
-    return null;
-  }
-
-  return sanityFetch<Event | null>({
-    query: groq`*[_type == "event" && slug.current == $slug][0]{
-      _id,
-      _type,
-      title,
-      slug,
-      summary,
-      venueType,
-      startDateTime,
-      "body": body.content,
-      heroImage,
-      "callsToAction": callsToAction[]${linkProjection},
-      seo{noIndex}
-    }`,
-    params: {slug},
-    tags: ["event", `event:${slug}`],
-    revalidate: DEFAULT_SANITY_REVALIDATE,
-  });
+export async function getUpcomingEventsForSections(sections?: PageSection[]) {
+  const limit = Math.max(0, ...(sections || [])
+    .filter((section) => section._type === "eventFeedBlock")
+    .map((section) => section.limit || 3));
+  return limit > 0 ? getUpcomingEvents(limit) : [];
 }
 
-export async function getRoomBySlug(slug: string): Promise<Room | null> {
-  if (!hasSanityConfig()) {
-    return null;
+const menuSectionsProjection = groq`
+  sections[]{
+    _key,
+    title,
+    description,
+    items[]{
+      _key,
+      name,
+      description,
+      multiplePrices,
+      price{amount, label},
+      prices[]{amount, label}
+    }
   }
+`;
 
-  return sanityFetch<Room | null>({
-    query: groq`*[_type == "room" && slug.current == $slug][0]{
-      _id,
-      _type,
-      title,
-      slug,
-      shortDescription,
-      "body": body.content,
-      heroImage,
-      gallery,
-      highlights,
-      isPublicPageEnabled,
-      seo{noIndex}
-    }`,
-    params: {slug},
-    tags: ["room", `room:${slug}`],
-    revalidate: DEFAULT_SANITY_REVALIDATE,
-  });
-}
-
-export async function getMenuBySlug(slug: string): Promise<Menu | null> {
-  if (!hasSanityConfig()) {
-    return null;
-  }
-
-  return sanityFetch<Menu | null>({
-    query: groq`*[_type == "menu" && slug.current == $slug][0]{
-      _id,
-      _type,
-      title,
-      slug,
-      intro,
-      sections[]{
-        _key,
-        title,
-        description,
-        items[]{
-          _key,
-          name,
-          description,
-          multiplePrices,
-          price{amount, label},
-          prices[]{amount, label}
-        }
-      },
-      seo{noIndex}
-    }`,
-    params: {slug},
-    tags: ["menu", `menu:${slug}`],
-    revalidate: DEFAULT_SANITY_REVALIDATE,
-  });
-}
-
-export async function getGenericPageBySlug(slug: string): Promise<GenericPage | null> {
-  if (!hasSanityConfig()) {
-    return null;
-  }
+export const getGenericPageBySlug = cache(async (slug: string): Promise<GenericPage | null> => {
+  if (!hasSanityConfig()) return null;
 
   return sanityFetch<GenericPage | null>({
-    query: groq`*[_type == "page" && slug.current == $slug][0]{
+    query: groq`*[_type == "page" && coalesce(section, "root") == "root" && slug.current == $slug][0]{
       _id,
       _type,
+      section,
       ${pageHeroProjection},
       title,
       pageIntro,
@@ -281,26 +229,98 @@ export async function getGenericPageBySlug(slug: string): Promise<GenericPage | 
     tags: ["page", `page:${slug}`],
     revalidate: DEFAULT_SANITY_REVALIDATE,
   });
-}
+});
 
-export async function getEventsPageData(): Promise<EventsPageData> {
-  if (!hasSanityConfig()) {
-    return emptyEventsPage();
-  }
+export const getSectionLandingPage = cache(async (section: SiteSection): Promise<SectionLandingPageData> => {
+  const definition = getSection(section);
+  const emptyPage: SectionLandingPageData = {
+    _id: definition.landingType,
+    _type: definition.landingType,
+    title: definition.title,
+    pageIntro: [],
+    sections: [],
+  };
+  if (!hasSanityConfig()) return emptyPage;
 
-  const data = await sanityFetch<EventsPageData | null>({
-    query: groq`*[_type == "eventsPage"][0]{
+  const data = await sanityFetch<SectionLandingPageData | null>({
+    query: groq`*[_type == $type && _id == $id][0]{
       _id,
       _type,
       ${pageHeroProjection},
       title,
       pageIntro,
       seo{noIndex},
-      ${pageSectionsProjection}
+      ${pageSectionsProjection},
+      menus[]->{
+        _id,
+        _type,
+        title,
+        slug,
+        intro,
+        ${menuSectionsProjection}
+      }[defined(slug.current)]
     }`,
-    tags: ["eventsPage"],
+    params: {type: definition.landingType, id: definition.landingType},
+    tags: [definition.landingType, definition.detailType, "page", "artist"],
+    revalidate: DEFAULT_SANITY_REVALIDATE,
+  });
+  return data || emptyPage;
+});
+
+export const getSectionChild = cache(async (section: SiteSection, slug: string): Promise<SectionChild | null> => {
+  if (!hasSanityConfig()) return null;
+
+  const definition = getSection(section);
+  const matches = await sanityFetch<SectionChild[]>({
+    query: groq`*[
+      slug.current == $slug && (
+        _type == $detailType || (_type == "page" && section == $section)
+      )
+    ][0...2]{
+      _id,
+      _type,
+      title,
+      slug,
+      section,
+      seo{noIndex},
+      _type in ["page", "artist", "offer"] => {
+        ${pageHeroProjection},
+        pageIntro,
+        summary,
+        ${pageSectionsProjection}
+      },
+      _type in ["room", "event"] => {
+        "body": body.content[]{
+          ...,
+          "markDefs": markDefs[]{
+            ...,
+            _type == "link" => ${linkProjection}
+          }
+        },
+        heroImage
+      },
+      _type == "room" => {
+        shortDescription,
+        gallery,
+        highlights,
+        isPublicPageEnabled
+      },
+      _type == "event" => {
+        summary,
+        venueType,
+        startDateTime,
+        "callsToAction": callsToAction[]${linkProjection}
+      },
+      _type == "menu" => {
+        intro,
+        ${menuSectionsProjection}
+      }
+    }`,
+    params: {section, slug, detailType: definition.detailType},
+    tags: [definition.detailType, "page", "artist", `${section}:${slug}`],
     revalidate: DEFAULT_SANITY_REVALIDATE,
   });
 
-  return data || emptyEventsPage();
-}
+  // A URL must identify one document, even if invalid content bypassed Studio validation.
+  return matches.length === 1 ? matches[0] : null;
+});

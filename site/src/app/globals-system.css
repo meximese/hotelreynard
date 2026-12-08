@@ -1,4 +1,5 @@
 @import "./normalize.css";
 @import "./globals-base.css";
 @import "./globals-components.css";
+@import "./editorial-layouts.css";
 @import "./globals-utilities.css";

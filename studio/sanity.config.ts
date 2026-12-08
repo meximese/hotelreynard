@@ -1,130 +1,77 @@
-import { media } from "sanity-plugin-media";
-import { visionTool } from "@sanity/vision";
-import { defineConfig } from "sanity";
-import { defineDocuments, defineLocations, presentationTool } from "sanity/presentation";
-import { structureTool } from "sanity/structure";
-import { studioDataset, studioProjectId, studioSitePreviewUrl } from "./src/env";
-import { schemaTypes } from "./src/schemaTypes";
-import { deskStructure } from "./src/structure";
+import {media} from 'sanity-plugin-media'
+import {visionTool} from '@sanity/vision'
+import {defineConfig} from 'sanity'
+import {defineDocuments, defineLocations, presentationTool, type DocumentResolver} from 'sanity/presentation'
+import {structureTool} from 'sanity/structure'
+import {documentPath, siteSections} from '../shared/content-routes'
+import {studioDataset, studioProjectId, studioSitePreviewUrl} from './src/env'
+import {schemaTypes} from './src/schemaTypes'
+import {deskStructure} from './src/structure'
 
-const singletonLocation = (title: string, href: string) =>
-  defineLocations({
-    select: {
-      docTitle: "title",
-    },
-    resolve: (document) => ({
-      locations: [
-        {
-          title: document?.docTitle || title,
-          href,
-        },
-      ],
-    }),
-  });
+const singletonTypes = new Set<string>([
+  'siteSettings',
+  'homePage',
+  ...siteSections.map((section) => section.landingType),
+])
+const routableTypes = [
+  'homePage',
+  'page',
+  ...siteSections.flatMap((section) => [section.landingType, section.detailType]),
+]
 
 export default defineConfig({
-  name: "hotelreynard-studio",
-  title: "Hotel Reynard Studio",
+  name: 'hotelreynard-studio',
+  title: 'Hotel Reynard Studio',
   projectId: studioProjectId,
   dataset: studioDataset,
   plugins: [
-    structureTool({ structure: deskStructure }),
+    structureTool({structure: deskStructure}),
     presentationTool({
       previewUrl: {
         initial: studioSitePreviewUrl,
-        previewMode: {
-          enable: "/api/draft-mode/enable",
-        },
+        previewMode: {enable: '/api/draft-mode/enable'},
       },
       resolve: {
         mainDocuments: defineDocuments([
-          { route: "/", type: "homePage" },
-          { route: "/stay", type: "stayPage" },
-          { route: "/restaurant", type: "restaurantPage" },
-          { route: "/events", type: "eventsPage" },
-          { route: "/private-events", type: "privateEventsPage" },
-          { route: "/location", type: "locationPage" },
+          {route: '/', type: 'homePage'},
+          ...siteSections.flatMap((section): DocumentResolver[] => [
+            {
+              route: `/${section.id}`,
+              resolve: () => ({
+                filter: '_type == $type && _id == $id',
+                params: {type: section.landingType, id: section.landingType},
+              }),
+            },
+            {
+              route: `/${section.id}/:slug`,
+              resolve: ({params}) => ({
+                filter: 'slug.current == $slug && (_type == $detailType || (_type == "page" && section == $section))',
+                params: {slug: params.slug, detailType: section.detailType, section: section.id},
+              }),
+            },
+          ]),
           {
-            route: "/rooms/:slug",
-            resolve: ({ params }) => ({
-              filter: '_type == "room" && slug.current == $slug',
-              params: { slug: params.slug },
-            }),
-          },
-          {
-            route: "/events/:slug",
-            resolve: ({ params }) => ({
-              filter: '_type == "event" && slug.current == $slug',
-              params: { slug: params.slug },
-            }),
-          },
-          {
-            route: "/:slug",
-            resolve: ({ params }) => ({
-              filter: '_type == "page" && slug.current == $slug',
-              params: { slug: params.slug },
+            route: '/:slug',
+            resolve: ({params}) => ({
+              filter: '_type == "page" && coalesce(section, "root") == "root" && slug.current == $slug',
+              params: {slug: params.slug},
             }),
           },
         ]),
-        locations: {
-          homePage: singletonLocation("Home", "/"),
-          stayPage: singletonLocation("Stay", "/stay"),
-          restaurantPage: singletonLocation("Restaurant", "/restaurant"),
-          eventsPage: singletonLocation("Events", "/events"),
-          privateEventsPage: singletonLocation("Private events", "/private-events"),
-          locationPage: singletonLocation("Location", "/location"),
-          room: defineLocations({
-            select: {
-              title: "title",
-              slug: "slug.current",
+        locations: Object.fromEntries(routableTypes.map((type) => [
+          type,
+          defineLocations({
+            select: {title: 'title', slug: 'slug.current', section: 'section'},
+            resolve: (document) => {
+              const href = documentPath({
+                _type: type,
+                slug: {current: document?.slug},
+                section: document?.section,
+              })
+              return href ? {locations: [{title: document?.title || href, href}]} : null
             },
-            resolve: (document) =>
-              document?.slug
-                ? {
-                    locations: [
-                      {
-                        title: document.title || "Room",
-                        href: `/rooms/${document.slug}`,
-                      },
-                    ],
-                  }
-                : null,
           }),
-          event: defineLocations({
-            select: {
-              title: "title",
-              slug: "slug.current",
-            },
-            resolve: (document) =>
-              document?.slug
-                ? {
-                    locations: [
-                      {
-                        title: document.title || "Event",
-                        href: `/events/${document.slug}`,
-                      },
-                    ],
-                  }
-                : null,
-          }),
-          page: defineLocations({
-            select: {
-              title: "title",
-              slug: "slug.current",
-            },
-            resolve: (document) =>
-              document?.slug
-                ? {
-                    locations: [
-                      {
-                        title: document.title || "Page",
-                        href: `/${document.slug}`,
-                      },
-                    ],
-                  }
-                : null,
-          }),
-        },
+        ])),
       },
     }),
     media(),
@@ -132,5 +79,19 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    templates: (templates) => [
+      ...templates.filter((template) => !singletonTypes.has(template.schemaType)),
+      ...siteSections.map((section) => ({
+        id: `page-${section.id}`,
+        title: `Page under ${section.title}`,
+        schemaType: 'page',
+        value: {section: section.id},
+      })),
+    ],
   },
-});
+  document: {
+    actions: (actions, context) => singletonTypes.has(context.schemaType)
+      ? actions.filter(({action}) => action !== 'duplicate' && action !== 'delete')
+      : actions,
+  },
+})

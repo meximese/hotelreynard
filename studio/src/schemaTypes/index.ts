@@ -1,10 +1,15 @@
 import event from './documents/event'
+import artist from './documents/artist'
+import artworkPage from './documents/artworkPage'
 import eventsPage from './documents/eventsPage'
 import homePage from './documents/homePage'
 import menu from './documents/menu'
 import restaurantPage from './documents/restaurantPage'
 import page from './documents/page'
 import room from './documents/room'
+import roomsPage from './documents/roomsPage'
+import offersPage from './documents/offersPage'
+import offer from './documents/offer'
 import siteSettings from './documents/siteSettings'
 import artisanFeature from './objects/artisanFeature'
 import bookingButton from './objects/bookingButton'
@@ -19,6 +24,7 @@ import faqItem from './objects/faqItem'
 import galleryBlock from './objects/galleryBlock'
 import heroBlock from './objects/heroBlock'
 import imageBlock from './objects/imageBlock'
+import imageGridBlock from './objects/imageGridBlock'
 import imageTextBlock from './objects/imageTextBlock'
 import inquiryBlock from './objects/inquiryBlock'
 import link from './objects/link'
@@ -32,6 +38,7 @@ import quoteBlock from './objects/quoteBlock'
 import richPortableText from './objects/richPortableText'
 import richTextBlock from './objects/richTextBlock'
 import roomFeedBlock from './objects/roomFeedBlock'
+import artistFeedBlock from './objects/artistFeedBlock'
 import seo from './objects/seo'
 import seoImage from './objects/seoImage'
 import sectionBody from './objects/sectionBody'
@@ -49,7 +56,12 @@ export const schemaTypes = [
   menu,
   restaurantPage,
   eventsPage,
+  artworkPage,
+  artist,
   room,
+  roomsPage,
+  offersPage,
+  offer,
   event,
   page,
   seo,
@@ -76,9 +88,11 @@ export const schemaTypes = [
   heroBlock,
   galleryBlock,
   imageBlock,
+  imageGridBlock,
   imageTextBlock,
   quoteBlock,
   roomFeedBlock,
+  artistFeedBlock,
   bookingEmbedBlock,
   openTableEmbedBlock,
   eventFeedBlock,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SanityImageView } from "@/components/sanity-image";
+import { ImageFigure } from "@/components/image-figure";
 import { BuiText } from "@/components/ui/typography";
 import type { SanityImage } from "@/lib/content/types";
 
@@ -167,13 +167,13 @@ export function StickyScrollGallery({
               key={`${image.asset?._ref || "image"}-${index}`}
               className={`sticky-gallery__item ${index % 2 === 1 ? "is-portrait" : "is-landscape"}`}
             >
-              <SanityImageView
+              <ImageFigure
                 image={image}
                 alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
                 width={1400}
                 height={1100}
                 sizes="(max-width: 900px) 80vw, 40vw"
-                className="sticky-gallery__image"
+                imageClassName="sticky-gallery__image"
               />
             </div>
           ))}

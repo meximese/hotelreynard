@@ -33,6 +33,13 @@ export function PageSections({
             : undefined;
         const textAlignClass = getSectionTextAlignClass(section.textAlign);
         const hasHeader = sectionHasHeader(section);
+        const header = hasHeader ? (
+          <SectionHeader
+            eyebrow={section.eyebrow}
+            title={section.title}
+            alignClassName={textAlignClass}
+          />
+        ) : null;
 
         return (
           <section
@@ -42,14 +49,12 @@ export function PageSections({
             }`.trim()}
             data-sanity={sectionAttr}
           >
-            {hasHeader ? (
-              <SectionHeader
-                eyebrow={section.eyebrow}
-                title={section.title}
-                alignClassName={textAlignClass}
-              />
-            ) : null}
-            <SectionSwitcher section={section} upcomingEvents={upcomingEvents} />
+            {section._type === "imageTextBlock" ? null : header}
+            <SectionSwitcher
+              section={section}
+              upcomingEvents={upcomingEvents}
+              header={section._type === "imageTextBlock" ? header : undefined}
+            />
           </section>
         );
       })}
