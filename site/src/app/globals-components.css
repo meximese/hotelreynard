@@ -142,6 +142,7 @@ body .mews-book-now-button:disabled {
 .site-header-shell--visible {
   transform: translateY(0);
   pointer-events: auto;
+  transition: transform 550ms var(--motion-ease);
 }
 
 .site-header-shell .site-toolbar {
@@ -151,6 +152,7 @@ body .mews-book-now-button:disabled {
 
 .site-header-shell--visible .site-toolbar {
   opacity: 1;
+  transition-duration: 400ms;
   transition-delay: 80ms;
 }
 
