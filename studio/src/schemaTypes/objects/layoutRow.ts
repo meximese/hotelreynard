@@ -1,6 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {DashboardIcon} from '@sanity/icons/Dashboard'
-import {rowLayouts, spacingOptions} from '../../../../shared/content-layout'
+import {gridSpacingOptions, rowLayouts, spacingValues} from '../../../../shared/content-layout'
 import {VisualOptionsInput} from '../../components/VisualOptionsInput'
 import {ColumnsInput} from '../../components/ColumnsInput'
 import {sectionFields} from './shared/sectionFields'
@@ -88,14 +88,16 @@ export default defineType({
     defineField({
       name: 'gap',
       title: 'Column gap',
-      description: 'Space between columns, using the website spacing scale.',
+      description: 'Space between columns, using the same quarter grid-guide steps as section spacing.',
       type: 'string',
       group: 'layout',
-      initialValue: 'lg',
-      options: {list: [...spacingOptions]},
+      initialValue: 'grid025',
+      options: {
+        list: gridSpacingOptions.map(({value}, index) => ({title: String(index), value})),
+      },
       validation: (Rule) =>
         Rule.custom((value) =>
-          !value || spacingOptions.some((option) => option.value === value)
+          !value || Object.hasOwn(spacingValues, value)
             ? true
             : 'Choose a spacing preset.',
         ),

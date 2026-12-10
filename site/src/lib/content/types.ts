@@ -1,7 +1,7 @@
 import type {
   RowLayout,
   SectionSpacing,
-  SpacingToken,
+  SectionSpacingToken,
   SectionWidth,
 } from "../../../../shared/content-layout";
 import type { PortableTextBlock } from "@portabletext/types";
@@ -154,7 +154,7 @@ export interface PageSection {
   contentWidth?: SectionWidth | "default";
   spacing?: SectionSpacing;
   columns?: LayoutColumn[];
-  gap?: SpacingToken;
+  gap?: SectionSpacingToken;
   reverseOnMobile?: boolean;
   _sourceId?: string;
   _sourceKey?: string;
