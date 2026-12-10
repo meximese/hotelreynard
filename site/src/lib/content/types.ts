@@ -67,16 +67,16 @@ export interface MenuSection {
   _key?: string;
   title: string;
   description?: string;
-  items: MenuItem[];
+  items?: MenuItem[] | null;
 }
 
 export interface Menu {
   _id: string;
   _type: "menu";
   title: string;
-  slug: Slug;
+  slug?: Slug | null;
   intro?: string;
-  sections: MenuSection[];
+  sections?: MenuSection[] | null;
   seo?: SeoSettings;
 }
 
@@ -239,7 +239,7 @@ export interface Offer extends ContentPage {
 }
 
 export interface SectionLandingPageData extends ContentPage {
-  menus?: Menu[];
+  menus?: (Menu | null)[] | null;
 }
 
 export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;

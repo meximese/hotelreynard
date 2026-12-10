@@ -3,6 +3,9 @@ import { test } from "node:test";
 import { evaluate, parse } from "groq-js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { MenuRenderer } from "../src/components/menu-renderer";
+import { MenuLinks } from "../src/components/page-templates/menu-links";
+import type { Menu } from "../src/lib/content/types";
 import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
 import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
@@ -35,6 +38,80 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("menu links skip unresolved references and drafts without a usable slug", () => {
+  const menu: Menu = {
+    _id: "menu-dinner",
+    _type: "menu",
+    title: "Dinner",
+    intro: "Seasonal dishes",
+    slug: { _type: "slug", current: "dinner" },
+  };
+  const incompleteMenus: (Menu | null)[] = [
+    null,
+    { ...menu, slug: undefined },
+    { ...menu, slug: null },
+    { ...menu, slug: { _type: "slug", current: "" } },
+    { ...menu, slug: { _type: "slug", current: "  " } },
+  ];
+
+  for (const menus of [undefined, null, [], incompleteMenus]) {
+    assert.equal(renderToStaticMarkup(createElement(MenuLinks, { menus })), "");
+  }
+
+  const markup = renderToStaticMarkup(
+    createElement(MenuLinks, {
+      menus: [
+        ...incompleteMenus,
+        menu,
+        { ...menu, _id: "menu-lunch", title: "Lunch", slug: { _type: "slug", current: "lunch" } },
+      ],
+    }),
+  );
+  assert.equal((markup.match(/<article/g) || []).length, 2);
+  assert.match(markup, /href="\/restaurant\/dinner"[^>]*>Dinner<\/a>/);
+  assert.match(markup, /href="\/restaurant\/lunch"[^>]*>Lunch<\/a>/);
+  assert.match(markup, /Seasonal dishes/);
+  assert.ok(markup.indexOf(">Dinner</a>") < markup.indexOf(">Lunch</a>"));
+});
+
+test("menu previews render while draft sections and items are unset", () => {
+  const menu: Menu = {
+    _id: "drafts.menu-dinner",
+    _type: "menu",
+    title: "Dinner",
+    slug: { _type: "slug", current: "dinner" },
+  };
+
+  for (const sections of [undefined, null, []]) {
+    const markup = renderToStaticMarkup(
+      createElement(MenuRenderer, { menu: { ...menu, sections } }),
+    );
+    assert.match(markup, /class="menu-sections"/);
+    assert.doesNotMatch(markup, /<section/);
+  }
+
+  for (const items of [undefined, null, []]) {
+    const markup = renderToStaticMarkup(
+      createElement(MenuRenderer, {
+        menu: {
+          ...menu,
+          sections: [
+            { _key: "new", title: "New section", items },
+            {
+              _key: "mains",
+              title: "Mains",
+              items: [{ name: "Pasta", price: { amount: 24 } }],
+            },
+          ],
+        },
+      }),
+    );
+    assert.match(markup, /<h2>New section<\/h2>/);
+    assert.match(markup, /<h3>Pasta<\/h3>/);
+    assert.match(markup, /\$24/);
+  }
+});
 
 test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
   const image = {
