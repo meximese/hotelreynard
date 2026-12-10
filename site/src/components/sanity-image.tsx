@@ -2,7 +2,8 @@ import Image, { getImageProps } from "next/image";
 import type { SanityImage } from "@/lib/content/types";
 import { urlFor } from "@/lib/sanity/image";
 
-function getImageDimensions(assetRef?: string) {
+export function getImageDimensions(image: SanityImage) {
+  const assetRef = image.asset?._ref;
   if (!assetRef) {
     return null;
   }
@@ -20,7 +21,13 @@ function getImageDimensions(assetRef?: string) {
     return null;
   }
 
-  return { width, height };
+  const crop = image.crop;
+  const left = Math.round((crop?.left || 0) * width);
+  const top = Math.round((crop?.top || 0) * height);
+  return {
+    width: Math.max(1, Math.round(width - (crop?.right || 0) * width - left)),
+    height: Math.max(1, Math.round(height - (crop?.bottom || 0) * height - top)),
+  };
 }
 
 function getSanityImageProps({
@@ -38,7 +45,7 @@ function getSanityImageProps({
   className?: string;
   sizes: string;
 }) {
-  const dimensions = getImageDimensions(image.asset?._ref);
+  const dimensions = getImageDimensions(image);
   const targetWidth = dimensions ? Math.min(width, dimensions.width) : width;
   const targetHeight = dimensions
     ? Math.round((targetWidth / dimensions.width) * dimensions.height)
@@ -101,7 +108,12 @@ export function SanityImageView({
 
     return (
       <picture>
-        <source media="(max-width: 900px)" srcSet={mobileSrcSet} />
+        <source
+          media="(max-width: 900px)"
+          srcSet={mobileSrcSet}
+          width={mobileImageProps.width}
+          height={mobileImageProps.height}
+        />
         <img {...desktopProps} alt={desktopImageProps.alt} />
       </picture>
     );

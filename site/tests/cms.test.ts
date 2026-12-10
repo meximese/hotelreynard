@@ -1,0 +1,589 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { evaluate, parse } from "groq-js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
+import { CrestHatched } from "../src/components/svg/crest-hatched";
+import { PageSections } from "../src/components/page-sections";
+import { PreviewGrid } from "../src/components/preview-grid";
+import { SectionArtwork } from "../src/components/section-artwork";
+import { getImageDimensions } from "../src/components/sanity-image";
+import {
+  artworkImageUrl,
+  artworkPlacementStyle,
+  resolveArtworkPlacements,
+} from "../src/lib/content/section-artwork";
+import { resolveSectionWidth } from "../../shared/content-layout";
+import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
+import {
+  pageSectionsProjection,
+  pageHeroProjection,
+} from "../src/lib/content/projections";
+import {
+  sectionSpacingStyle,
+  visibleSections,
+} from "../src/lib/content/section-layout";
+import { buildSitemap } from "../src/lib/seo/sitemap";
+import {
+  resolveCmsRedirect,
+  validRedirectDestination,
+} from "../../shared/redirects";
+import { metadataForSeo } from "../src/lib/seo/metadata";
+import {
+  businessStructuredData,
+  eventStructuredData,
+  serializeJsonLd,
+} from "../src/lib/seo/structured-data";
+
+test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
+  const image = {
+    _type: "image",
+    asset: { _type: "reference" as const, _ref: "image-photo-1000x800-jpg" },
+  };
+  assert.deepEqual(getImageDimensions(image), { width: 1000, height: 800 });
+  assert.deepEqual(
+    getImageDimensions({
+      ...image,
+      crop: { _type: "sanity.imageCrop", left: 0.1, right: 0.2, top: 0.25, bottom: 0.125 },
+    }),
+    { width: 700, height: 500 },
+  );
+  assert.deepEqual(
+    getImageDimensions({
+      ...image,
+      asset: { ...image.asset, _ref: "image-photo-3024x4032-jpg" },
+      crop: { _type: "sanity.imageCrop", left: 0, right: 0, top: 0.10338345864661655, bottom: 0.14681765524257692 },
+    }),
+    { width: 3024, height: 3023 },
+  );
+  assert.equal(getImageDimensions({ _type: "image" }), null);
+});
+
+test("artwork inherits responsive settings and preserves explicit zero and false overrides", () => {
+  const image = {
+    asset: {
+      url: "https://cdn.sanity.io/images/project/dataset/sticker-200x200.png",
+    },
+  };
+  const tabletImage = {
+    asset: {
+      url: "https://cdn.sanity.io/images/project/dataset/tablet-200x300.png",
+    },
+  };
+  const placements = resolveArtworkPlacements({
+    mobile: {
+      image,
+      width: 30,
+      offsetX: 15,
+      rotation: -12,
+      position: "topRight",
+      hidden: true,
+    },
+    tablet: { image: tabletImage, width: 20 },
+    desktop: { offsetX: 0, rotation: 0, hidden: false },
+  });
+  assert.equal(placements.mobile.image?.asset?.url, image.asset.url);
+  assert.equal(placements.desktop.image?.asset?.url, tabletImage.asset.url);
+  assert.equal(placements.desktop.width, 20);
+  assert.equal(placements.desktop.position, "topRight");
+  assert.equal(placements.desktop.offsetX, 0);
+  assert.equal(placements.desktop.hidden, false);
+  const style = artworkPlacementStyle(placements) as Record<string, string>;
+  assert.equal(style["--artwork-rotation-desktop"], "0deg");
+  assert.equal(style["--artwork-display-mobile"], "none");
+  assert.equal(style["--artwork-display-desktop"], "block");
+  assert.equal(style["--artwork-tx-mobile"], "-100%");
+  assert.equal(style["--artwork-width-tablet"], "20%");
+  assert.equal(
+    resolveArtworkPlacements({ desktop: { image } }).mobile.image?.asset?.url,
+    image.asset.url,
+  );
+  assert.match(artworkImageUrl(image, 768) || "", /fit=max&auto=format$/);
+});
+
+test("section artwork resolves image assets in sections, columns, and reusable references", async () => {
+  const section = {
+    _key: "copy",
+    _type: "richTextBlock",
+    artwork: [
+      {
+        _key: "badge",
+        layer: "foreground",
+        desktop: {
+          image: {
+            _type: "image",
+            asset: { _type: "reference", _ref: "image-sticker" },
+          },
+        },
+      },
+    ],
+  };
+  const dataset = [
+    {
+      _id: "image-sticker",
+      _type: "sanity.imageAsset",
+      url: "https://cdn.sanity.io/images/project/dataset/sticker-200x200.png",
+      metadata: { dimensions: { width: 200, height: 200 } },
+    },
+    { _id: "shared", _type: "reusableSection", sections: [section] },
+    {
+      _id: "page",
+      sections: [
+        section,
+        { _type: "reference", _ref: "shared", _key: "reuse" },
+        {
+          _type: "layoutRow",
+          columns: [
+            {
+              content: [{ _type: "reference", _ref: "shared", _key: "nested" }],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const result = await (
+    await evaluate(parse(`*[_id == "page"][0]{${pageSectionsProjection}}`), {
+      dataset,
+    })
+  ).get();
+  for (const item of [
+    result.sections[0],
+    result.sections[1],
+    result.sections[2].columns[0].content[0],
+  ]) {
+    assert.equal(
+      item.artwork[0].desktop.image.asset.metadata.dimensions.width,
+      200,
+    );
+    const markup = renderToStaticMarkup(
+      createElement(PageSections, { sections: [item] }),
+    );
+    assert.match(markup, /data-has-artwork="true"/);
+    assert.match(
+      markup,
+      /class="section-artwork" aria-hidden="true" data-layer="foreground"/,
+    );
+    assert.match(markup, /<source media="\(min-width: 1024px\)"/);
+    assert.match(markup, /alt=""/);
+    assert.doesNotMatch(markup, /data-artwork-overflow="visible"/);
+  }
+  assert.equal(
+    renderToStaticMarkup(
+      createElement(SectionArtwork, { artwork: [{ mobile: {} }] }),
+    ),
+    "",
+  );
+});
+
+test("page widths normalize old defaults and expose four explicit section widths", () => {
+  assert.equal(resolveSectionWidth(), "document");
+  assert.equal(resolveSectionWidth("default"), "document");
+  for (const contentWidth of ["bleed", "full", "document", "narrow"] as const) {
+    const markup = renderToStaticMarkup(
+      createElement(PageSections, {
+        sections: [
+          {
+            _key: contentWidth,
+            _type: "richTextBlock",
+            contentWidth,
+            content: [],
+          },
+        ],
+      }),
+    );
+    assert.match(markup, new RegExp(`data-content-width="${contentWidth}"`));
+  }
+});
+
+test("preview guides start checked and keep decorative markup hidden from accessibility", () => {
+  const markup = renderToStaticMarkup(createElement(PreviewGrid));
+  assert.match(markup, /type="checkbox"[^>]*checked/);
+  assert.match(markup, /class="preview-grid" aria-hidden="true"/);
+  assert.equal((markup.match(/<span>/g) || []).length, 12);
+});
+
+test("gallery image controls find their mode through keyed columns and reusable documents", () => {
+  const gallery = {
+    _type: "galleryBlock",
+    _key: "gallery",
+    displayMode: "repeater",
+    images: [{ _key: "image" }],
+  };
+  const document = {
+    _id: "page",
+    _type: "page",
+    _createdAt: "",
+    _updatedAt: "",
+    _rev: "",
+    sections: [
+      { _key: "row", columns: [{ _key: "column", content: [gallery] }] },
+    ],
+  };
+  const path = [
+    "sections",
+    { _key: "row" },
+    "columns",
+    { _key: "column" },
+    "content",
+    { _key: "gallery" },
+    "images",
+    { _key: "image" },
+    "size",
+  ];
+  assert.equal(
+    galleryModeForImageField({
+      document,
+      path,
+      parent: {},
+      value: undefined,
+      currentUser: null,
+    }),
+    "repeater",
+  );
+  assert.equal(
+    galleryModeForImageField({
+      document: { ...document, _type: "reusableSection", sections: [gallery] },
+      path: [
+        "sections",
+        { _key: "gallery" },
+        "images",
+        { _key: "image" },
+        "size",
+      ],
+      parent: {},
+      value: undefined,
+      currentUser: null,
+    }),
+    "repeater",
+  );
+});
+
+test("saved Portable Text bodies render through the current plain-text section contract", async () => {
+  const body = [
+    {
+      _type: "block",
+      _key: "copy",
+      style: "normal",
+      markDefs: [],
+      children: [
+        { _type: "span", _key: "text", text: "A slower stay.", marks: [] },
+      ],
+    },
+  ];
+  const section = {
+    _type: "imageTextBlock",
+    _key: "split",
+    title: "Stay",
+    body,
+  };
+  const dataset = [
+    { _id: "shared", _type: "reusableSection", sections: [section] },
+    {
+      _id: "page",
+      hero: { body },
+      sections: [
+        section,
+        {
+          _type: "imageTextBlock",
+          _key: "plain",
+          body: "Plain text still works.",
+        },
+        {
+          _type: "imageGridBlock",
+          _key: "cards",
+          cards: [{ _key: "card", body }],
+        },
+        { _type: "reference", _ref: "shared", _key: "reuse" },
+        {
+          _type: "layoutRow",
+          columns: [
+            {
+              content: [
+                section,
+                { _type: "reference", _ref: "shared", _key: "nested-reuse" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const result = await (
+    await evaluate(
+      parse(
+        `*[_id == "page"][0]{${pageHeroProjection}, ${pageSectionsProjection}}`,
+      ),
+      { dataset },
+    )
+  ).get();
+  const markup = renderToStaticMarkup(
+    createElement(ImageTextBlockSection, {
+      section: result.sections[0],
+      textAlignClass: "text-align-left",
+    }),
+  );
+  assert.match(markup, /A slower stay\./);
+  assert.equal(result.sections[0].body, "A slower stay.");
+  assert.equal(result.sections[1].body, "Plain text still works.");
+  assert.equal(result.sections[2].cards[0].body, "A slower stay.");
+  assert.equal(result.sections[3].body, "A slower stay.");
+  assert.equal(result.sections[4].columns[0].content[0].body, "A slower stay.");
+  assert.equal(result.sections[4].columns[0].content[1].body, "A slower stay.");
+  assert.equal(result.hero.body, "A slower stay.");
+});
+
+test("the crest renders without React SVG attribute warnings", () => {
+  const messages: unknown[][] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => {
+    messages.push(args);
+  };
+  try {
+    const markup = renderToStaticMarkup(createElement(CrestHatched));
+    assert.match(markup, /clip-path=/);
+    assert.deepEqual(messages, []);
+  } finally {
+    console.error = original;
+  }
+});
+
+test("GROQ resolves reusable sections and links at both page and column levels", async () => {
+  const section = {
+    _key: "shared-content",
+    _type: "imageTextBlock",
+    callsToAction: [
+      {
+        linkType: "internal",
+        reference: { _type: "reference", _ref: "dining" },
+      },
+    ],
+  };
+  const reference = { _type: "reference", _ref: "shared", _key: "ref" };
+  const dataset = [
+    { _id: "shared", _type: "reusableSection", sections: [section] },
+    {
+      _id: "dining",
+      _type: "page",
+      title: "Dining",
+      slug: { current: "dining" },
+    },
+    {
+      _id: "home",
+      sections: [
+        reference,
+        {
+          _type: "layoutRow",
+          _key: "row",
+          columns: [{ _key: "left", content: [reference] }],
+        },
+      ],
+    },
+  ];
+  const result = await (
+    await evaluate(parse(`*[_id == "home"][0]{${pageSectionsProjection}}`), {
+      dataset,
+    })
+  ).get();
+  assert.equal(result.sections[0]._type, "imageTextBlock");
+  assert.equal(result.sections[0]._key, "ref");
+  assert.equal(result.sections[0]._sourceId, "shared");
+  assert.equal(result.sections[0]._sourceKey, "shared-content");
+  assert.equal(
+    result.sections[0].callsToAction[0].reference.slug.current,
+    "dining",
+  );
+  assert.equal(
+    result.sections[1].columns[0].content[0].callsToAction[0].reference._id,
+    "dining",
+  );
+});
+
+test("spacing preserves explicit zero and emits only recognized design tokens", () => {
+  assert.deepEqual(
+    sectionSpacingStyle({
+      base: { bottom: "none", left: "gutter" },
+      tablet: { top: "lg", bottom: "gutter2" },
+      desktop: { right: "section", bottom: "gutter4" },
+    }),
+    {
+      "--section-bottom-base": "0",
+      "--section-left-base": "var(--gutter)",
+      "--section-top-tablet": "var(--space-lg)",
+      "--section-bottom-tablet": "calc(var(--gutter) * 2)",
+      "--section-right-desktop": "var(--section-space)",
+      "--section-bottom-desktop": "calc(var(--gutter) * 4)",
+    },
+  );
+  assert.deepEqual(sectionSpacingStyle({ base: { top: "bad" as never } }), {});
+  assert.deepEqual(
+    sectionSpacingStyle({
+      base: { left: "grid0", right: "grid05" },
+      desktop: { left: "grid1", right: "grid2" },
+    }),
+    {
+      "--section-left-base": "var(--section-spacing-step-0)",
+      "--section-right-base": "var(--section-spacing-step-2)",
+      "--section-left-desktop": "var(--section-spacing-step-4)",
+      "--section-right-desktop": "var(--section-spacing-step-8)",
+    },
+  );
+});
+
+test("redirects collapse chains, preserve temporary status, and reject cycles and unsafe addresses", () => {
+  assert.deepEqual(
+    resolveCmsRedirect("/old/", [
+      { source: "/old", destination: "/middle" },
+      { source: "/middle", destination: "/restaurant", permanent: false },
+    ]),
+    { destination: "/restaurant", permanent: false },
+  );
+  assert.equal(
+    resolveCmsRedirect("/a", [
+      { source: "/a", destination: "/b" },
+      { source: "/b", destination: "/a" },
+    ]),
+    undefined,
+  );
+  assert.equal(
+    resolveCmsRedirect("/a", [
+      { source: "/a", destination: "/b" },
+      { source: "/a/", destination: "/c" },
+    ]),
+    undefined,
+  );
+  for (const destination of [
+    "//evil.example",
+    "/\\evil.example",
+    "javascript:alert(1)",
+    "https://user:pass@example.com",
+  ]) {
+    assert.equal(validRedirectDestination(destination), false);
+  }
+});
+
+test("sitemap excludes hidden rooms, noindex, redirected and ambiguous routes", () => {
+  const document = {
+    _id: "homePage",
+    _type: "homePage",
+    _updatedAt: "2026-12-01T00:00:00Z",
+  };
+  const sitemap = buildSitemap(
+    [
+      document,
+      {
+        _id: "room",
+        _type: "room",
+        slug: { current: "private" },
+        isPublicPageEnabled: false,
+      },
+      {
+        _id: "noindex",
+        _type: "page",
+        slug: { current: "secret" },
+        seo: { noIndex: true },
+      },
+      { _id: "old", _type: "page", slug: { current: "old" } },
+      { _id: "offer", _type: "offer", slug: { current: "winter" } },
+      {
+        _id: "duplicate",
+        _type: "page",
+        section: "offers",
+        slug: { current: "winter" },
+      },
+      { _id: "restaurantPage", _type: "restaurantPage" },
+      { _id: "faq", _type: "page", section: "rooms", slug: { current: "faq" } },
+    ],
+    "https://hotel.example",
+    [{ source: "/old", destination: "/restaurant" }],
+  );
+  assert.deepEqual(
+    sitemap.map(({ url }) => url),
+    [
+      "https://hotel.example/",
+      "https://hotel.example/restaurant",
+      "https://hotel.example/rooms/faq",
+    ],
+  );
+  assert.equal(sitemap[0].lastModified, document._updatedAt);
+});
+
+test("metadata applies page overrides and site defaults with canonical and social URLs", () => {
+  process.env.NEXT_PUBLIC_SITE_URL = "https://hotel.example";
+  const metadata = metadataForSeo(
+    { metaTitle: "Dine with us", noIndex: true },
+    {
+      path: "/restaurant",
+      title: "Restaurant",
+      settings: { seo: { metaDescription: "Local ingredients" } },
+    },
+  );
+  assert.equal(metadata.title, "Dine with us");
+  assert.equal(metadata.description, "Local ingredients");
+  assert.equal(
+    metadata.alternates?.canonical,
+    "https://hotel.example/restaurant",
+  );
+  assert.equal((metadata.robots as { index: boolean }).index, false);
+  assert.equal(metadata.openGraph?.url, "https://hotel.example/restaurant");
+});
+
+test("JSON-LD uses authoritative fields, omits absent businesses, and escapes script boundaries", () => {
+  process.env.NEXT_PUBLIC_SITE_URL = "https://hotel.example";
+  assert.equal(businessStructuredData({}), undefined);
+  const settings = {
+    hotel: { name: "Reynard", address: { locality: "Troutdale" } },
+  };
+  const data = businessStructuredData(settings);
+  assert.equal(data?.["@graph"].length, 1);
+  assert.equal(data?.["@graph"][0]?.["@type"], "Hotel");
+  const event = eventStructuredData(
+    {
+      _id: "event",
+      _type: "event",
+      title: "Dinner",
+      slug: { _type: "slug", current: "dinner" },
+      startDateTime: "2026-12-20T18:00:00-08:00",
+      status: "cancelled",
+    },
+    settings,
+  );
+  assert.equal(event?.eventStatus, "https://schema.org/EventCancelled");
+  assert.equal(
+    serializeJsonLd({ name: "</script><script>alert(1)</script>" }).includes(
+      "<",
+    ),
+    false,
+  );
+});
+
+test("hidden rows suppress their nested feeds and visible columns retain their feed limits", () => {
+  const sections = visibleSections([
+    {
+      _type: "layoutRow",
+      hidden: true,
+      columns: [
+        { _key: "hidden", content: [{ _type: "eventFeedBlock", limit: 9 }] },
+      ],
+    },
+    {
+      _type: "layoutRow",
+      columns: [
+        {
+          _key: "visible",
+          content: [
+            { _type: "eventFeedBlock", limit: 5 },
+            { _type: "eventFeedBlock", hidden: true, limit: 8 },
+          ],
+        },
+      ],
+    },
+  ]);
+  assert.deepEqual(
+    sections
+      .filter(({ _type }) => _type === "eventFeedBlock")
+      .map(({ limit }) => limit),
+    [5],
+  );
+});

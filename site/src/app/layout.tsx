@@ -1,4 +1,8 @@
-import type { Metadata } from "next";
+import { siteMetadata } from "@/lib/seo/metadata";
+import { getSiteSettings } from "@/lib/seo/site-settings";
+import { businessStructuredData } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/json-ld";
+import { PreviewGrid } from "@/components/preview-grid";
 import { draftMode } from "next/headers";
 import Script from "next/script";
 import { VisualEditing } from "next-sanity/visual-editing";
@@ -11,16 +15,14 @@ import { getVisualEditingEnabled } from "@/lib/sanity/preview";
 import "lenis/dist/lenis.css";
 import "./globals-system.css";
 
-export const metadata: Metadata = {
-  title: "Hotel Reynard",
-  description: "Hotel Reynard web experience",
-};
+export const generateMetadata = siteMetadata;
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
   const draft = await draftMode();
   const visualEditingEnabled = getVisualEditingEnabled() && draft.isEnabled;
 
@@ -39,6 +41,8 @@ export default async function RootLayout({
         />
       </head>
       <body className="striped">
+        {draft.isEnabled ? <PreviewGrid /> : null}
+        <JsonLd data={businessStructuredData(settings)} />
         <Providers>
           <OpenTableProvider>
             <SiteHeaderShell />

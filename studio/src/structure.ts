@@ -39,7 +39,9 @@ export const deskStructure: StructureResolver = (S) =>
                   .id(`${section.id}-overview`)
                   .title(`Overview /${section.id}`)
                   .icon(sectionIcons[section.id])
-                  .child(S.editor().schemaType(section.landingType).documentId(section.landingType)),
+                  .child(
+                    S.editor().schemaType(section.landingType).documentId(section.landingType),
+                  ),
                 S.listItem()
                   .id(`${section.id}-children`)
                   .title('Child pages')
@@ -71,6 +73,11 @@ export const deskStructure: StructureResolver = (S) =>
             .filter('_type == "page" && coalesce(section, "root") == "root"')
             .initialValueTemplates([S.initialValueTemplateItem('page')]),
         ),
+      S.listItem()
+        .title('Reusable sections')
+        .schemaType('reusableSection')
+        .child(S.documentTypeList('reusableSection')),
+      S.listItem().title('Redirects').schemaType('redirect').child(S.documentTypeList('redirect')),
       S.divider(),
       S.listItem()
         .id('settings')

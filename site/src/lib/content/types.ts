@@ -1,6 +1,13 @@
-import type {PortableTextBlock} from "@portabletext/types";
-import type {Image, Slug} from "@sanity/types";
-import type {PageParent} from "../../../../shared/content-routes";
+import type {
+  RowLayout,
+  SectionSpacing,
+  SpacingToken,
+  SectionWidth,
+} from "../../../../shared/content-layout";
+import type { PortableTextBlock } from "@portabletext/types";
+import type { Image, Slug } from "@sanity/types";
+import type { PageParent } from "../../../../shared/content-routes";
+import type { SectionArtworkLayer } from "../../../../shared/section-artwork";
 
 export interface SanityImage extends Image {
   alt?: string;
@@ -37,6 +44,9 @@ export interface SanityLink {
 
 export interface SeoSettings {
   noIndex?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  openGraphImage?: SanityImage;
 }
 
 export interface MenuPrice {
@@ -103,6 +113,8 @@ export interface Event {
   summary?: string;
   venueType?: string;
   startDateTime?: string;
+  endDateTime?: string;
+  status?: string;
   body?: PortableTextBlock[];
   heroImage?: SanityImage;
   callsToAction?: SanityLink[];
@@ -128,7 +140,24 @@ export interface ImageGridCard {
   callsToAction?: SanityLink[];
 }
 
+export interface LayoutColumn {
+  _key: string;
+  verticalAlign?: "top" | "center" | "bottom";
+  content?: PageSection[];
+}
+
 export interface PageSection {
+  artwork?: SectionArtworkLayer[];
+  clipArtwork?: boolean;
+  hidden?: boolean;
+  anchor?: string;
+  contentWidth?: SectionWidth | "default";
+  spacing?: SectionSpacing;
+  columns?: LayoutColumn[];
+  gap?: SpacingToken;
+  reverseOnMobile?: boolean;
+  _sourceId?: string;
+  _sourceKey?: string;
   _key?: string;
   _type: string;
   title?: string;
@@ -136,7 +165,7 @@ export interface PageSection {
   body?: string;
   quote?: string;
   attribution?: string;
-  layout?: "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
+  layout?: RowLayout | "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
   displayMode?: "grid" | "vertical" | "custom" | "stickyScroll" | "repeater";
   blockAlign?: "left" | "center" | "right";
   verticalAlign?: "top" | "center" | "bottom";

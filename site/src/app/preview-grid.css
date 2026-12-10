@@ -1,0 +1,92 @@
+.preview-grid-toggle {
+  position: fixed;
+  inset: auto var(--space-md) var(--space-md) auto;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-accent);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: var(--type-small) var(--font-body);
+  cursor: pointer;
+}
+.preview-grid {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+body:has(.preview-grid-toggle__input:checked) .preview-grid {
+  display: block;
+}
+.preview-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--gutter);
+  border-inline: 1px solid rgb(172 46 70 / 45%);
+}
+.preview-grid__document {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-guide-columns), minmax(0, 1fr));
+  gap: var(--grid-guide-gap);
+  width: min(calc(100% - 2 * var(--gutter)), var(--document-width));
+  height: 100%;
+  margin-inline: auto;
+  box-shadow: inset 1px 0 rgb(172 46 70 / 45%), inset -1px 0 rgb(172 46 70 / 45%);
+}
+.preview-grid__document > span {
+  background: rgb(172 46 70 / 5%);
+  border-inline: 1px solid rgb(172 46 70 / 12%);
+}
+.preview-grid__document::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: min(100%, var(--narrow-width));
+  transform: translateX(-50%);
+  border-inline: 1px dashed rgb(34 107 146 / 60%);
+}
+body:has(.preview-grid-toggle__input:checked) .page-sections > .page-section {
+  outline: 1px dashed rgb(34 107 146 / 35%);
+  outline-offset: -1px;
+}
+body:has(.preview-grid-toggle__input:checked) .layout-column {
+  position: relative;
+}
+body:has(.preview-grid-toggle__input:checked) .layout-column::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  outline: 1px dashed rgb(172 46 70 / 65%);
+  outline-offset: -1px;
+  background: rgb(172 46 70 / 3%);
+}
+@media (max-width: 1023px) {
+  .preview-grid__document > span:nth-child(n + 9) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .preview-grid__document > span:nth-child(n + 5) {
+    display: none;
+  }
+}
+@media print {
+  .preview-grid,
+  .preview-grid-toggle {
+    display: none !important;
+  }
+  body:has(.preview-grid-toggle__input:checked) .page-sections > .page-section {
+    outline: none;
+  }
+  body:has(.preview-grid-toggle__input:checked) .layout-column::after {
+    display: none;
+  }
+}
