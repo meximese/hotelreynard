@@ -1,6 +1,110 @@
+:root {
+  --section-stack-gap: clamp(3.5rem, 8vw, 7.5rem);
+  --section-spacing-unit: calc(var(--grid-guide-step) / 4);
+  --section-spacing-step-0: 0px;
+  --section-spacing-step-1: var(--section-spacing-unit);
+  --section-spacing-step-2: calc(var(--section-spacing-unit) * 2);
+  --section-spacing-step-3: calc(var(--section-spacing-unit) * 3);
+  --section-spacing-step-4: calc(var(--section-spacing-unit) * 4);
+  --section-spacing-step-5: calc(var(--section-spacing-unit) * 5);
+  --section-spacing-step-6: calc(var(--section-spacing-unit) * 6);
+  --section-spacing-step-7: calc(var(--section-spacing-unit) * 7);
+  --section-spacing-step-8: calc(var(--section-spacing-unit) * 8);
+}
+
 .section__content--wide {
   width: 100%;
   min-width: 0;
+}
+
+/* Sibling margins provide the baseline gap; slider padding stays inside sections. */
+.page-sections {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+.page-sections > section + section {
+  margin-top: var(--section-stack-gap);
+}
+.page-sections > .page-section {
+  --section-top-base: initial;
+  --section-right-base: initial;
+  --section-bottom-base: initial;
+  --section-left-base: initial;
+  --section-top-tablet: initial;
+  --section-right-tablet: initial;
+  --section-bottom-tablet: initial;
+  --section-left-tablet: initial;
+  --section-top-desktop: initial;
+  --section-right-desktop: initial;
+  --section-bottom-desktop: initial;
+  --section-left-desktop: initial;
+  min-width: 0;
+  padding-top: var(--section-top-base, 0);
+  padding-right: var(--section-right-base, 0);
+  padding-bottom: var(--section-bottom-base, 0);
+  padding-left: var(--section-left-base, 0);
+  scroll-margin-top: var(--header-offset);
+}
+.page-sections--nested > .page-section > .section__head {
+  padding-bottom: 0;
+}
+.layout-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  min-width: 0;
+}
+.layout-row[data-reverse-mobile="true"] {
+  flex-direction: column-reverse;
+}
+.layout-column {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .page-sections > .page-section {
+    padding-top: var(--section-top-tablet, var(--section-top-base, 0));
+    padding-right: var(--section-right-tablet, var(--section-right-base, 0));
+    padding-bottom: var(--section-bottom-tablet, var(--section-bottom-base, 0));
+    padding-left: var(--section-left-tablet, var(--section-left-base, 0));
+  }
+  .layout-row {
+    display: grid;
+    grid-template-columns: var(--layout-columns);
+    align-items: start;
+  }
+  .layout-row[data-layout="quarters"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layout-column[data-align="center"] {
+    align-self: center;
+  }
+  .layout-column[data-align="bottom"] {
+    align-self: end;
+  }
+}
+@media (min-width: 1024px) {
+  .layout-row[data-layout="quarters"] {
+    grid-template-columns: var(--layout-columns);
+  }
+  .page-sections > .page-section {
+    padding-top: var(
+      --section-top-desktop,
+      var(--section-top-tablet, var(--section-top-base, 0))
+    );
+    padding-right: var(
+      --section-right-desktop,
+      var(--section-right-tablet, var(--section-right-base, 0))
+    );
+    padding-bottom: var(
+      --section-bottom-desktop,
+      var(--section-bottom-tablet, var(--section-bottom-base, 0))
+    );
+    padding-left: var(
+      --section-left-desktop,
+      var(--section-left-tablet, var(--section-left-base, 0))
+    );
+  }
 }
 
 .image-figure {
@@ -69,11 +173,6 @@
 .split-feature__copy {
   width: 100%;
   min-width: 0;
-}
-
-.split-feature__media .image-figure__image {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
 }
 
 .split-feature__copy {

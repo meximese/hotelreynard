@@ -23,14 +23,14 @@ export function MenuRenderer({menu}: {menu: Menu}) {
     <div className="menu-renderer">
       {menu.intro ? <p className="menu-intro">{menu.intro}</p> : null}
       <div className="menu-sections">
-        {menu.sections.map((section, sectionIndex) => (
+        {(menu.sections ?? []).map((section, sectionIndex) => (
           <section className="menu-section" key={section._key || `${section.title}-${sectionIndex}`}>
             <header className="menu-section__header">
               <h2>{section.title}</h2>
               {section.description ? <p>{section.description}</p> : null}
             </header>
             <ul className="menu-items">
-              {section.items.map((item, itemIndex) => (
+              {(section.items ?? []).map((item, itemIndex) => (
                 <li className="menu-item" key={item._key || `${item.name}-${itemIndex}`}>
                   <div className="menu-item__copy">
                     <h3>{item.name}</h3>

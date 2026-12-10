@@ -1,0 +1,500 @@
+/* Shared editorial treatments; content structure and widths remain CMS-owned. */
+:root {
+  --panel-radius: 0.25rem;
+  --control-radius: 0.25rem;
+  --panel-padding: clamp(1.25rem, 3vw, 2.75rem);
+  --floating-panel-padding-inline: clamp(0.65rem, 2vw, 1.5rem);
+  --floating-panel-max-width: calc(
+    var(--document-width) + 2 * var(--floating-panel-padding-inline)
+  );
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header-shell {
+  padding: var(--space-sm) var(--gutter) 0;
+}
+
+.site-header,
+.site-header--compact {
+  width: min(100%, var(--floating-panel-max-width));
+  margin-inline: auto;
+  padding: 0.5rem var(--floating-panel-padding-inline);
+  border: var(--border-subtle);
+  border-radius: var(--panel-radius);
+  background: var(--color-surface);
+  backdrop-filter: none;
+  box-shadow: var(--shadow-raised);
+}
+
+.site-header > .site-toolbar {
+  width: 100%;
+}
+
+.toolbar-brand-logo {
+  width: clamp(4rem, 7vw, 5.5rem);
+}
+
+/* Filled actions feel like small printed tickets. Inline links stay lighter. */
+:is(.ui-action--button, .button-link),
+.cta-row > .ui-action--inline,
+.newsletter-form .ui-action {
+  justify-content: center;
+  min-height: var(--control-min-height);
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--control-radius);
+  background: var(--color-accent);
+  color: var(--color-white);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Mews must retain the isolation from OpenTable's injected global styles. */
+body .mews-book-now-button {
+  justify-content: center !important;
+  min-height: var(--control-min-height) !important;
+  padding: 0.8rem 1.3rem !important;
+  border: 1px solid var(--color-accent) !important;
+  border-radius: var(--control-radius) !important;
+  background: var(--color-accent) !important;
+  color: var(--color-white) !important;
+}
+
+body .mews-book-now-button:disabled {
+  color: var(--color-white) !important;
+  opacity: 0.65;
+}
+
+.site-toolbar .ui-action--inline,
+.splash-backdrop__detail-row > .ui-action--inline {
+  justify-content: center;
+  min-height: var(--control-min-height);
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--control-radius);
+  color: var(--color-accent);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+:where(.ui-action, .button-link, .text-link) {
+  transition:
+    translate 220ms var(--motion-ease),
+    rotate 220ms var(--motion-ease),
+    box-shadow 220ms var(--motion-ease),
+    background-color 220ms ease;
+}
+
+.ui-action:disabled {
+  cursor: wait;
+}
+
+.ui-action > .type-body {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Keep the splash in normal flow so its artwork and actions fit short screens. */
+.splash-backdrop--row {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4svh, 3rem) var(--gutter);
+}
+
+.splash-backdrop--row .splash-backdrop__center {
+  position: relative;
+  inset: auto;
+  transform: none;
+  padding: 0;
+  gap: var(--space-lg);
+}
+
+.splash-backdrop__composite {
+  gap: clamp(1rem, 3vh, 2rem);
+}
+
+.splash-backdrop__crest {
+  width: min(18vw, 4.5rem, 10svh);
+  margin: 0;
+}
+
+.splash-backdrop__logo {
+  width: min(78vw, 48rem, 78svh);
+  margin: 0;
+}
+
+.splash-backdrop__headline {
+  max-width: 38ch;
+  margin: 0;
+  font-size: var(--type-h3);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+.splash-backdrop__detail-row {
+  width: 100%;
+  margin: 0;
+  gap: var(--space-md);
+}
+
+.splash-backdrop__detail-row + .splash-backdrop__detail-row > .ui-action--button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.page-shell {
+  padding-top: calc(var(--header-offset) + 2rem);
+}
+
+.page-shell > .hero {
+  justify-items: center;
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 16ch;
+  color: var(--color-accent);
+  line-height: 1.02;
+}
+
+.hero .lede {
+  max-width: 42rem;
+  font-family: var(--font-heading-light);
+  font-size: var(--type-intro);
+  line-height: var(--leading-relaxed);
+}
+
+.page-top-hero {
+  padding: var(--space-lg) 0 clamp(2rem, 4vw, 4rem);
+}
+
+:is(.home-hero-image, .image-figure__image, .card-image) {
+  border-radius: var(--panel-radius);
+}
+
+.image-figure__caption,
+.page-top-hero__caption {
+  padding-inline: var(--space-sm);
+}
+
+.section__head {
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+}
+
+.section__title {
+  color: var(--color-accent);
+  line-height: var(--leading-heading);
+}
+
+:is(.section__eyebrow, .hero > .type-eyebrow) {
+  display: inline-flex;
+  justify-self: start;
+  color: var(--color-accent);
+  line-height: 1.3;
+}
+
+:is(.text-align-center, .hero) > .type-eyebrow {
+  justify-self: center;
+}
+
+.text-align-right > .section__eyebrow {
+  justify-self: end;
+}
+
+.rich-body p {
+  max-width: 68ch;
+}
+
+.text-align-center .rich-body p {
+  margin-inline: auto;
+}
+
+.text-align-right .rich-body p {
+  margin-left: auto;
+}
+
+.split-feature__copy {
+  gap: var(--space-lg);
+}
+
+.card {
+  height: 100%;
+}
+
+.card-stack > div:first-child {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.card h3 {
+  color: var(--color-accent);
+}
+
+.card-grid,
+.home-grid {
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.tag-list li {
+  padding: 0.35rem 0.7rem;
+  border: var(--border-subtle);
+  border-radius: 0.2rem;
+}
+
+.quote-block {
+  color: var(--color-accent);
+}
+
+.quote-block blockquote {
+  font-size: var(--type-intro);
+}
+
+.menu-section__header h2 {
+  color: var(--color-accent);
+}
+
+.menu-item__prices {
+  color: var(--color-accent);
+  font-size: var(--type-body);
+}
+
+.content-accordion {
+  border-top: 1px solid var(--color-accent);
+}
+
+.accordion-trigger {
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  cursor: pointer;
+}
+
+.accordion-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.7rem;
+  border: var(--border-subtle);
+  border-radius: 50%;
+  color: var(--color-accent);
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.dialog-panel,
+.inquiry-panel {
+  border-radius: var(--panel-radius);
+}
+
+.newsletter-form input,
+.field-input {
+  padding: 0.8rem 1rem;
+  border: var(--border-subtle);
+  border-radius: var(--control-radius);
+  background: var(--color-surface-soft);
+}
+
+.newsletter-form__row {
+  align-items: stretch;
+}
+
+@media (max-width: 767px) {
+  .site-header-shell {
+    padding-top: 0.5rem;
+  }
+
+  .site-toolbar {
+    gap: var(--space-xs);
+  }
+
+  .site-toolbar .ui-action,
+  body .site-toolbar .mews-book-now-button {
+    padding: 0.7rem !important;
+    font-size: var(--type-small) !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap;
+  }
+
+  .page-shell {
+    padding-top: calc(var(--header-offset) + 1rem);
+  }
+}
+
+@media (max-width: 374px) {
+  .toolbar-brand-logo {
+    width: 3rem;
+  }
+
+  .site-toolbar .ui-action,
+  body .site-toolbar .mews-book-now-button {
+    padding-inline: 0.4rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.ui-action--button, .button-link, .cta-row > .ui-action--inline,
+    .mews-book-now-button, .site-toolbar .ui-action--inline,
+    .splash-backdrop__detail-row > .ui-action--inline):not(:disabled):hover {
+    translate: 0 -3px;
+    rotate: -1deg;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--color-accent) 20%, transparent);
+    text-decoration: none;
+  }
+}
+
+@keyframes editorial-arrive {
+  from { opacity: 0; translate: 0 3rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes editorial-reveal {
+  from { opacity: 0; translate: 0 clamp(3rem, 7vw, 6rem); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes editorial-media-reveal {
+  from { opacity: 0; translate: 0 clamp(2rem, 5vw, 5rem); scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Animate the inner image, leaving the CMS picture's placement and transform intact. */
+@keyframes editorial-artwork-reveal {
+  from { opacity: 0; translate: 0 0.75rem; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes editorial-artwork-drift {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .site-footer[data-visible="false"] .site-footer-panel {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+
+  .site-footer[data-visible="true"] .site-footer-panel {
+    animation: editorial-arrive 900ms var(--motion-ease) both;
+  }
+
+  .site-footer:focus-within .site-footer-panel {
+    animation: none;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .splash-backdrop__crest,
+  .page-shell > .hero > .type-eyebrow {
+    animation: editorial-arrive 1000ms var(--motion-ease) both;
+  }
+
+  .splash-backdrop__logo,
+  .page-shell > .hero > h1 {
+    animation: editorial-arrive 1000ms 100ms var(--motion-ease) both;
+  }
+
+  .splash-backdrop__headline,
+  .page-shell > .hero > .lede {
+    animation: editorial-arrive 1000ms 200ms var(--motion-ease) both;
+  }
+
+  .splash-backdrop__detail-row {
+    animation: editorial-arrive 1000ms 300ms var(--motion-ease) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Rows stay stationary: each column owns its entrance and scroll progress.
+       Nested section wrappers are excluded to avoid a second content reveal. */
+    .page-sections:not(.page-sections--nested) > .page-section > .section__head,
+    .page-sections:not(.page-sections--nested) > .page-section
+      > .section__content:not(:has(.split-feature, .card-grid, .image-grid,
+        .home-grid, .gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater)),
+    .layout-row > .layout-column,
+    .split-feature > :is(.split-feature__media, .split-feature__copy),
+    :is(.card-grid, .image-grid, .home-grid) > .card,
+    :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater) > * {
+      animation: editorial-reveal auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-start, 0%) entry var(--reveal-end, 85%);
+    }
+
+    /* A split feature inside a column already travels with that column. */
+    .layout-column .split-feature > :is(.split-feature__media, .split-feature__copy),
+    .layout-column :is(.card-grid, .image-grid, .home-grid) > .card,
+    .layout-column :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater) > * {
+      animation: none;
+    }
+
+    .page-top-hero .home-hero-image {
+      animation: editorial-media-reveal auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    /* Each picture supplies its own timeline. Finish near the bottom quarter
+       of the viewport, then hold the exact CMS placement for the rest of the scroll. */
+    .section-artwork__image {
+      view-timeline-name: --editorial-artwork;
+      view-timeline-axis: block;
+    }
+
+    .section-artwork__image img {
+      animation: editorial-artwork-reveal auto ease-out both;
+      animation-timeline: --editorial-artwork;
+      animation-range: entry 0% cover 25%;
+    }
+
+    .section-artwork[data-layer="background"] .section-artwork__image img {
+      animation-name: editorial-artwork-drift;
+    }
+
+    /* Keyboard navigation must never land on content waiting for its entrance. */
+    :is(.layout-column, .section__content, .card):focus-within {
+      animation: none !important;
+    }
+
+    @media (min-width: 768px) {
+      :is(.layout-row, .card-grid, .image-grid, .home-grid) > :nth-child(2) {
+        --reveal-start: 25%;
+        --reveal-end: 100%;
+      }
+
+      :is(.layout-row, .card-grid, .image-grid, .home-grid) > :nth-child(3) {
+        --reveal-start: 45%;
+        --reveal-end: 100%;
+      }
+
+      :is(.layout-row, .card-grid, .image-grid, .home-grid) > :nth-child(n + 4) {
+        --reveal-start: 60%;
+        --reveal-end: 100%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  :is(.ui-action, .button-link, .text-link, .site-header-shell,
+    .site-header, .site-toolbar, .accordion-panel, .accordion-icon),
+  .site-header-shell .site-toolbar {
+    transition: none;
+  }
+
+  .splash-backdrop__center,
+  .splash-backdrop__corner {
+    opacity: 1;
+  }
+}

@@ -1,4 +1,4 @@
-:where(.page-shell, .home-shell, .site-footer, .site-header > .site-toolbar) {
+:where(.page-shell, .home-shell, .site-footer-panel, .site-header > .site-toolbar) {
   width: var(--shell-width);
   margin-inline: auto;
 }
@@ -142,6 +142,7 @@ body .mews-book-now-button:disabled {
 .site-header-shell--visible {
   transform: translateY(0);
   pointer-events: auto;
+  transition: transform 550ms var(--motion-ease);
 }
 
 .site-header-shell .site-toolbar {
@@ -151,6 +152,7 @@ body .mews-book-now-button:disabled {
 
 .site-header-shell--visible .site-toolbar {
   opacity: 1;
+  transition-duration: 400ms;
   transition-delay: 80ms;
 }
 
@@ -579,7 +581,6 @@ body .mews-book-now-button:disabled {
   display: grid;
   gap: var(--space-xs);
   padding-bottom: var(--space-sm);
-  border-bottom: var(--border-strong);
 }
 
 .menu-section__header h2 {
@@ -791,12 +792,31 @@ body .mews-book-now-button:disabled {
 }
 
 .site-footer {
-  padding: 4rem 0 var(--space-2xl);
-  border-top: var(--border-subtle);
+  padding-block: var(--space-2xl) clamp(5rem, 10vw, 8rem);
+}
+
+.site-footer-panel {
+  width: min(calc(100% - 2 * var(--gutter)), var(--floating-panel-max-width));
+  padding: var(--panel-padding) var(--floating-panel-padding-inline);
+  border: var(--border-subtle);
+  border-radius: var(--panel-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
 }
 
 .site-footer-grid {
-  color: var(--color-muted);
+  gap: var(--space-xl);
+  color: var(--color-ink);
+}
+
+.site-footer-brand {
+  display: block;
+  width: 7rem;
+  color: var(--color-accent);
+}
+
+.site-footer .eyebrow {
+  color: var(--color-accent);
 }
 
 .site-footer-newsletter {
@@ -939,8 +959,11 @@ body .mews-book-now-button:disabled {
     bottom: 1.5rem;
   }
   .site-footer-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .site-footer-brand {
+    grid-column: 1 / -1;
   }
   .card-grid,
   .home-grid {
@@ -966,5 +989,15 @@ body .mews-book-now-button:disabled {
   .sticky-gallery__image {
     width: auto;
     height: 62vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer-grid {
+    grid-template-columns: auto minmax(0, 1fr) minmax(18rem, 1.2fr);
+  }
+
+  .site-footer-brand {
+    grid-column: auto;
   }
 }

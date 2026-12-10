@@ -1,6 +1,8 @@
+import {VisualOptionsInput} from '../../components/VisualOptionsInput'
+import {sectionFields} from './shared/sectionFields'
 import {defineField, defineType} from 'sanity'
 import {sectionGroupsWithMedia} from './shared/sectionGroups'
-import {blockAlignField} from './shared/layoutFields'
+import {blockAlignField, isInLayoutColumn} from './shared/layoutFields'
 
 export default defineType({
   name: 'imageBlock',
@@ -9,19 +11,23 @@ export default defineType({
   type: 'object',
   groups: sectionGroupsWithMedia,
   fields: [
+    ...sectionFields,
     {...blockAlignField, initialValue: 'center', group: 'layout'},
     defineField({
       name: 'imageWidth',
-      title: 'Image width',
-      description: 'Choose how much of the section width the image occupies.',
+      components: {input: VisualOptionsInput},
+      title: 'Image size within section',
+      description:
+        'Choose the image size within a standalone section. Images inside layout columns always fill the column.',
       type: 'string',
-      initialValue: 'wide',
+      initialValue: 'full',
+      hidden: isInLayoutColumn,
       options: {
         list: [
           {title: 'Small — 25%', value: 'small'},
           {title: 'Big — 50%', value: 'big'},
           {title: 'Wide — 75%', value: 'wide'},
-          {title: 'Full — 100%', value: 'full'},
+          {title: 'Fill section — 100%', value: 'full'},
         ],
       },
       group: 'layout',

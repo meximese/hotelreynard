@@ -1,3 +1,4 @@
+import {sectionFields} from './shared/sectionFields'
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
@@ -11,6 +12,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',

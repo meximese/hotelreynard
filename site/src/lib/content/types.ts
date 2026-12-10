@@ -1,6 +1,13 @@
-import type {PortableTextBlock} from "@portabletext/types";
-import type {Image, Slug} from "@sanity/types";
-import type {PageParent} from "../../../../shared/content-routes";
+import type {
+  RowLayout,
+  SectionSpacing,
+  SectionSpacingToken,
+  SectionWidth,
+} from "../../../../shared/content-layout";
+import type { PortableTextBlock } from "@portabletext/types";
+import type { Image, Slug } from "@sanity/types";
+import type { PageParent } from "../../../../shared/content-routes";
+import type { SectionArtworkLayer } from "../../../../shared/section-artwork";
 
 export interface SanityImage extends Image {
   alt?: string;
@@ -37,6 +44,9 @@ export interface SanityLink {
 
 export interface SeoSettings {
   noIndex?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  openGraphImage?: SanityImage;
 }
 
 export interface MenuPrice {
@@ -57,16 +67,16 @@ export interface MenuSection {
   _key?: string;
   title: string;
   description?: string;
-  items: MenuItem[];
+  items?: MenuItem[] | null;
 }
 
 export interface Menu {
   _id: string;
   _type: "menu";
   title: string;
-  slug: Slug;
+  slug?: Slug | null;
   intro?: string;
-  sections: MenuSection[];
+  sections?: MenuSection[] | null;
   seo?: SeoSettings;
 }
 
@@ -103,6 +113,8 @@ export interface Event {
   summary?: string;
   venueType?: string;
   startDateTime?: string;
+  endDateTime?: string;
+  status?: string;
   body?: PortableTextBlock[];
   heroImage?: SanityImage;
   callsToAction?: SanityLink[];
@@ -128,7 +140,24 @@ export interface ImageGridCard {
   callsToAction?: SanityLink[];
 }
 
+export interface LayoutColumn {
+  _key: string;
+  verticalAlign?: "top" | "center" | "bottom";
+  content?: PageSection[];
+}
+
 export interface PageSection {
+  artwork?: SectionArtworkLayer[];
+  clipArtwork?: boolean;
+  hidden?: boolean;
+  anchor?: string;
+  contentWidth?: SectionWidth | "default";
+  spacing?: SectionSpacing;
+  columns?: LayoutColumn[];
+  gap?: SectionSpacingToken;
+  reverseOnMobile?: boolean;
+  _sourceId?: string;
+  _sourceKey?: string;
   _key?: string;
   _type: string;
   title?: string;
@@ -136,7 +165,7 @@ export interface PageSection {
   body?: string;
   quote?: string;
   attribution?: string;
-  layout?: "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
+  layout?: RowLayout | "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
   displayMode?: "grid" | "vertical" | "custom" | "stickyScroll" | "repeater";
   blockAlign?: "left" | "center" | "right";
   verticalAlign?: "top" | "center" | "bottom";
@@ -210,7 +239,7 @@ export interface Offer extends ContentPage {
 }
 
 export interface SectionLandingPageData extends ContentPage {
-  menus?: Menu[];
+  menus?: (Menu | null)[] | null;
 }
 
 export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;
