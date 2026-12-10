@@ -6,11 +6,10 @@ import { PreviewGrid } from "@/components/preview-grid";
 import { draftMode } from "next/headers";
 import Script from "next/script";
 import { VisualEditing } from "next-sanity/visual-editing";
-import { NewsletterForm } from "@/components/newsletter-form";
+import { SiteFooter } from "@/components/site-footer";
 import { OpenTableProvider } from "@/components/opentable-provider";
 import { Providers } from "@/components/providers";
 import { SiteHeaderShell } from "@/components/site-header-shell";
-import { BuiText } from "@/components/ui/typography";
 import { getVisualEditingEnabled } from "@/lib/sanity/preview";
 import "lenis/dist/lenis.css";
 import "./globals-system.css";
@@ -28,19 +27,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Ga+Maamli&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="striped">
+      <body>
         {draft.isEnabled ? <PreviewGrid /> : null}
         <JsonLd data={businessStructuredData(settings)} />
         <Providers>
@@ -48,20 +35,7 @@ export default async function RootLayout({
             <SiteHeaderShell />
             {children}
             {visualEditingEnabled ? <VisualEditing /> : null}
-            <footer className="site-footer">
-              <div className="site-footer-grid">
-                <div>
-                  <BuiText variant="eyebrow" className="eyebrow">
-                    Visit
-                  </BuiText>
-                  <BuiText as="p">302 Historic Columbia River Highway</BuiText>
-                  <BuiText as="p">Troutdale, Oregon</BuiText>
-                </div>
-                <div className="site-footer-newsletter">
-                  <NewsletterForm />
-                </div>
-              </div>
-            </footer>
+            <SiteFooter />
           </OpenTableProvider>
         </Providers>
         <Script

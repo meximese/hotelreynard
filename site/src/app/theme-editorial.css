@@ -1,33 +1,29 @@
-/* Poster-inspired editorial pass. Existing fonts, palette, and CMS rails stay in charge. */
+/* Shared editorial treatments; content structure and widths remain CMS-owned. */
 :root {
-  --type-display: clamp(3rem, 1.8rem + 5vw, 6.5rem);
-  --type-hero: clamp(3.1rem, 1.8rem + 5.5vw, 7rem);
-  --type-h2: clamp(2.1rem, 1.3rem + 3vw, 4rem);
-  --type-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  --type-intro: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
-  --section-stack-gap: clamp(3.5rem, 7vw, 7rem);
-  --header-offset: 7rem;
-  --panel-radius: 0.4rem;
-  --control-radius: 0.3rem;
+  --panel-radius: 0.25rem;
+  --control-radius: 0.25rem;
   --panel-padding: clamp(1.25rem, 3vw, 2.75rem);
+  --floating-panel-padding-inline: clamp(0.65rem, 2vw, 1.5rem);
+  --floating-panel-max-width: calc(
+    var(--document-width) + 2 * var(--floating-panel-padding-inline)
+  );
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* A masthead with a solid paper surface, rather than a glass overlay. */
 .site-header-shell {
   padding: var(--space-sm) var(--gutter) 0;
 }
 
 .site-header,
 .site-header--compact {
-  width: min(100%, var(--max-width));
+  width: min(100%, var(--floating-panel-max-width));
   margin-inline: auto;
-  padding: 0.5rem clamp(0.65rem, 2vw, 1.5rem);
+  padding: 0.5rem var(--floating-panel-padding-inline);
   border: var(--border-subtle);
   border-radius: var(--panel-radius);
-  background: var(--color-bg);
+  background: var(--color-surface);
   backdrop-filter: none;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--color-ink) 8%, transparent);
+  box-shadow: var(--shadow-raised);
 }
 
 .site-header > .site-toolbar {
@@ -119,20 +115,20 @@ body .mews-book-now-button:disabled {
 }
 
 .splash-backdrop__crest {
-  width: min(22vw, 6.5rem, 13svh);
+  width: min(18vw, 4.5rem, 10svh);
   margin: 0;
 }
 
 .splash-backdrop__logo {
-  width: min(74vw, 44rem, 72svh);
+  width: min(78vw, 48rem, 78svh);
   margin: 0;
 }
 
 .splash-backdrop__headline {
-  max-width: 26ch;
+  max-width: 38ch;
   margin: 0;
-  font-size: clamp(1.65rem, 1rem + 2.2vw, 3rem);
-  line-height: 1.12;
+  font-size: var(--type-h3);
+  line-height: var(--leading-heading);
   text-wrap: balance;
 }
 
@@ -152,13 +148,11 @@ body .mews-book-now-button:disabled {
   color: var(--color-accent);
 }
 
-/* A centered title leads into the photograph. The content order stays in markup. */
 .page-shell {
   padding-top: calc(var(--header-offset) + 2rem);
 }
 
 .page-shell > .hero {
-  grid-row: 1;
   justify-items: center;
   padding: clamp(2rem, 5vw, 4.5rem) 0;
   text-align: center;
@@ -197,15 +191,12 @@ body .mews-book-now-button:disabled {
 
 .section__title {
   color: var(--color-accent);
-  line-height: 1.08;
+  line-height: var(--leading-heading);
 }
 
 :is(.section__eyebrow, .hero > .type-eyebrow) {
   display: inline-flex;
   justify-self: start;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid currentColor;
-  border-radius: 0.2rem;
   color: var(--color-accent);
   line-height: 1.3;
 }
@@ -234,39 +225,8 @@ body .mews-book-now-button:disabled {
   gap: var(--space-lg);
 }
 
-/* Container-specific typography keeps long headings comfortable in CMS columns. */
-.layout-column .section__title {
-  font-size: clamp(1.85rem, 2.7vw, 3rem);
-}
-
-.layout-row[data-layout="thirds"] > .layout-column,
-.layout-row[data-layout="quarters"] > .layout-column {
-  padding: var(--panel-padding);
-  border: var(--border-subtle);
-  border-radius: var(--panel-radius);
-  background: var(--color-surface-soft);
-}
-
-:is(.layout-row[data-layout="thirds"], .layout-row[data-layout="quarters"])
-  .section__title {
-  font-size: clamp(1.65rem, 2.2vw, 2.5rem);
-}
-
-/* Content cards use the image as a full-width cover and keep copy on a paper panel. */
 .card {
   height: 100%;
-  border: var(--border-subtle);
-  border-radius: var(--panel-radius);
-  background: var(--color-surface-soft);
-}
-
-.card-image {
-  margin: 0;
-  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
-}
-
-.card-stack {
-  padding: var(--panel-padding);
 }
 
 .card-stack > div:first-child {
@@ -291,26 +251,15 @@ body .mews-book-now-button:disabled {
 }
 
 .quote-block {
-  padding: var(--panel-padding);
-  border-block: 1px solid var(--color-accent);
   color: var(--color-accent);
 }
 
 .quote-block blockquote {
-  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
-  line-height: 1.3;
-}
-
-.menu-section {
-  padding: var(--panel-padding);
-  border: var(--border-subtle);
-  border-radius: var(--panel-radius);
-  background: var(--color-surface-soft);
+  font-size: var(--type-intro);
 }
 
 .menu-section__header h2 {
   color: var(--color-accent);
-  font-size: clamp(1.8rem, 3vw, 3rem);
 }
 
 .menu-item__prices {
@@ -359,28 +308,7 @@ body .mews-book-now-button:disabled {
   align-items: stretch;
 }
 
-.site-footer {
-  margin-bottom: var(--gutter);
-  padding: var(--panel-padding);
-  border: var(--border-subtle);
-  border-radius: var(--panel-radius);
-  background: var(--color-surface-alt);
-}
-
-.site-footer-grid {
-  gap: var(--space-2xl);
-  color: var(--color-ink);
-}
-
-.site-footer .eyebrow {
-  color: var(--color-accent);
-}
-
 @media (max-width: 767px) {
-  :root {
-    --header-offset: 6rem;
-  }
-
   .site-header-shell {
     padding-top: 0.5rem;
   }
@@ -416,7 +344,8 @@ body .mews-book-now-button:disabled {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(.ui-action--button, .button-link, .cta-row > .ui-action--inline,
-    .mews-book-now-button, .site-toolbar .ui-action--inline):not(:disabled):hover {
+    .mews-book-now-button, .site-toolbar .ui-action--inline,
+    .splash-backdrop__detail-row > .ui-action--inline):not(:disabled):hover {
     translate: 0 -3px;
     rotate: -1deg;
     box-shadow: 0 4px 0 color-mix(in srgb, var(--color-accent) 20%, transparent);
