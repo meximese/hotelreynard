@@ -1,4 +1,8 @@
-import {defineField} from 'sanity'
+import {defineField, type ConditionalPropertyCallbackContext} from 'sanity'
+
+export function isInLayoutColumn({path}: Pick<ConditionalPropertyCallbackContext, 'path'>) {
+  return path.some((segment, index) => segment === 'columns' && path[index + 2] === 'content')
+}
 
 export const blockAlignField = defineField({
   name: 'blockAlign',
@@ -6,6 +10,7 @@ export const blockAlignField = defineField({
   description: 'Position the image or group within the available space.',
   type: 'string',
   initialValue: 'left',
+  hidden: isInLayoutColumn,
   options: {
     layout: 'radio',
     list: [

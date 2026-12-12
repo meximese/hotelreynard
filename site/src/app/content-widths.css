@@ -1,0 +1,97 @@
+/* Shared page rails let sections break out without viewport-width overflow. */
+:root {
+  --document-width: var(--max-width);
+  --narrow-width: 42rem;
+  --grid-guide-columns: 4;
+  --grid-guide-gap: var(--space-lg);
+  --grid-guide-width: min(calc(100cqw - 2 * var(--gutter)), var(--document-width));
+  --grid-guide-step: calc(
+    (var(--grid-guide-width) + var(--grid-guide-gap)) / var(--grid-guide-columns)
+  );
+  --page-grid: [bleed-start] var(--gutter) [full-start] minmax(0, 1fr)
+    [document-start] minmax(0, var(--document-width)) [document-end]
+    minmax(0, 1fr) [full-end] var(--gutter) [bleed-end];
+}
+
+.page-shell,
+.home-shell {
+  display: grid;
+  grid-template-columns: var(--page-grid);
+  width: 100%;
+  min-width: 0;
+  /* Supplies the actual page width to guide-step padding, excluding scrollbars. */
+  container-type: inline-size;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-guide-columns: 8;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --grid-guide-columns: 12;
+  }
+}
+.page-shell > *,
+.home-shell > * {
+  grid-column: document-start / document-end;
+  min-width: 0;
+}
+.page-shell > .page-sections,
+.home-shell > .home-section--stacked,
+.home-section--stacked > .page-sections {
+  grid-column: bleed-start / bleed-end;
+  grid-template-columns: subgrid;
+  row-gap: 0;
+}
+.page-sections > .page-section {
+  grid-column: document-start / document-end;
+}
+.page-sections:not(.page-sections--nested) > .page-section[data-content-width="bleed"] {
+  grid-column: bleed-start / bleed-end;
+}
+.page-sections:not(.page-sections--nested) > .page-section[data-content-width="full"] {
+  grid-column: full-start / full-end;
+}
+.page-sections:not(.page-sections--nested) > .page-section[data-content-width="narrow"] {
+  width: min(100%, var(--narrow-width));
+  justify-self: center;
+}
+.page-sections--nested {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page-sections--nested > .page-section[data-content-width] {
+  grid-column: 1 / -1;
+  width: 100%;
+  justify-self: stretch;
+}
+
+/* The column owns width and placement, even when older block settings are saved. */
+.page-sections--nested .image-block {
+  align-items: stretch;
+}
+.page-sections--nested .image-block > :is(.image-block__figure, .image-block__copy) {
+  width: 100%;
+}
+.page-sections--nested .split-feature__copy {
+  max-width: none;
+}
+.page-sections--nested
+  .split-feature:is([data-layout="imageTop"], [data-layout="imageBottom"]) > * {
+  width: 100%;
+}
+
+/* The section width replaces the older independent gallery/prose width caps. */
+.page-section[data-content-width] > :where(.section__content, .section__head),
+.page-section[data-content-width]
+  :where(
+    .rich-body,
+    .quote-block,
+    .gallery-grid,
+    .gallery-vertical,
+    .gallery-custom
+  ) {
+  width: 100%;
+  max-width: none;
+}

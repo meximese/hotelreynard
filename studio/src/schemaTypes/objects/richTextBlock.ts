@@ -1,3 +1,4 @@
+import {sectionFields} from './shared/sectionFields'
 import {BlockContentIcon} from '@sanity/icons/BlockContent'
 import {defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
@@ -10,6 +11,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -49,7 +51,9 @@ export default defineType({
 
       return {
         title: title || eyebrow || 'Rich text block',
-        subtitle: blockCount ? `${blockCount} content block${blockCount === 1 ? '' : 's'}` : 'No content yet',
+        subtitle: blockCount
+          ? `${blockCount} content block${blockCount === 1 ? '' : 's'}`
+          : 'No content yet',
       }
     },
   },

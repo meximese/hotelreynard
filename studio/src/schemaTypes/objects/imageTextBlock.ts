@@ -1,3 +1,5 @@
+import {VisualOptionsInput} from '../../components/VisualOptionsInput'
+import {sectionFields} from './shared/sectionFields'
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
@@ -11,6 +13,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     {...verticalAlignField, initialValue: 'center', group: 'layout'},
     defineField({
       name: 'eyebrow',
@@ -50,6 +53,7 @@ export default defineType({
     }),
     defineField({
       name: 'layout',
+      components: {input: VisualOptionsInput},
       title: 'Layout',
       description: 'Choose how the image and text should be arranged.',
       type: 'string',

@@ -1,0 +1,72 @@
+.page-section[data-has-artwork] {
+  isolation: isolate;
+}
+.page-section[data-has-artwork] > :not(.section-artwork) {
+  position: relative;
+  z-index: 1;
+}
+.section-artwork {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.section-artwork[data-layer="foreground"] {
+  z-index: 2;
+}
+.page-section[data-artwork-overflow="visible"] > .section-artwork {
+  overflow: visible;
+}
+.section-artwork__image {
+  --artwork-x: var(--artwork-x-mobile);
+  --artwork-y: var(--artwork-y-mobile);
+  --artwork-tx: var(--artwork-tx-mobile);
+  --artwork-ty: var(--artwork-ty-mobile);
+  --artwork-width: var(--artwork-width-mobile);
+  --artwork-offset-x: var(--artwork-offset-x-mobile);
+  --artwork-offset-y: var(--artwork-offset-y-mobile);
+  --artwork-rotation: var(--artwork-rotation-mobile);
+  --artwork-display: var(--artwork-display-mobile);
+  position: absolute;
+  display: var(--artwork-display);
+  left: calc(var(--artwork-x) + var(--artwork-offset-x));
+  top: calc(var(--artwork-y) + var(--artwork-offset-y));
+  width: var(--artwork-width);
+  max-width: none;
+  transform: translate(var(--artwork-tx), var(--artwork-ty))
+    rotate(var(--artwork-rotation));
+}
+.section-artwork__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+@media (min-width: 768px) {
+  .section-artwork__image {
+    --artwork-x: var(--artwork-x-tablet);
+    --artwork-y: var(--artwork-y-tablet);
+    --artwork-tx: var(--artwork-tx-tablet);
+    --artwork-ty: var(--artwork-ty-tablet);
+    --artwork-width: var(--artwork-width-tablet);
+    --artwork-offset-x: var(--artwork-offset-x-tablet);
+    --artwork-offset-y: var(--artwork-offset-y-tablet);
+    --artwork-rotation: var(--artwork-rotation-tablet);
+    --artwork-display: var(--artwork-display-tablet);
+  }
+}
+@media (min-width: 1024px) {
+  .section-artwork__image {
+    --artwork-x: var(--artwork-x-desktop);
+    --artwork-y: var(--artwork-y-desktop);
+    --artwork-tx: var(--artwork-tx-desktop);
+    --artwork-ty: var(--artwork-ty-desktop);
+    --artwork-width: var(--artwork-width-desktop);
+    --artwork-offset-x: var(--artwork-offset-x-desktop);
+    --artwork-offset-y: var(--artwork-offset-y-desktop);
+    --artwork-rotation: var(--artwork-rotation-desktop);
+    --artwork-display: var(--artwork-display-desktop);
+  }
+}

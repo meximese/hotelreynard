@@ -12,7 +12,7 @@ export type PageParent = SiteSection | "root";
 
 export const reservedRootSlugs: readonly string[] = [
   ...siteSections.map((section) => section.id),
-  "api", "artwork", "menus",
+  "api", "artwork", "menus", "_next", "admin", "sitemap.xml", "robots.txt",
 ];
 
 export function getSection(section: SiteSection) {
