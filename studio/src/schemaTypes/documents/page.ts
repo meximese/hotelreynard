@@ -1,5 +1,7 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineField, defineType} from 'sanity'
+import {reservedRootSlugs, siteSections} from '../../../../shared/content-routes'
+import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 
 export default defineType({
   name: 'page',
@@ -30,20 +32,39 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'section',
+      title: 'Parent section',
+      description: 'Choose the parent folder for this page, or Website root for a top-level page.',
+      type: 'string',
+      group: 'page',
+      initialValue: 'root',
+      options: {
+        list: [
+          {title: 'Website root /', value: 'root'},
+          ...siteSections.map((section) => ({title: `${section.title} /${section.id}`, value: section.id})),
+        ],
+      },
+      validation: (Rule) => Rule.custom((value) =>
+        !value || value === 'root' || siteSections.some((section) => section.id === value)
+          ? true
+          : 'Choose one of the named parent sections.',
+      ),
+    }),
+    defineField({
       name: 'slug',
       title: 'Slug',
-      description: 'The path used for this page in the website URL.',
+      description: 'The final part of the URL beneath the selected parent section, such as faq.',
       type: 'slug',
       group: 'page',
-      options: {source: 'title', maxLength: 96},
+      options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
       validation: (Rule) =>
-        Rule.required().custom((slug) => {
-          const value = slug?.current
-          const reserved = ['events', 'rooms']
-          if (value && reserved.includes(value)) {
-            return 'This slug is reserved for a first-class route.'
+        Rule.required().custom((slug, context) => {
+          const segmentValidation = validateSlugSegment(slug)
+          if (segmentValidation !== true) return segmentValidation
+          const section = context.document?.section || 'root'
+          if (section === 'root' && slug?.current && reservedRootSlugs.includes(slug.current)) {
+            return 'This slug is reserved for a parent section.'
           }
-
           return true
         }),
     }),
@@ -73,15 +94,16 @@ export default defineType({
     select: {
       title: 'title',
       slug: 'slug.current',
+      section: 'section',
       sections: 'sections',
       media: 'hero.media',
     },
-    prepare({media, sections, slug, title}) {
+    prepare({media, section, sections, slug, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
         title: title || slug || 'Page',
-        subtitle: slug ? `/${slug} • ${count} section${count === 1 ? '' : 's'}` : `${count} section${count === 1 ? '' : 's'}`,
+        subtitle: slug ? `${section && section !== 'root' ? `/${section}` : ''}/${slug} • ${count} section${count === 1 ? '' : 's'}` : `${count} section${count === 1 ? '' : 's'}`,
         media,
       }
     },

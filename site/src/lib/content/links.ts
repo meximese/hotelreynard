@@ -1,5 +1,6 @@
 import {cleanStegaString} from "@/lib/sanity/preview";
 import type {SanityLink} from "./types";
+import {documentPath} from "../../../../shared/content-routes";
 
 export function resolveSanityLinkHref(link?: SanityLink | null): string | undefined {
   if (!link) {
@@ -12,26 +13,11 @@ export function resolveSanityLinkHref(link?: SanityLink | null): string | undefi
 
   if (link.linkType === "internal" && link.reference) {
     const reference = link.reference;
-
-    if (reference._type === "homePage") {
-      return "/";
-    }
-
-    if (reference._type === "eventsPage") {
-      return "/events";
-    }
-
-    if (reference.slug?.current) {
-      if (reference._type === "event") {
-        return `/events/${cleanStegaString(reference.slug.current)}`;
-      }
-
-      if (reference._type === "room") {
-        return `/rooms/${cleanStegaString(reference.slug.current)}`;
-      }
-
-      return `/${cleanStegaString(reference.slug.current)}`;
-    }
+    return documentPath({
+      _type: reference._type,
+      section: reference.section ? cleanStegaString(reference.section) : undefined,
+      slug: reference.slug?.current ? {current: cleanStegaString(reference.slug.current)} : undefined,
+    });
   }
 
   return undefined;

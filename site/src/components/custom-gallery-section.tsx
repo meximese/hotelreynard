@@ -1,4 +1,4 @@
-import { SanityImageView } from "@/components/sanity-image";
+import { ImageFigure } from "@/components/image-figure";
 import type { GalleryImage } from "@/lib/content/types";
 
 function getCustomGalleryLayout(image: GalleryImage) {
@@ -31,7 +31,7 @@ export function CustomGallerySection({
               key={`${image.asset?._ref || "image"}-${index}`}
               className={`gallery-custom__item gallery-custom__item--${layout}`}
             >
-              <SanityImageView
+              <ImageFigure
                 image={image}
                 alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
                 width={1600}
@@ -43,7 +43,7 @@ export function CustomGallerySection({
                       ? "(max-width: 767px) 100vw, 50vw"
                       : "(max-width: 767px) 100vw, 50vw"
                 }
-                className="gallery-image"
+                imageClassName="gallery-image"
               />
             </div>
           );

@@ -1,3 +1,4 @@
+import {sectionFields} from './shared/sectionFields'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
@@ -10,6 +11,7 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'eyebrow',
       title: 'Eyebrow',
@@ -67,9 +69,10 @@ export default defineType({
     prepare({eyebrow, title, openTableDisplay}) {
       return {
         title: title || eyebrow || 'OpenTable widget',
-        subtitle: openTableDisplay === 'button'
-          ? 'OpenTable reservation button'
-          : 'Inline OpenTable reservation widget',
+        subtitle:
+          openTableDisplay === 'button'
+            ? 'OpenTable reservation button'
+            : 'Inline OpenTable reservation widget',
       }
     },
   },

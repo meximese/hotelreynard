@@ -42,7 +42,7 @@ export default defineType({
       validation: (Rule) =>
         Rule.custom((value, context) => {
           if (
-            context.parent?.multiplePrices !== true ||
+            (context.parent as {multiplePrices?: boolean} | undefined)?.multiplePrices !== true ||
             (Array.isArray(value) && value.length > 0)
           ) {
             return true

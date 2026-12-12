@@ -1,4 +1,4 @@
-import { SanityImageView } from "@/components/sanity-image";
+import { ImageFigure } from "@/components/image-figure";
 import type { GalleryImage } from "@/lib/content/types";
 
 export function GridGallerySection({
@@ -16,13 +16,13 @@ export function GridGallerySection({
             key={`${image.asset?._ref || "image"}-${index}`}
             className={`gallery-grid__item${image.fullWidth ? " gallery-grid__item--full" : ""}`}
           >
-            <SanityImageView
+            <ImageFigure
               image={image}
               alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
               width={1400}
               height={1100}
               sizes="(max-width: 767px) 100vw, 50vw"
-              className="gallery-image"
+              imageClassName="gallery-image"
             />
           </div>
         ))}

@@ -1,11 +1,23 @@
-import type {PortableTextBlock} from "@portabletext/types";
-import type {Image, Slug} from "@sanity/types";
+import type {
+  RowLayout,
+  SectionSpacing,
+  SectionSpacingToken,
+  SectionWidth,
+} from "../../../../shared/content-layout";
+import type { PortableTextBlock } from "@portabletext/types";
+import type { Image, Slug } from "@sanity/types";
+import type { PageParent } from "../../../../shared/content-routes";
+import type { SectionArtworkLayer } from "../../../../shared/section-artwork";
 
 export interface SanityImage extends Image {
   alt?: string;
+  caption?: string;
+  credit?: string;
 }
 
 export interface GalleryImage extends SanityImage {
+  _key?: string;
+  size?: "big" | "small";
   fullWidth?: boolean;
   layout?: "center" | "wide" | "half";
 }
@@ -18,6 +30,7 @@ export interface SanityDocumentIdentity {
 export interface InternalLinkReference extends SanityDocumentIdentity {
   title?: string;
   slug?: Slug;
+  section?: PageParent;
 }
 
 export interface SanityLink {
@@ -31,6 +44,9 @@ export interface SanityLink {
 
 export interface SeoSettings {
   noIndex?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  openGraphImage?: SanityImage;
 }
 
 export interface MenuPrice {
@@ -51,16 +67,16 @@ export interface MenuSection {
   _key?: string;
   title: string;
   description?: string;
-  items: MenuItem[];
+  items?: MenuItem[] | null;
 }
 
 export interface Menu {
   _id: string;
-  _type?: string;
+  _type: "menu";
   title: string;
-  slug: Slug;
+  slug?: Slug | null;
   intro?: string;
-  sections: MenuSection[];
+  sections?: MenuSection[] | null;
   seo?: SeoSettings;
 }
 
@@ -77,7 +93,7 @@ export interface NewsletterSignup {
 
 export interface Room {
   _id: string;
-  _type?: string;
+  _type: "room";
   title: string;
   slug: Slug;
   shortDescription?: string;
@@ -91,12 +107,14 @@ export interface Room {
 
 export interface Event {
   _id: string;
-  _type?: string;
+  _type: "event";
   title: string;
   slug: Slug;
   summary?: string;
   venueType?: string;
   startDateTime?: string;
+  endDateTime?: string;
+  status?: string;
   body?: PortableTextBlock[];
   heroImage?: SanityImage;
   callsToAction?: SanityLink[];
@@ -114,7 +132,32 @@ export interface FaqItem {
   answer?: PortableTextBlock[];
 }
 
+export interface ImageGridCard {
+  _key?: string;
+  title?: string;
+  body?: string;
+  media?: SanityImage;
+  callsToAction?: SanityLink[];
+}
+
+export interface LayoutColumn {
+  _key: string;
+  verticalAlign?: "top" | "center" | "bottom";
+  content?: PageSection[];
+}
+
 export interface PageSection {
+  artwork?: SectionArtworkLayer[];
+  clipArtwork?: boolean;
+  hidden?: boolean;
+  anchor?: string;
+  contentWidth?: SectionWidth | "default";
+  spacing?: SectionSpacing;
+  columns?: LayoutColumn[];
+  gap?: SectionSpacingToken;
+  reverseOnMobile?: boolean;
+  _sourceId?: string;
+  _sourceKey?: string;
   _key?: string;
   _type: string;
   title?: string;
@@ -122,16 +165,21 @@ export interface PageSection {
   body?: string;
   quote?: string;
   attribution?: string;
-  layout?: "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
-  displayMode?: "grid" | "vertical" | "custom" | "stickyScroll";
+  layout?: RowLayout | "imageLeft" | "imageRight" | "imageTop" | "imageBottom";
+  displayMode?: "grid" | "vertical" | "custom" | "stickyScroll" | "repeater";
+  blockAlign?: "left" | "center" | "right";
+  verticalAlign?: "top" | "center" | "bottom";
+  imageWidth?: "small" | "big" | "wide" | "full";
   textAlign?: "left" | "center" | "right";
   showGalleryHeader?: boolean;
   showGalleryProgress?: boolean;
   media?: SanityImage;
   images?: GalleryImage[];
+  cards?: ImageGridCard[];
   items?: string[];
   questions?: FaqItem[];
   rooms?: Room[];
+  artists?: Artist[];
   content?: PortableTextBlock[];
   entries?: HoursEntry[];
   limit?: number;
@@ -154,15 +202,20 @@ export interface PageHero {
   callsToAction?: SanityLink[];
 }
 
-export interface GenericPage {
+export interface ContentPage {
   _id: string;
   _type: string;
   hero?: PageHero;
   title: string;
   pageIntro?: PortableTextBlock[];
-  slug: Slug;
   sections?: PageSection[];
   seo?: SeoSettings;
+}
+
+export interface GenericPage extends ContentPage {
+  _type: "page";
+  slug: Slug;
+  section?: PageParent;
 }
 
 export interface HomePageData extends SanityDocumentIdentity {
@@ -173,10 +226,20 @@ export interface HomePageData extends SanityDocumentIdentity {
   seo?: SeoSettings;
 }
 
-export interface EventsPageData extends SanityDocumentIdentity {
-  hero?: PageHero;
-  title: string;
-  pageIntro?: PortableTextBlock[];
-  sections?: PageSection[];
-  seo?: SeoSettings;
+export interface Artist extends ContentPage {
+  _type: "artist";
+  slug: Slug;
+  summary?: string;
 }
+
+export interface Offer extends ContentPage {
+  _type: "offer";
+  slug: Slug;
+  summary?: string;
+}
+
+export interface SectionLandingPageData extends ContentPage {
+  menus?: (Menu | null)[] | null;
+}
+
+export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;

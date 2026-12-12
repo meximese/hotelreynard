@@ -2,7 +2,14 @@ import {defineField} from 'sanity'
 
 export const internalLinkTargetTypes = [
   {type: 'homePage'},
+  {type: 'roomsPage'},
+  {type: 'offersPage'},
+  {type: 'restaurantPage'},
   {type: 'eventsPage'},
+  {type: 'artworkPage'},
+  {type: 'artist'},
+  {type: 'offer'},
+  {type: 'menu'},
   {type: 'page'},
   {type: 'event'},
   {type: 'room'},
@@ -25,8 +32,7 @@ export const linkFields = [
   defineField({
     name: 'linkType',
     title: 'Link type',
-    description:
-      'Choose a link destination or a special action.',
+    description: 'Choose a link destination or a special action.',
     type: 'string',
     initialValue: 'internal',
     options: {
@@ -62,7 +68,9 @@ export const linkFields = [
     hidden: ({parent}) => parent?.linkType !== 'special',
     validation: (Rule) =>
       Rule.custom((value, context) =>
-        context.parent?.linkType === 'special' && !value ? 'Choose a special action.' : true,
+        (context.parent as {linkType?: string} | undefined)?.linkType === 'special' && !value
+          ? 'Choose a special action.'
+          : true,
       ),
   }),
   defineField({

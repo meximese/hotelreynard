@@ -6,9 +6,11 @@ import { BookNowButton } from "@/components/book-now-button";
 import { BuiText } from "@/components/ui/typography";
 
 const navItems = [
-  { href: "/stay", label: "Stay" },
+  { href: "/rooms", label: "Rooms" },
+  { href: "/offers", label: "Offers" },
   { href: "/restaurant", label: "Restaurant" },
   { href: "/events", label: "Events" },
+  { href: "/artists", label: "Artists" },
   { href: "/private-events", label: "Private Events" },
   { href: "/location", label: "Location" },
 ];

@@ -1,5 +1,6 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 
 export default defineType({
   name: 'menu',
@@ -23,11 +24,11 @@ export default defineType({
     defineField({
       name: 'slug',
       title: 'Slug',
-      description: 'The path used for this menu in the website URL, if it has a dedicated page.',
+      description: 'The final part of the menu URL, such as lunch in /restaurant/lunch.',
       type: 'slug',
       group: 'menu',
-      options: {source: 'title', maxLength: 96},
-      validation: (Rule) => Rule.required(),
+      options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
+      validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
     defineField({
       name: 'intro',
@@ -57,14 +58,15 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
+      slug: 'slug.current',
       sections: 'sections',
     },
-    prepare({sections, title}) {
+    prepare({sections, slug, title}) {
       const sectionCount = Array.isArray(sections) ? sections.length : 0
 
       return {
         title: title || 'Menu',
-        subtitle: `${sectionCount} section${sectionCount === 1 ? '' : 's'}`,
+        subtitle: `${slug ? `/restaurant/${slug} • ` : ''}${sectionCount} section${sectionCount === 1 ? '' : 's'}`,
       }
     },
   },

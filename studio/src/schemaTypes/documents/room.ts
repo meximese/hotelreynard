@@ -1,5 +1,6 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 
 export default defineType({
   name: 'room',
@@ -28,8 +29,8 @@ export default defineType({
       description: 'The path used for this room in the website URL.',
       type: 'slug',
       group: 'page',
-      options: {source: 'title', maxLength: 96},
-      validation: (Rule) => Rule.required(),
+      options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
+      validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
     defineField({
       name: 'status',
@@ -140,12 +141,13 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
+      slug: 'slug.current',
       status: 'status',
       publiclyNamed: 'publiclyNamed',
       media: 'heroImage',
     },
-    prepare({media, publiclyNamed, status, title}) {
-      const parts = [status, publiclyNamed === false ? 'Unnamed publicly' : null].filter(Boolean)
+    prepare({media, publiclyNamed, slug, status, title}) {
+      const parts = [slug ? `/rooms/${slug}` : null, status, publiclyNamed === false ? 'Unnamed publicly' : null].filter(Boolean)
 
       return {
         title: title || 'Room',

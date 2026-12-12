@@ -144,7 +144,11 @@ export function FullHeightSplash({
           </>
         ) : null}
       </section>
-      <FloatingSplashHeader isVisible={isHeaderVisible} isCompact />
+      <FloatingSplashHeader
+        isVisible={isHeaderVisible}
+        isCompact
+        startAfter={splashRef}
+      />
       <Dialog.Root handle={newsletterDialog}>
         <NewsletterDialog />
       </Dialog.Root>

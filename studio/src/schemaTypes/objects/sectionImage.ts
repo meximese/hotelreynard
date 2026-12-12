@@ -1,16 +1,10 @@
-import {defineField, defineType} from 'sanity'
+import {defineType} from 'sanity'
+import {imageFields} from './shared/imageFields'
 
 export default defineType({
   name: 'sectionImage',
   title: 'Section image',
   type: 'image',
   options: {hotspot: true},
-  fields: [
-    defineField({
-      name: 'alt',
-      title: 'Alternative text',
-      description: 'Describe the image for accessibility and screen readers.',
-      type: 'string',
-    }),
-  ],
+  fields: imageFields,
 })

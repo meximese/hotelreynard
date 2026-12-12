@@ -1,0 +1,1250 @@
+{
+  "page": {
+    "_id": "page-test",
+    "_type": "page",
+    "title": "Test",
+    "section": "root",
+    "slug": {
+      "_type": "slug",
+      "current": "test"
+    },
+    "hero": {
+      "_type": "heroBlock",
+      "media": {
+        "_type": "sectionImage",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+        },
+        "alt": "Hotel Reynard",
+        "caption": "Desktop hero",
+        "credit": "Demo image · existing Reynard image library"
+      },
+      "mobileMedia": {
+        "_type": "sectionImage",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+        },
+        "alt": "A guest room with soft daylight and natural materials",
+        "caption": "Mobile hero",
+        "credit": "Demo image · existing Reynard image library"
+      },
+      "caption": "Hero — desktop image, alternate mobile image, content, and links",
+      "enableContent": true,
+      "title": "A place to settle in.",
+      "body": "Hotel Reynard · component and layout examples",
+      "callsToAction": [
+        {
+          "_key": "demo-109",
+          "_type": "link",
+          "linkType": "relative",
+          "label": "Explore the rooms",
+          "href": "/rooms"
+        },
+        {
+          "_key": "demo-110",
+          "_type": "link",
+          "linkType": "relative",
+          "label": "Visit the restaurant",
+          "href": "/restaurant"
+        }
+      ],
+      "textAlign": "right"
+    },
+    "pageIntro": [
+      {
+        "_key": "demo-111",
+        "_type": "block",
+        "style": "intro",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "demo-112",
+            "_type": "span",
+            "text": "A working catalogue of the current hero and page sections, including image layouts, galleries, feeds, reservation controls, forms, and rich text.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "seo": {
+      "_type": "seo",
+      "metaTitle": "Test — component examples",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "_key": "demo-1",
+        "_type": "imageBlock",
+        "title": "Image + caption — left",
+        "textAlign": "left",
+        "blockAlign": "left",
+        "imageWidth": "big",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+          },
+          "alt": "Hotel Reynard",
+          "caption": "big image, aligned left",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A single image with an optional caption, source credit, and supporting copy."
+      },
+      {
+        "_key": "demo-2",
+        "_type": "imageBlock",
+        "title": "Image + caption — center",
+        "textAlign": "left",
+        "blockAlign": "center",
+        "imageWidth": "wide",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+          },
+          "alt": "A guest room with soft daylight and natural materials",
+          "caption": "wide image, aligned center",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A single image with an optional caption, source credit, and supporting copy."
+      },
+      {
+        "_key": "demo-3",
+        "_type": "imageBlock",
+        "title": "Image + caption — right",
+        "textAlign": "left",
+        "blockAlign": "right",
+        "imageWidth": "small",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+          },
+          "alt": "A timber chair beside a softly lit curtain",
+          "caption": "small image, aligned right",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A single image with an optional caption, source credit, and supporting copy."
+      },
+      {
+        "_key": "demo-6",
+        "_type": "imageTextBlock",
+        "title": "Image + text — left",
+        "textAlign": "left",
+        "layout": "imageLeft",
+        "verticalAlign": "center",
+        "eyebrow": "Together, here",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+          },
+          "alt": "A guest room with soft daylight and natural materials",
+          "caption": "Natural light. An easy pace.",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A long lunch with friends. A weekend with your favourite people. An occasion that deserves a little more time. This example keeps the heading, copy, and links together beside the image.",
+        "callsToAction": [
+          {
+            "_key": "demo-4",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Explore the rooms",
+            "href": "/rooms"
+          },
+          {
+            "_key": "demo-5",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Visit the restaurant",
+            "href": "/restaurant"
+          }
+        ]
+      },
+      {
+        "_key": "demo-9",
+        "_type": "imageTextBlock",
+        "title": "Image + text — right",
+        "textAlign": "right",
+        "layout": "imageRight",
+        "verticalAlign": "center",
+        "eyebrow": "Together, here",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+          },
+          "alt": "A guest room with soft daylight and natural materials",
+          "caption": "Natural light. An easy pace.",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A long lunch with friends. A weekend with your favourite people. An occasion that deserves a little more time. This example keeps the heading, copy, and links together beside the image.",
+        "callsToAction": [
+          {
+            "_key": "demo-7",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Explore the rooms",
+            "href": "/rooms"
+          },
+          {
+            "_key": "demo-8",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Visit the restaurant",
+            "href": "/restaurant"
+          }
+        ]
+      },
+      {
+        "_key": "demo-12",
+        "_type": "imageTextBlock",
+        "title": "Image + text — top",
+        "textAlign": "center",
+        "layout": "imageTop",
+        "verticalAlign": "center",
+        "eyebrow": "Together, here",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+          },
+          "alt": "A guest room with soft daylight and natural materials",
+          "caption": "Natural light. An easy pace.",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A long lunch with friends. A weekend with your favourite people. An occasion that deserves a little more time. This example keeps the heading, copy, and links together beside the image.",
+        "callsToAction": [
+          {
+            "_key": "demo-10",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Explore the rooms",
+            "href": "/rooms"
+          },
+          {
+            "_key": "demo-11",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Visit the restaurant",
+            "href": "/restaurant"
+          }
+        ]
+      },
+      {
+        "_key": "demo-15",
+        "_type": "imageTextBlock",
+        "title": "Image + text — bottom",
+        "textAlign": "left",
+        "layout": "imageBottom",
+        "verticalAlign": "center",
+        "eyebrow": "Together, here",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+          },
+          "alt": "A guest room with soft daylight and natural materials",
+          "caption": "Natural light. An easy pace.",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "body": "A long lunch with friends. A weekend with your favourite people. An occasion that deserves a little more time. This example keeps the heading, copy, and links together beside the image.",
+        "callsToAction": [
+          {
+            "_key": "demo-13",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Explore the rooms",
+            "href": "/rooms"
+          },
+          {
+            "_key": "demo-14",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Visit the restaurant",
+            "href": "/restaurant"
+          }
+        ]
+      },
+      {
+        "_key": "demo-19",
+        "_type": "galleryBlock",
+        "title": "Gallery — grid",
+        "textAlign": "left",
+        "displayMode": "grid",
+        "showGalleryHeader": true,
+        "showGalleryProgress": true,
+        "images": [
+          {
+            "_key": "demo-16",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+            },
+            "alt": "A guest room with soft daylight and natural materials",
+            "caption": "The room",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-17",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A quiet corner",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-18",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+            },
+            "alt": "Hotel Reynard",
+            "caption": "A wider view",
+            "credit": "Demo image · existing Reynard image library",
+            "fullWidth": true
+          }
+        ]
+      },
+      {
+        "_key": "demo-23",
+        "_type": "galleryBlock",
+        "title": "Gallery — vertical",
+        "textAlign": "left",
+        "displayMode": "vertical",
+        "showGalleryHeader": true,
+        "showGalleryProgress": true,
+        "images": [
+          {
+            "_key": "demo-20",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+            },
+            "alt": "A guest room with soft daylight and natural materials",
+            "caption": "The room",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-21",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A quiet corner",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-22",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+            },
+            "alt": "Hotel Reynard",
+            "caption": "A wider view",
+            "credit": "Demo image · existing Reynard image library",
+            "fullWidth": true
+          }
+        ]
+      },
+      {
+        "_key": "demo-27",
+        "_type": "galleryBlock",
+        "title": "Gallery — custom",
+        "textAlign": "left",
+        "displayMode": "custom",
+        "showGalleryHeader": true,
+        "showGalleryProgress": true,
+        "images": [
+          {
+            "_key": "demo-24",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+            },
+            "alt": "A guest room with soft daylight and natural materials",
+            "caption": "The room",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-25",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A quiet corner",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-26",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+            },
+            "alt": "Hotel Reynard",
+            "caption": "A wider view",
+            "credit": "Demo image · existing Reynard image library",
+            "fullWidth": true
+          }
+        ]
+      },
+      {
+        "_key": "demo-31",
+        "_type": "galleryBlock",
+        "title": "Gallery — stickyScroll",
+        "textAlign": "left",
+        "displayMode": "stickyScroll",
+        "showGalleryHeader": true,
+        "showGalleryProgress": true,
+        "images": [
+          {
+            "_key": "demo-28",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+            },
+            "alt": "A guest room with soft daylight and natural materials",
+            "caption": "The room",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-29",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A quiet corner",
+            "credit": "Demo image · existing Reynard image library",
+            "layout": "half"
+          },
+          {
+            "_key": "demo-30",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-6bf9c9664ca83da9c41be4b6d2a7c4c282bfe8fc-2832x1888-jpg"
+            },
+            "alt": "Hotel Reynard",
+            "caption": "A wider view",
+            "credit": "Demo image · existing Reynard image library",
+            "fullWidth": true
+          }
+        ]
+      },
+      {
+        "_key": "demo-34",
+        "_type": "galleryBlock",
+        "title": "Image repeater — big / small",
+        "textAlign": "left",
+        "displayMode": "repeater",
+        "showGalleryHeader": true,
+        "blockAlign": "left",
+        "images": [
+          {
+            "_key": "demo-32",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A corner of your own",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "big"
+          },
+          {
+            "_key": "demo-33",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+            },
+            "alt": "A woven pendant and natural textures",
+            "caption": "Details worth noticing",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "small"
+          }
+        ]
+      },
+      {
+        "_key": "demo-37",
+        "_type": "galleryBlock",
+        "title": "Image repeater — small / big",
+        "textAlign": "left",
+        "displayMode": "repeater",
+        "showGalleryHeader": true,
+        "blockAlign": "right",
+        "images": [
+          {
+            "_key": "demo-35",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A corner of your own",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "small"
+          },
+          {
+            "_key": "demo-36",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+            },
+            "alt": "A woven pendant and natural textures",
+            "caption": "Details worth noticing",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "big"
+          }
+        ]
+      },
+      {
+        "_key": "demo-40",
+        "_type": "galleryBlock",
+        "title": "Image repeater — big / big",
+        "textAlign": "left",
+        "displayMode": "repeater",
+        "showGalleryHeader": true,
+        "blockAlign": "left",
+        "images": [
+          {
+            "_key": "demo-38",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A corner of your own",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "big"
+          },
+          {
+            "_key": "demo-39",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+            },
+            "alt": "A woven pendant and natural textures",
+            "caption": "Details worth noticing",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "big"
+          }
+        ]
+      },
+      {
+        "_key": "demo-43",
+        "_type": "galleryBlock",
+        "title": "Image repeater — small / small",
+        "textAlign": "left",
+        "displayMode": "repeater",
+        "showGalleryHeader": true,
+        "blockAlign": "right",
+        "images": [
+          {
+            "_key": "demo-41",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "A corner of your own",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "small"
+          },
+          {
+            "_key": "demo-42",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+            },
+            "alt": "A woven pendant and natural textures",
+            "caption": "Details worth noticing",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "small"
+          }
+        ]
+      },
+      {
+        "_key": "demo-45",
+        "_type": "galleryBlock",
+        "title": "Image repeater — single, centered",
+        "textAlign": "left",
+        "displayMode": "repeater",
+        "showGalleryHeader": true,
+        "blockAlign": "center",
+        "images": [
+          {
+            "_key": "demo-44",
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+            },
+            "alt": "A timber chair beside a softly lit curtain",
+            "caption": "One small image, centered",
+            "credit": "Demo image · existing Reynard image library",
+            "size": "small"
+          }
+        ]
+      },
+      {
+        "_key": "demo-52",
+        "_type": "imageGridBlock",
+        "title": "Image grid — top alignment",
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "cards": [
+          {
+            "_key": "demo-46",
+            "_type": "imageGridCard",
+            "title": "Made for mornings",
+            "body": "Soft light and a slower start. A room that makes it easy to settle into the day.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+              },
+              "alt": "A guest room with soft daylight and natural materials",
+              "caption": "The room",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-47",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Find your room",
+                "href": "/rooms"
+              }
+            ]
+          },
+          {
+            "_key": "demo-48",
+            "_type": "imageGridCard",
+            "title": "Thoughtfully chosen",
+            "body": "Warm textures and honest materials, brought together with care.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+              },
+              "alt": "A woven pendant and natural textures",
+              "caption": "The details",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-49",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Explore Reynard",
+                "href": "/"
+              }
+            ]
+          },
+          {
+            "_key": "demo-50",
+            "_type": "imageGridCard",
+            "title": "Your quiet corner",
+            "body": "A good book, a long conversation, or nothing in particular.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+              },
+              "alt": "A timber chair beside a softly lit curtain",
+              "caption": "A place to pause",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "small",
+            "blockAlign": "right",
+            "callsToAction": [
+              {
+                "_key": "demo-51",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Stay awhile",
+                "href": "/rooms"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "demo-59",
+        "_type": "imageGridBlock",
+        "title": "Image grid — center alignment",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "cards": [
+          {
+            "_key": "demo-53",
+            "_type": "imageGridCard",
+            "title": "Made for mornings",
+            "body": "Soft light and a slower start. A room that makes it easy to settle into the day.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+              },
+              "alt": "A guest room with soft daylight and natural materials",
+              "caption": "The room",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-54",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Find your room",
+                "href": "/rooms"
+              }
+            ]
+          },
+          {
+            "_key": "demo-55",
+            "_type": "imageGridCard",
+            "title": "Thoughtfully chosen",
+            "body": "Warm textures and honest materials, brought together with care.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+              },
+              "alt": "A woven pendant and natural textures",
+              "caption": "The details",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-56",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Explore Reynard",
+                "href": "/"
+              }
+            ]
+          },
+          {
+            "_key": "demo-57",
+            "_type": "imageGridCard",
+            "title": "Your quiet corner",
+            "body": "A good book, a long conversation, or nothing in particular.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+              },
+              "alt": "A timber chair beside a softly lit curtain",
+              "caption": "A place to pause",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "small",
+            "blockAlign": "right",
+            "callsToAction": [
+              {
+                "_key": "demo-58",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Stay awhile",
+                "href": "/rooms"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "demo-66",
+        "_type": "imageGridBlock",
+        "title": "Image grid — bottom alignment",
+        "textAlign": "left",
+        "verticalAlign": "bottom",
+        "cards": [
+          {
+            "_key": "demo-60",
+            "_type": "imageGridCard",
+            "title": "Made for mornings",
+            "body": "Soft light and a slower start. A room that makes it easy to settle into the day.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-06104587712e5459e5a9fcdb853e3b7c0645edf9-3024x4032-jpg"
+              },
+              "alt": "A guest room with soft daylight and natural materials",
+              "caption": "The room",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-61",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Find your room",
+                "href": "/rooms"
+              }
+            ]
+          },
+          {
+            "_key": "demo-62",
+            "_type": "imageGridCard",
+            "title": "Thoughtfully chosen",
+            "body": "Warm textures and honest materials, brought together with care.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+              },
+              "alt": "A woven pendant and natural textures",
+              "caption": "The details",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "big",
+            "blockAlign": "left",
+            "callsToAction": [
+              {
+                "_key": "demo-63",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Explore Reynard",
+                "href": "/"
+              }
+            ]
+          },
+          {
+            "_key": "demo-64",
+            "_type": "imageGridCard",
+            "title": "Your quiet corner",
+            "body": "A good book, a long conversation, or nothing in particular.",
+            "media": {
+              "_type": "sectionImage",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-5a1343f349c60eaaccf17157712717216d3d7213-2555x3577-jpg"
+              },
+              "alt": "A timber chair beside a softly lit curtain",
+              "caption": "A place to pause",
+              "credit": "Demo image · existing Reynard image library"
+            },
+            "size": "small",
+            "blockAlign": "right",
+            "callsToAction": [
+              {
+                "_key": "demo-65",
+                "_type": "link",
+                "linkType": "relative",
+                "label": "Stay awhile",
+                "href": "/rooms"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "demo-67",
+        "_type": "quoteBlock",
+        "title": "Quote",
+        "textAlign": "center",
+        "quote": "A small hotel, a good table, and time to stay awhile.",
+        "attribution": "Demo copy — Hotel Reynard"
+      },
+      {
+        "_key": "demo-83",
+        "_type": "richTextBlock",
+        "title": "Rich text",
+        "textAlign": "left",
+        "content": [
+          {
+            "_key": "demo-68",
+            "_type": "block",
+            "style": "h3",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "demo-69",
+                "_type": "span",
+                "text": "Headings, paragraphs, and simple formatting",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_key": "demo-70",
+            "_type": "block",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "demo-71",
+                "_type": "span",
+                "text": "A paragraph with ",
+                "marks": []
+              },
+              {
+                "_key": "demo-72",
+                "_type": "span",
+                "text": "strong text",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "_key": "demo-73",
+                "_type": "span",
+                "text": " and ",
+                "marks": []
+              },
+              {
+                "_key": "demo-74",
+                "_type": "span",
+                "text": "emphasis.",
+                "marks": [
+                  "em"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "demo-75",
+            "_type": "block",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "demo-76",
+                "_type": "span",
+                "text": "A considered place to stay",
+                "marks": []
+              }
+            ],
+            "listItem": "bullet",
+            "level": 1
+          },
+          {
+            "_key": "demo-77",
+            "_type": "block",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "demo-78",
+                "_type": "span",
+                "text": "A good table and warm hospitality",
+                "marks": []
+              }
+            ],
+            "listItem": "bullet",
+            "level": 1
+          },
+          {
+            "_key": "demo-79",
+            "_type": "block",
+            "style": "blockquote",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "demo-80",
+                "_type": "span",
+                "text": "Slow down and stay a little longer.",
+                "marks": []
+              }
+            ]
+          },
+          {
+            "_key": "demo-81",
+            "_type": "block",
+            "style": "normal",
+            "markDefs": [
+              {
+                "_type": "link",
+                "_key": "rooms-link",
+                "linkType": "relative",
+                "href": "/rooms"
+              }
+            ],
+            "children": [
+              {
+                "_key": "demo-82",
+                "_type": "span",
+                "text": "Explore the rooms",
+                "marks": [
+                  "rooms-link"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "demo-87",
+        "_type": "roomFeedBlock",
+        "title": "Room feed",
+        "textAlign": "left",
+        "body": "A curated selection of existing room entries.",
+        "rooms": [
+          {
+            "_key": "demo-84",
+            "_type": "reference",
+            "_ref": "room-fir"
+          },
+          {
+            "_key": "demo-85",
+            "_type": "reference",
+            "_ref": "room-juniper"
+          },
+          {
+            "_key": "demo-86",
+            "_type": "reference",
+            "_ref": "room-maple"
+          }
+        ]
+      },
+      {
+        "_key": "demo-91",
+        "_type": "artistFeedBlock",
+        "title": "Artist feed",
+        "textAlign": "left",
+        "body": "Artist cards populated from Sanity references.",
+        "artists": [
+          {
+            "_key": "demo-90",
+            "_type": "reference",
+            "_ref": "artist-test-component-demo"
+          }
+        ]
+      },
+      {
+        "_key": "demo-92",
+        "_type": "eventFeedBlock",
+        "title": "Event feed",
+        "textAlign": "left",
+        "body": "Existing scheduled events from the development dataset.",
+        "limit": 3
+      },
+      {
+        "_key": "demo-93",
+        "_type": "bookingEmbedBlock",
+        "title": "Booking",
+        "textAlign": "left",
+        "body": "The reusable room booking control. Opening it uses the configured booking provider.",
+        "bookingButton": {
+          "_type": "bookingButton",
+          "label": "Book a stay"
+        }
+      },
+      {
+        "_key": "demo-94",
+        "_type": "openTableEmbedBlock",
+        "title": "OpenTable — inline widget",
+        "textAlign": "left",
+        "body": "The inline restaurant reservation widget.",
+        "openTableDisplay": "widget"
+      },
+      {
+        "_key": "demo-95",
+        "_type": "openTableEmbedBlock",
+        "title": "OpenTable — reservation button",
+        "textAlign": "left",
+        "body": "The button version of the restaurant reservation control.",
+        "openTableDisplay": "button",
+        "buttonLabel": "Reserve a table"
+      },
+      {
+        "_key": "demo-96",
+        "_type": "newsletterSignup",
+        "showLabel": true,
+        "thankYouMessage": "Thank you for subscribing."
+      },
+      {
+        "_key": "demo-98",
+        "_type": "inquiryBlock",
+        "title": "Private event inquiry",
+        "textAlign": "left",
+        "body": "The inquiry form for gatherings and private events. Use this page to review the layout; submitting a form still uses its configured destination.",
+        "callsToAction": [
+          {
+            "_key": "demo-97",
+            "_type": "link",
+            "linkType": "relative",
+            "label": "Visit the restaurant",
+            "href": "/restaurant"
+          }
+        ]
+      },
+      {
+        "_key": "demo-108",
+        "_type": "faqBlock",
+        "title": "Frequently asked questions",
+        "textAlign": "left",
+        "questions": [
+          {
+            "_key": "demo-99",
+            "_type": "faqItem",
+            "question": "What is this page for?",
+            "answer": [
+              {
+                "_key": "demo-100",
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_key": "demo-101",
+                    "_type": "span",
+                    "text": "This page demonstrates every current section type and the main layout options.",
+                    "marks": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "demo-102",
+            "_type": "faqItem",
+            "question": "Can I edit these examples in Sanity?",
+            "answer": [
+              {
+                "_key": "demo-103",
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_key": "demo-104",
+                    "_type": "span",
+                    "text": "Yes. Each example is a regular page section with editable content and layout settings.",
+                    "marks": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "demo-105",
+            "_type": "faqItem",
+            "question": "Are these real reservation and signup forms?",
+            "answer": [
+              {
+                "_key": "demo-106",
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_key": "demo-107",
+                    "_type": "span",
+                    "text": "Yes. The controls use the existing integrations. Avoid submitting sample information while reviewing the design.",
+                    "marks": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "supporting": [
+    {
+      "_id": "artist-test-component-demo",
+      "_type": "artist",
+      "title": "Demo artist — component sample",
+      "slug": {
+        "_type": "slug",
+        "current": "test-component-demo"
+      },
+      "summary": "A sample profile used to demonstrate the artist feed on the test page.",
+      "hero": {
+        "_type": "heroBlock",
+        "media": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-ccfe66a171c85dfd1f089855cfe1059891a539fb-3024x4032-jpg"
+          },
+          "alt": "A woven pendant and natural textures",
+          "caption": "Artist feed sample",
+          "credit": "Demo image · existing Reynard image library"
+        },
+        "enableContent": false
+      },
+      "pageIntro": [
+        {
+          "_key": "demo-88",
+          "_type": "block",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_key": "demo-89",
+              "_type": "span",
+              "text": "This is a demonstration entry, not a real artist profile.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noIndex": true
+      },
+      "sections": []
+    }
+  ]
+}

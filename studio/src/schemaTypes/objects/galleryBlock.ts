@@ -1,5 +1,10 @@
+import {VisualOptionsInput} from '../../components/VisualOptionsInput'
+import {sectionFields} from './shared/sectionFields'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
+import {imageFields} from './shared/imageFields'
+import {blockAlignField} from './shared/layoutFields'
+import {galleryModeForImageField} from './shared/galleryImageFields'
 
 export default defineType({
   name: 'galleryBlock',
@@ -7,16 +12,20 @@ export default defineType({
   type: 'object',
   groups: sectionGroups,
   fields: [
+    ...sectionFields,
     defineField({
       name: 'displayMode',
+      components: {input: VisualOptionsInput},
       title: 'Display mode',
-      description: 'Choose how this gallery should be laid out on the website.',
+      description:
+        'Use a Layout row for freely arranged images. Editorial image pair is a one- or two-image composition with optional staggered sizes.',
       type: 'string',
       initialValue: 'grid',
       options: {
         layout: 'radio',
         list: [
           {title: 'Grid', value: 'grid'},
+          {title: 'Editorial image pair', value: 'repeater'},
           {title: 'Vertical', value: 'vertical'},
           {title: 'Custom', value: 'custom'},
           {title: 'Sticky scroll', value: 'stickyScroll'},
@@ -24,6 +33,11 @@ export default defineType({
       },
       validation: (Rule) => Rule.required(),
       group: 'layout',
+    }),
+    defineField({
+      ...blockAlignField,
+      group: 'layout',
+      hidden: ({parent}) => parent?.displayMode !== 'repeater',
     }),
     defineField({
       name: 'eyebrow',
@@ -59,34 +73,50 @@ export default defineType({
     defineField({
       name: 'images',
       title: 'Images',
-      description: 'Add the images for this gallery here.',
+      description:
+        'Add the images for this gallery here. Editorial image pairs use one or two images.',
       type: 'array',
       of: [
         defineArrayMember({
           type: 'image',
           options: {hotspot: true},
           fields: [
-            {
-              name: 'alt',
-              title: 'Alternative text',
-              description: 'Describe the image for accessibility and screen readers.',
-              type: 'string',
-            },
-            {
-              name: 'fullWidth',
-              title: 'Full width / wide',
+            ...imageFields,
+            defineField({
+              name: 'size',
+              title: 'Image size in pair',
               description:
-                'Breaks the gallery row and uses the wider hero-style width where supported.',
+                'Large + large gives equal images. Large + small creates a staggered pair. For precise column proportions, use a Layout row.',
+              hidden: (context) => galleryModeForImageField(context) !== 'repeater',
+              type: 'string',
+              initialValue: 'big',
+              options: {
+                layout: 'radio',
+                list: [
+                  {title: 'Large', value: 'big'},
+                  {title: 'Small', value: 'small'},
+                ],
+              },
+            }),
+            defineField({
+              name: 'fullWidth',
+              title: 'Span both gallery columns',
+              description:
+                'Use the whole gallery row. The section Content width controls the gallery width on the page.',
+              hidden: (context) => !['grid', 'custom'].includes(galleryModeForImageField(context)),
               type: 'boolean',
               initialValue: false,
               options: {
                 layout: 'checkbox',
               },
-            },
-            {
+            }),
+            defineField({
               name: 'layout',
               title: 'Custom layout',
-              description: 'Used by Custom galleries. Full width / wide overrides this.',
+              description: 'Position this image within a Custom gallery.',
+              hidden: (context) =>
+                galleryModeForImageField(context) !== 'custom' ||
+                context.parent?.fullWidth === true,
               type: 'string',
               initialValue: 'center',
               options: {
@@ -96,10 +126,18 @@ export default defineType({
                   {title: '2-Column', value: 'half'},
                 ],
               },
-            },
+            }),
           ],
         }),
       ],
+      validation: (Rule) =>
+        Rule.custom((images, context) => {
+          const parent = context.parent as {displayMode?: string} | undefined
+          if (parent?.displayMode !== 'repeater') return true
+          return images && images.length >= 1 && images.length <= 2
+            ? true
+            : 'Editorial image pairs need one or two images.'
+        }),
       group: 'content',
     }),
     defineField({
@@ -118,6 +156,7 @@ export default defineType({
     prepare({title, displayMode, media}) {
       const modeLabels: Record<string, string> = {
         grid: 'Grid',
+        repeater: 'Editorial image pair',
         vertical: 'Vertical',
         custom: 'Custom',
         stickyScroll: 'Sticky scroll',
