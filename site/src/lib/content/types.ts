@@ -1,7 +1,7 @@
 import type {
   RowLayout,
   SectionSpacing,
-  SpacingToken,
+  SectionSpacingToken,
   SectionWidth,
 } from "../../../../shared/content-layout";
 import type { PortableTextBlock } from "@portabletext/types";
@@ -67,16 +67,16 @@ export interface MenuSection {
   _key?: string;
   title: string;
   description?: string;
-  items: MenuItem[];
+  items?: MenuItem[] | null;
 }
 
 export interface Menu {
   _id: string;
   _type: "menu";
   title: string;
-  slug: Slug;
+  slug?: Slug | null;
   intro?: string;
-  sections: MenuSection[];
+  sections?: MenuSection[] | null;
   seo?: SeoSettings;
 }
 
@@ -154,7 +154,7 @@ export interface PageSection {
   contentWidth?: SectionWidth | "default";
   spacing?: SectionSpacing;
   columns?: LayoutColumn[];
-  gap?: SpacingToken;
+  gap?: SectionSpacingToken;
   reverseOnMobile?: boolean;
   _sourceId?: string;
   _sourceKey?: string;
@@ -239,7 +239,7 @@ export interface Offer extends ContentPage {
 }
 
 export interface SectionLandingPageData extends ContentPage {
-  menus?: Menu[];
+  menus?: (Menu | null)[] | null;
 }
 
 export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;

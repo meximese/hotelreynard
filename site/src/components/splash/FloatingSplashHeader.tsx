@@ -1,22 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import { useState, type RefObject } from "react";
 import { Toolbar } from "@base-ui/react/toolbar";
 import { BookNowButton } from "@/components/book-now-button";
 import { OpenTableButton } from "@/components/opentable-button";
 import { LogoSolidMark } from "@/components/svg/logo-solid-mark";
 import { BuiText } from "@/components/ui/typography";
+import { useScrollVisibility } from "@/lib/hooks/use-scroll-visibility";
 
 export function FloatingSplashHeader({
   isVisible,
   isCompact,
+  startAfter,
 }: {
   isVisible: boolean;
   isCompact?: boolean;
+  startAfter?: RefObject<HTMLElement | null>;
 }) {
+  const isVisibleOnScroll = useScrollVisibility({ startAfter, hideAfter: "33%" });
+  const [hasFocus, setHasFocus] = useState(false);
+  const showHeader = isVisible && (isVisibleOnScroll || hasFocus);
+
   return (
     <div
-      className={`site-header-shell${isVisible ? " site-header-shell--visible" : ""}`}
+      className={`site-header-shell${showHeader ? " site-header-shell--visible" : ""}`}
+      inert={!showHeader}
+      onFocusCapture={() => setHasFocus(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+      }}
     >
       <header
         className={`site-header${isCompact ? " site-header--compact" : ""}`}

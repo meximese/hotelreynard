@@ -1,5 +1,5 @@
 :root {
-  --section-stack-gap: var(--space-2xl); /* 48px between sibling sections. */
+  --section-stack-gap: clamp(3.5rem, 8vw, 7.5rem);
   --section-spacing-unit: calc(var(--grid-guide-step) / 4);
   --section-spacing-step-0: 0px;
   --section-spacing-step-1: var(--section-spacing-unit);

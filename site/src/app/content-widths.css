@@ -1,6 +1,7 @@
 /* Shared page rails let sections break out without viewport-width overflow. */
 :root {
   --document-width: var(--max-width);
+  --page-background-width: calc(var(--document-width) + 2 * var(--space-2xl));
   --narrow-width: 42rem;
   --grid-guide-columns: 4;
   --grid-guide-gap: var(--space-lg);
@@ -21,6 +22,25 @@
   min-width: 0;
   /* Supplies the actual page width to guide-step padding, excluding scrollbars. */
   container-type: inline-size;
+}
+
+/* Paint the document backdrop without constraining the viewport-wide grid. */
+.page-shell,
+.site-content-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-shell::before,
+.site-content-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: min(100%, var(--page-background-width));
+  margin-inline: auto;
+  background: var(--color-bg);
+  pointer-events: none;
 }
 
 @media (min-width: 768px) {

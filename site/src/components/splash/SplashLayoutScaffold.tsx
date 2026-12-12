@@ -11,7 +11,7 @@ export function SplashLayoutScaffold({
     <>
       <FullHeightSplash layout="row" />
       <div className="site-content-shell">
-        <div className="site-content-inner striped-cool">
+        <div className="site-content-inner">
           {children}
         </div>
       </div>
