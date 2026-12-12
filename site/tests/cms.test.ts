@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { PortableText } from "@portabletext/react";
 import { evaluate, parse } from "groq-js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MenuRenderer } from "../src/components/menu-renderer";
 import { MenuLinks } from "../src/components/page-templates/menu-links";
-import type { Menu } from "../src/lib/content/types";
+import { portableTextComponents } from "../src/components/portable-text";
+import { RoomCard } from "../src/components/room-card";
+import type { Menu, Room } from "../src/lib/content/types";
 import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
 import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
@@ -22,6 +25,7 @@ import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/s
 import {
   pageSectionsProjection,
   pageHeroProjection,
+  portableTextBlockProjection,
 } from "../src/lib/content/projections";
 import {
   sectionSpacingStyle,
@@ -38,6 +42,54 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("room cards keep their content when the public detail page is disabled", () => {
+  const room: Room = {
+    _id: "room-fir",
+    _type: "room",
+    title: "Fir",
+    slug: { _type: "slug", current: "fir" },
+    highlights: ["King bed"],
+  };
+  const disabled = renderToStaticMarkup(
+    createElement(RoomCard, { room: { ...room, isPublicPageEnabled: false } }),
+  );
+  assert.match(disabled, /King bed/);
+  assert.doesNotMatch(disabled, /View room details/);
+
+  const enabled = renderToStaticMarkup(createElement(RoomCard, { room }));
+  assert.match(enabled, /href="\/rooms\/fir"[^>]*>View room details<\/a>/);
+});
+
+test("Portable Text renders referenced pages and legacy href annotations", async () => {
+  const block = {
+    _type: "block",
+    _key: "intro",
+    style: "intro",
+    markDefs: [
+      { _type: "link", _key: "menu", linkType: "internal", reference: { _ref: "menu-dinner" } },
+      { _type: "link", _key: "legacy", href: "/events" },
+      { _type: "link", _key: "missing", linkType: "internal", reference: { _ref: "unpublished" } },
+    ],
+    children: [
+      { _type: "span", _key: "menu-text", text: "Dinner menu", marks: ["menu"] },
+      { _type: "span", _key: "legacy-text", text: "Events", marks: ["legacy"] },
+      { _type: "span", _key: "missing-text", text: "Unpublished page", marks: ["missing"] },
+    ],
+  };
+  const dataset = [
+    { _id: "homePage", pageIntro: [block] },
+    { _id: "menu-dinner", _type: "menu", slug: { current: "dinner" } },
+  ];
+  const query = parse(`*[_id == "homePage"][0].pageIntro[]${portableTextBlockProjection}`);
+  const value = await (await evaluate(query, { dataset })).get();
+  const markup = renderToStaticMarkup(
+    createElement(PortableText, { value, components: portableTextComponents }),
+  );
+  assert.match(markup, /href="\/restaurant\/dinner"[^>]*>Dinner menu<\/a>/);
+  assert.match(markup, /href="\/events"[^>]*>Events<\/a>/);
+  assert.match(markup, /<\/a>Unpublished page<\/p>/);
+});
 
 test("menu links skip unresolved references and drafts without a usable slug", () => {
   const menu: Menu = {

@@ -2,30 +2,12 @@
 
 import { Accordion } from "@base-ui/react/accordion";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { BuiLink } from "@/components/ui/actions";
+import { portableTextMarks } from "@/components/portable-text";
 import { BuiText } from "@/components/ui/typography";
-import { resolveSanityLinkHref } from "@/lib/content/links";
-import type { PageSection, SanityLink } from "@/lib/content/types";
+import type { PageSection } from "@/lib/content/types";
 
 const answerComponents: PortableTextComponents = {
-  marks: {
-    link: ({ children, value }) => {
-      const link = value as SanityLink | undefined;
-      const href = resolveSanityLinkHref(link);
-
-      if (!href) return <>{children}</>;
-
-      return (
-        <BuiLink
-          href={href}
-          target={link?.openInNewTab ? "_blank" : undefined}
-          rel={link?.openInNewTab ? "noreferrer" : undefined}
-        >
-          {children}
-        </BuiLink>
-      );
-    },
-  },
+  marks: portableTextMarks,
 };
 
 export function FaqBlockSection({ section }: { section: PageSection }) {

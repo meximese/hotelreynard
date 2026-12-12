@@ -3,6 +3,7 @@ import {
   linkProjection,
   pageSectionsProjection,
   pageHeroProjection,
+  portableTextBlockProjection,
 } from "./projections";
 import groq from "groq";
 import { cache } from "react";
@@ -27,7 +28,7 @@ const HOME_PAGE_QUERY = groq`*[_type == "homePage"][0]{
   _type,
   ${pageHeroProjection},
   title,
-  pageIntro,
+  pageIntro[]${portableTextBlockProjection},
   seo{metaTitle, metaDescription, openGraphImage, noIndex},
   ${pageSectionsProjection}
 }`;
@@ -144,7 +145,7 @@ export const getGenericPageBySlug = cache(
       section,
       ${pageHeroProjection},
       title,
-      pageIntro,
+      pageIntro[]${portableTextBlockProjection},
       slug,
       seo{metaTitle, metaDescription, openGraphImage, noIndex},
       ${pageSectionsProjection}
@@ -174,7 +175,7 @@ export const getSectionLandingPage = cache(
       _type,
       ${pageHeroProjection},
       title,
-      pageIntro,
+      pageIntro[]${portableTextBlockProjection},
       seo{metaTitle, metaDescription, openGraphImage, noIndex},
       ${pageSectionsProjection},
       menus[]->{
@@ -213,18 +214,12 @@ export const getSectionChild = cache(
       seo{metaTitle, metaDescription, openGraphImage, noIndex},
       _type in ["page", "artist", "offer"] => {
         ${pageHeroProjection},
-        pageIntro,
+        pageIntro[]${portableTextBlockProjection},
         summary,
         ${pageSectionsProjection}
       },
       _type in ["room", "event"] => {
-        "body": body.content[]{
-          ...,
-          "markDefs": markDefs[]{
-            ...,
-            _type == "link" => ${linkProjection}
-          }
-        },
+        "body": body.content[]${portableTextBlockProjection},
         heroImage
       },
       _type == "room" => {

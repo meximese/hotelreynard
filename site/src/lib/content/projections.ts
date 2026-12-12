@@ -17,6 +17,13 @@ export const linkProjection = groq`
   }
 `;
 
+export const portableTextBlockProjection = groq`{
+  ...,
+  markDefs[]{...,
+    _type == "link" => ${linkProjection}
+  }
+}`;
+
 const sectionSourceProjection = groq`
     ...select(_type == "reference" => @->.sections[0], @),
     "_key": _key,
@@ -55,19 +62,12 @@ const sectionContentProjection = groq`    ...,
       }
     },
     _type == "richTextBlock" => {
-      ...,
-      content[]{..., "markDefs": markDefs[]{..., _type == "link" => ${linkProjection}}}
+      content[]${portableTextBlockProjection}
     },
     _type == "faqBlock" => {
       questions[]{
         ...,
-        answer[]{
-          ...,
-          "markDefs": markDefs[]{
-            ...,
-            _type == "link" => ${linkProjection}
-          }
-        }
+        answer[]${portableTextBlockProjection}
       }
     },
     _type == "imageTextBlock" => {
