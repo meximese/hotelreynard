@@ -4,9 +4,11 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { BookNowButton } from "@/components/book-now-button";
+import { NavigationMenu } from "@/components/navigation-menu";
 import { NewsletterDialog } from "@/components/newsletter-dialog";
 import { LogoSolidMark } from "@/components/svg/logo-solid-mark";
 import { BuiHeadline, BuiText } from "@/components/ui/typography";
+import type { NavigationItem } from "@/lib/content/navigation";
 import { InstagramLink } from "../instagram-link";
 import { OpenTableButton } from "../opentable-button";
 import { FloatingSplashHeader } from "./FloatingSplashHeader";
@@ -18,8 +20,10 @@ function clamp(value: number, min = 0, max = 1) {
 
 export function FullHeightSplash({
   layout = "corners",
+  navigationItems,
 }: {
   layout?: "corners" | "row";
+  navigationItems: NavigationItem[];
 }) {
   const splashRef = useRef<HTMLElement | null>(null);
   const [isHeaderVisible, setIsHeaderVisible] = useState(false);
@@ -84,6 +88,11 @@ export function FullHeightSplash({
         ref={splashRef}
         className={`splash-backdrop splash-backdrop--${layout}`}
       >
+        {navigationItems.length ? (
+          <div className="splash-navigation" inert={isHeaderVisible}>
+            <NavigationMenu items={navigationItems} />
+          </div>
+        ) : null}
         {!isRowLayout ? (
           <>
             <div className="splash-backdrop__corner splash-backdrop__corner--top-left">
@@ -148,6 +157,7 @@ export function FullHeightSplash({
         isVisible={isHeaderVisible}
         isCompact
         startAfter={splashRef}
+        navigationItems={navigationItems}
       />
       <Dialog.Root handle={newsletterDialog}>
         <NewsletterDialog />

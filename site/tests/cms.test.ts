@@ -22,7 +22,9 @@ import {
 } from "../src/lib/content/section-artwork";
 import { resolveSectionWidth } from "../../shared/content-layout";
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
+import { resolveSiteNavigation } from "../src/lib/content/navigation";
 import {
+  navigationProjection,
   pageSectionsProjection,
   pageHeroProjection,
   portableTextBlockProjection,
@@ -42,6 +44,52 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("site navigation uses starter links until customized, skips hidden links, and preserves order", async () => {
+  const query = parse(`*[_id == "siteSettings"][0]{${navigationProjection}}`);
+  const settings = { _id: "siteSettings" };
+  const readNavigation = async (dataset: unknown[]) =>
+    (await (await evaluate(query, { dataset })).get()).navigation;
+
+  assert.ok(resolveSiteNavigation(await readNavigation([settings])).some(({ href }) => href === "/rooms"));
+  const hiddenLink = {
+    _key: "hidden",
+    label: "Artists",
+    linkType: "relative",
+    href: "/artists",
+    hidden: true,
+  };
+  for (const navigation of [{}, { links: [] }, { links: [hiddenLink] }]) {
+    assert.deepEqual(resolveSiteNavigation(await readNavigation([{ ...settings, navigation }])), []);
+  }
+
+  const dataset = [
+    { ...settings, navigation: { links: [
+      { _key: "path", label: " Events ", linkType: "relative", href: "/events#upcoming" },
+      hiddenLink,
+      {
+        _key: "page",
+        label: "Dinner",
+        linkType: "internal",
+        reference: { _ref: "dinner" },
+        hidden: false,
+      },
+      { _key: "missing", label: "Missing", linkType: "internal", reference: { _ref: "missing" } },
+      { _key: "room", label: "Alder", linkType: "internal", reference: { _ref: "alder" } },
+      { _key: "external", label: "Visit Troutdale", linkType: "external", href: "https://example.com" },
+      { _key: "invalid", label: "Invalid", linkType: "relative", href: "//example.com" },
+      { _key: "scheme", label: "Invalid scheme", linkType: "external", href: "mailto:info@example.com" },
+      { _key: "blank", label: " ", linkType: "relative", href: "/" },
+    ] } },
+    { _id: "dinner", _type: "menu", slug: { current: "dinner-menu" } },
+    { _id: "alder", _type: "room", slug: { current: "alder" }, isPublicPageEnabled: false },
+  ];
+  assert.deepEqual(resolveSiteNavigation(await readNavigation(dataset)), [
+    { _key: "path", label: "Events", href: "/events#upcoming" },
+    { _key: "page", label: "Dinner", href: "/restaurant/dinner-menu" },
+    { _key: "external", label: "Visit Troutdale", href: "https://example.com" },
+  ]);
+});
 
 test("room cards keep their content when the public detail page is disabled", () => {
   const room: Room = {

@@ -4,23 +4,27 @@ import Link from "next/link";
 import { useState, type RefObject } from "react";
 import { Toolbar } from "@base-ui/react/toolbar";
 import { BookNowButton } from "@/components/book-now-button";
+import { NavigationMenu } from "@/components/navigation-menu";
 import { OpenTableButton } from "@/components/opentable-button";
 import { LogoSolidMark } from "@/components/svg/logo-solid-mark";
-import { BuiText } from "@/components/ui/typography";
+import type { NavigationItem } from "@/lib/content/navigation";
 import { useScrollVisibility } from "@/lib/hooks/use-scroll-visibility";
 
 export function FloatingSplashHeader({
   isVisible,
   isCompact,
   startAfter,
+  navigationItems,
 }: {
   isVisible: boolean;
   isCompact?: boolean;
   startAfter?: RefObject<HTMLElement | null>;
+  navigationItems: NavigationItem[];
 }) {
   const isVisibleOnScroll = useScrollVisibility({ startAfter, hideAfter: "33%" });
   const [hasFocus, setHasFocus] = useState(false);
-  const showHeader = isVisible && (isVisibleOnScroll || hasFocus);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const showHeader = isMenuOpen || (isVisible && (isVisibleOnScroll || hasFocus));
 
   return (
     <div
@@ -34,18 +38,13 @@ export function FloatingSplashHeader({
       <header
         className={`site-header${isCompact ? " site-header--compact" : ""}`}
       >
-        <Toolbar.Root className="site-toolbar" aria-label="Primary">
-          <Toolbar.Group
-            className="toolbar-group"
-            aria-label="Primary navigation"
-          >
+        <Toolbar.Root
+          className={`site-toolbar${navigationItems.length ? " site-toolbar--with-menu" : ""}`}
+          aria-label="Primary"
+        >
+          <Toolbar.Group className="toolbar-group toolbar-group--start">
+            <NavigationMenu items={navigationItems} inToolbar onOpenChange={setIsMenuOpen} />
             <BookNowButton label="Book a Room" />
-            {/* <BuiText as="span" className="toolbar-corner-label date-desktop">
-              Now Open
-            </BuiText>
-            <BuiText as="span" className="toolbar-corner-label date-mobile">
-              Now Open
-            </BuiText> */}
           </Toolbar.Group>
           <Toolbar.Group className="toolbar-nav" aria-label="Brand">
             <Toolbar.Link render={<Link href="/" />} className="toolbar-brand">

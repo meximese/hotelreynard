@@ -13,6 +13,8 @@ import {
 } from "@/lib/content/loaders";
 import { createSanityDataAttribute } from "@/lib/sanity/preview";
 import { metadataForPage } from "@/lib/seo/metadata";
+import { getSiteSettings } from "@/lib/seo/site-settings";
+import { resolveSiteNavigation } from "@/lib/content/navigation";
 
 export async function generateMetadata() {
   const page = await getHomePage();
@@ -22,7 +24,7 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   await redirectForPath("/");
-  const page = await getHomePage();
+  const [page, settings] = await Promise.all([getHomePage(), getSiteSettings()]);
   const introAttr = createSanityDataAttribute({
     id: page._id,
     type: page._type,
@@ -36,7 +38,7 @@ export default async function HomePage() {
   const upcomingEvents = await getUpcomingEventsForSections(page.sections);
 
   return (
-    <SplashLayoutScaffold>
+    <SplashLayoutScaffold navigationItems={resolveSiteNavigation(settings.navigation)}>
       <main className="home-shell">
         {page.hero?.media && (
           <section className="page-top-hero" data-sanity={heroAttr}>
