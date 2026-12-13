@@ -40,7 +40,8 @@ export default defineType({
         defineField({
           name: 'links',
           title: 'Links',
-          description: 'Drag links to reorder them. Hide or remove every link to hide the menu.',
+          description:
+            'Drag links to reorder them. Use Hide link to remove a link from the website menu.',
           type: 'array',
           of: [defineArrayMember({type: 'navigationLink'})],
           components: {input: NavigationLinksInput},

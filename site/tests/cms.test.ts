@@ -22,7 +22,7 @@ import {
 } from "../src/lib/content/section-artwork";
 import { resolveSectionWidth } from "../../shared/content-layout";
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
-import { resolveSiteNavigation } from "../src/lib/content/navigation";
+import { resolveNavigationMenu, resolveSiteNavigation } from "../src/lib/content/navigation";
 import {
   navigationProjection,
   pageSectionsProjection,
@@ -89,6 +89,46 @@ test("site navigation uses starter links until customized, skips hidden links, a
     { _key: "page", label: "Dinner", href: "/restaurant/dinner-menu" },
     { _key: "external", label: "Visit Troutdale", href: "https://example.com" },
   ]);
+});
+
+test("the menu uses the hotel address and the restaurant's published hours and notes", () => {
+  const dinner = { label: "Dinner", days: "Daily", hours: "5–10 p.m.", note: "Last seating at 9 p.m." };
+  const menu = resolveNavigationMenu({
+    navigation: {
+      links: [{ _key: "rooms", label: "Rooms", linkType: "relative", href: "/rooms", hidden: true }],
+    },
+    hotel: {
+      address: {
+        street: "302 Historic Columbia River Highway",
+        locality: "Troutdale",
+        region: "OR",
+        postalCode: "97060",
+      },
+    },
+    restaurant: {
+      address: { street: "Side entrance" },
+      hours: {
+        entries: [
+          { _key: "dinner", ...dinner },
+          { _key: "draft", label: "Brunch", hours: " " },
+        ],
+        note: "Holiday hours may vary.",
+      },
+    },
+  });
+
+  assert.deepEqual(menu.items, []);
+  assert.deepEqual(menu.address, ["302 Historic Columbia River Highway", "Troutdale, OR 97060"]);
+  assert.deepEqual(menu.restaurantHours, {
+    entries: [{ key: "dinner", ...dinner }],
+    note: "Holiday hours may vary.",
+  });
+  assert.equal(resolveNavigationMenu({}).restaurantHours.entries.length, 2);
+  const noteOnly = resolveNavigationMenu({ restaurant: { hours: { note: "Closed for a private event." } } });
+  assert.deepEqual(noteOnly.restaurantHours, {
+    entries: [],
+    note: "Closed for a private event.",
+  });
 });
 
 test("room cards keep their content when the public detail page is disabled", () => {

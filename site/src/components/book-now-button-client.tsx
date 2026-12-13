@@ -34,9 +34,11 @@ const currencyCode = process.env.NEXT_PUBLIC_MEWS_CURRENCY_CODE ?? "USD";
 export function BookNowButtonClient({
   className,
   label = "Book Now",
+  onRequestOpen,
 }: {
   className?: string;
   label?: string;
+  onRequestOpen?: (open: () => void) => void;
 }) {
   const [isReady, setIsReady] = useState(false);
   const apiRef = useRef<MewsDistributorApi | null>(null);
@@ -101,11 +103,18 @@ export function BookNowButtonClient({
       : "Booking widget is still loading."
     : "Set NEXT_PUBLIC_MEWS_CONFIGURATION_ID to enable booking.";
 
+  function handleClick() {
+    const api = apiRef.current;
+    if (!api) return;
+    if (onRequestOpen) onRequestOpen(() => api.open());
+    else api.open();
+  }
+
   return (
     <BuiButton
       className={`mews-book-now-button${className ? ` ${className}` : ""}`}
       disabled={!enabled}
-      onClick={() => apiRef.current?.open()}
+      onClick={handleClick}
       title={title}
       type="button"
       variant="plain"

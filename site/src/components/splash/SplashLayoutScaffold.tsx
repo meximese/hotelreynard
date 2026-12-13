@@ -1,18 +1,18 @@
 "use client";
 
 import { FullHeightSplash } from "@/components/splash/FullHeightSplash";
-import type { NavigationItem } from "@/lib/content/navigation";
+import type { NavigationMenuData } from "@/lib/content/navigation";
 
 export function SplashLayoutScaffold({
   children,
-  navigationItems,
+  menu,
 }: {
   children: React.ReactNode;
-  navigationItems: NavigationItem[];
+  menu: NavigationMenuData;
 }) {
   return (
     <>
-      <FullHeightSplash layout="row" navigationItems={navigationItems} />
+      <FullHeightSplash layout="row" menu={menu} />
       <div className="site-content-shell">
         <div className="site-content-inner">
           {children}

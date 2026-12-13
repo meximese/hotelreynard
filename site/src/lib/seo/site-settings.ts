@@ -18,6 +18,16 @@ export interface BusinessDetails {
   };
   phone?: string;
   email?: string;
+  hours?: {
+    entries?: {
+      _key?: string;
+      label?: string;
+      days?: string;
+      hours?: string;
+      note?: string;
+    }[] | null;
+    note?: string;
+  } | null;
   socialLinks?: { url?: string }[];
 }
 export interface SiteSettings {

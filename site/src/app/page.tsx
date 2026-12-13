@@ -14,7 +14,7 @@ import {
 import { createSanityDataAttribute } from "@/lib/sanity/preview";
 import { metadataForPage } from "@/lib/seo/metadata";
 import { getSiteSettings } from "@/lib/seo/site-settings";
-import { resolveSiteNavigation } from "@/lib/content/navigation";
+import { resolveNavigationMenu } from "@/lib/content/navigation";
 
 export async function generateMetadata() {
   const page = await getHomePage();
@@ -38,7 +38,7 @@ export default async function HomePage() {
   const upcomingEvents = await getUpcomingEventsForSections(page.sections);
 
   return (
-    <SplashLayoutScaffold navigationItems={resolveSiteNavigation(settings.navigation)}>
+    <SplashLayoutScaffold menu={resolveNavigationMenu(settings)}>
       <main className="home-shell">
         {page.hero?.media && (
           <section className="page-top-hero" data-sanity={heroAttr}>

@@ -5,8 +5,10 @@ import { useOpenTable } from "@/components/opentable-provider";
 
 export function OpenTableButton({
   label = "Reserve a table",
+  onRequestOpen,
 }: {
   label?: string;
+  onRequestOpen?: (open: () => void) => void;
 }) {
   const { open } = useOpenTable();
 
@@ -15,7 +17,8 @@ export function OpenTableButton({
       href="#"
       onClick={(event) => {
         event.preventDefault();
-        open();
+        if (onRequestOpen) onRequestOpen(open);
+        else open();
       }}
       variant="inline"
     >
