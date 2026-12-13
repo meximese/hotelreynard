@@ -1,5 +1,5 @@
 import {CogIcon} from '@sanity/icons/Cog'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export default defineType({
   name: 'siteSettings',
@@ -9,6 +9,7 @@ export default defineType({
   type: 'document',
   groups: [
     {name: 'site', title: 'Site', default: true},
+    {name: 'navigation', title: 'Navigation'},
     {name: 'hotel', title: 'Hotel'},
     {name: 'restaurant', title: 'Restaurant'},
     {name: 'seo', title: 'SEO'},
@@ -27,6 +28,22 @@ export default defineType({
       description: 'Optional short announcement text shown in shared site UI.',
       type: 'string',
       group: 'site',
+    }),
+    defineField({
+      name: 'navigation',
+      title: 'Main menu',
+      type: 'object',
+      group: 'navigation',
+      fields: [
+        defineField({
+          name: 'links',
+          title: 'Links',
+          description:
+            'Drag links to reorder them. Use Hide link to remove a link from the website menu.',
+          type: 'array',
+          of: [defineArrayMember({type: 'navigationLink'})],
+        }),
+      ],
     }),
     defineField({
       name: 'hotel',

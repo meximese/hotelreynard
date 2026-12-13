@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { OpenTableProvider } from "@/components/opentable-provider";
 import { Providers } from "@/components/providers";
 import { SiteHeaderShell } from "@/components/site-header-shell";
+import { resolveNavigationMenu } from "@/lib/content/navigation";
 import { getVisualEditingEnabled } from "@/lib/sanity/preview";
 import "lenis/dist/lenis.css";
 import "./globals-system.css";
@@ -32,7 +33,7 @@ export default async function RootLayout({
         <JsonLd data={businessStructuredData(settings)} />
         <Providers>
           <OpenTableProvider>
-            <SiteHeaderShell />
+            <SiteHeaderShell menu={resolveNavigationMenu(settings)} />
             {children}
             {visualEditingEnabled ? <VisualEditing /> : null}
             <SiteFooter />

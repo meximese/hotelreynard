@@ -17,6 +17,15 @@ export const linkProjection = groq`
   }
 `;
 
+export const navigationProjection = groq`navigation{
+  links[]{
+    _key,
+    hidden,
+    ...${linkProjection},
+    "isRoomPageDisabled": reference->_type == "room" && reference->isPublicPageEnabled == false
+  }
+}`;
+
 export const portableTextBlockProjection = groq`{
   ...,
   markDefs[]{...,

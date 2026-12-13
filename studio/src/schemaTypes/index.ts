@@ -34,6 +34,7 @@ import imageGridBlock from './objects/imageGridBlock'
 import imageTextBlock from './objects/imageTextBlock'
 import inquiryBlock from './objects/inquiryBlock'
 import link from './objects/link'
+import navigationLink from './objects/navigationLink'
 import button from './objects/button'
 import newsletterSignup from './objects/newsletterSignup'
 import menuItem from './objects/menuItem'
@@ -78,6 +79,7 @@ export const schemaTypes = [
   page,
   seo,
   link,
+  navigationLink,
   button,
   callsToAction,
   bookingButton,

@@ -34,6 +34,222 @@
   width: clamp(4rem, 7vw, 5.5rem);
 }
 
+.site-toolbar--with-menu {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-toolbar--with-menu .toolbar-group--start {
+  flex-wrap: nowrap;
+  gap: var(--space-xs);
+}
+
+.site-toolbar--with-menu .toolbar-group--booking {
+  display: none;
+}
+
+.splash-navigation {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-sm);
+  left: max(var(--gutter), calc((100% - var(--floating-panel-max-width)) / 2));
+}
+
+.splash-backdrop--corners .splash-navigation {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navigation-menu__trigger,
+.navigation-menu__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+.navigation-menu__trigger svg,
+.navigation-menu__close svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.navigation-menu__trigger:hover,
+.navigation-menu__close:hover {
+  background: var(--color-surface-alt);
+}
+
+.dialog-popup.navigation-menu {
+  --drawer-padding: clamp(1.25rem, 4vw, 3rem);
+  inset: 0 auto 0 0;
+  width: min(100%, 50rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: calc(3.25rem + var(--space-sm) * 2);
+  transform: none;
+  border-inline-end: var(--border-subtle);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.navigation-menu__head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--drawer-padding);
+  border-bottom: var(--border-subtle);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.navigation-menu__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-action);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+}
+
+.navigation-menu__body {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: var(--space-xl) var(--drawer-padding);
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--drawer-padding) var(--drawer-padding);
+}
+
+.navigation-menu__primary,
+.navigation-menu__details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.navigation-menu__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation-menu__links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--border-subtle);
+  line-height: var(--leading-heading);
+  overflow-wrap: anywhere;
+}
+
+.navigation-menu__links a:is(:hover, [aria-current="page"]) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.navigation-menu__details {
+  padding-block-start: var(--space-xs);
+  overflow-wrap: anywhere;
+}
+
+.navigation-menu__details h3 {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: var(--type-h3);
+}
+
+.navigation-menu__details address {
+  font-style: normal;
+  line-height: var(--leading-compact);
+}
+
+.navigation-menu__details address span,
+.navigation-menu__hours span {
+  display: block;
+}
+
+.navigation-menu__booking {
+  --booking-padding-inline: var(--space-xs);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.navigation-menu__hours {
+  margin: 0;
+  line-height: var(--leading-compact);
+}
+
+.navigation-menu__hours > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  border-bottom: var(--border-subtle);
+}
+
+.navigation-menu__hours dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.navigation-menu__hours dd.navigation-menu__entry-note {
+  grid-column: 1 / -1;
+  text-align: start;
+}
+
+.navigation-menu__hours span,
+.navigation-menu__entry-note,
+.navigation-menu__hours-note {
+  color: var(--color-muted);
+}
+
+.navigation-menu__hours-note {
+  margin: var(--space-xs) 0 0;
+  white-space: pre-line;
+}
+
+@media (max-width: 44rem) {
+  .dialog-popup.navigation-menu {
+    width: 100%;
+    border-inline-end: 0;
+  }
+
+  .navigation-menu__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navigation-menu__details {
+    padding-block-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-popup.navigation-menu {
+    transition: transform 240ms var(--motion-ease);
+  }
+
+  .dialog-popup.navigation-menu:is([data-starting-style], [data-ending-style]) {
+    transform: translateX(-100%);
+  }
+}
+
 /* Filled actions feel like small printed tickets. Inline links stay lighter. */
 :is(.ui-action--button, .button-link),
 .cta-row > .ui-action--inline,
@@ -54,7 +270,7 @@
 body .mews-book-now-button {
   justify-content: center !important;
   min-height: var(--control-min-height) !important;
-  padding: 0.8rem 1.3rem !important;
+  padding: 0.8rem var(--booking-padding-inline, 1.3rem) !important;
   border: 1px solid var(--color-accent) !important;
   border-radius: var(--control-radius) !important;
   background: var(--color-accent) !important;
@@ -67,10 +283,11 @@ body .mews-book-now-button:disabled {
 }
 
 .site-toolbar .ui-action--inline,
+.navigation-menu__booking .ui-action--inline,
 .splash-backdrop__detail-row > .ui-action--inline {
   justify-content: center;
   min-height: var(--control-min-height);
-  padding: 0.8rem 1.3rem;
+  padding: 0.8rem var(--booking-padding-inline, 1.3rem);
   border: 1px solid var(--color-accent);
   border-radius: var(--control-radius);
   color: var(--color-accent);
@@ -138,7 +355,9 @@ body .mews-book-now-button:disabled {
   gap: var(--space-md);
 }
 
-.splash-backdrop__detail-row + .splash-backdrop__detail-row > .ui-action--button {
+.splash-backdrop__detail-row
+  + .splash-backdrop__detail-row
+  > .ui-action--button {
   min-height: 2.75rem;
   padding: 0.4rem 0;
   border: 0;
@@ -330,6 +549,24 @@ body .mews-book-now-button:disabled {
   }
 }
 
+@media (min-width: 768px) {
+  .site-toolbar--with-menu {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-toolbar--with-menu .toolbar-group--booking {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-height: 480px) {
+  .splash-backdrop--row:has(.splash-navigation) {
+    padding-block-start: 4rem;
+  }
+}
+
 @media (max-width: 374px) {
   .toolbar-brand-logo {
     width: 3rem;
@@ -343,9 +580,14 @@ body .mews-book-now-button:disabled {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.ui-action--button, .button-link, .cta-row > .ui-action--inline,
-    .mews-book-now-button, .site-toolbar .ui-action--inline,
-    .splash-backdrop__detail-row > .ui-action--inline):not(:disabled):hover {
+  :is(
+      .ui-action--button,
+      .button-link,
+      .cta-row > .ui-action--inline,
+      .mews-book-now-button,
+      .site-toolbar .ui-action--inline,
+      .splash-backdrop__detail-row > .ui-action--inline
+    ):not(:disabled):hover {
     translate: 0 -3px;
     rotate: -1deg;
     box-shadow: 0 4px 0 color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -354,29 +596,63 @@ body .mews-book-now-button:disabled {
 }
 
 @keyframes editorial-arrive {
-  from { opacity: 0; translate: 0 3rem; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @keyframes editorial-reveal {
-  from { opacity: 0; translate: 0 clamp(3rem, 7vw, 6rem); }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 clamp(3rem, 7vw, 6rem);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @keyframes editorial-media-reveal {
-  from { opacity: 0; translate: 0 clamp(2rem, 5vw, 5rem); scale: 0.96; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from {
+    opacity: 0;
+    translate: 0 clamp(2rem, 5vw, 5rem);
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 /* Animate the inner image, leaving the CMS picture's placement and transform intact. */
 @keyframes editorial-artwork-reveal {
-  from { opacity: 0; translate: 0 0.75rem; scale: 0.96; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 @keyframes editorial-artwork-drift {
-  from { opacity: 0; translate: 0 1.25rem; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -418,22 +694,39 @@ body .mews-book-now-button:disabled {
     /* Rows stay stationary: each column owns its entrance and scroll progress.
        Nested section wrappers are excluded to avoid a second content reveal. */
     .page-sections:not(.page-sections--nested) > .page-section > .section__head,
-    .page-sections:not(.page-sections--nested) > .page-section
-      > .section__content:not(:has(.split-feature, .card-grid, .image-grid,
-        .home-grid, .gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater)),
+    .page-sections:not(.page-sections--nested)
+      > .page-section
+      > .section__content:not(
+        :has(
+          .split-feature,
+          .card-grid,
+          .image-grid,
+          .home-grid,
+          .gallery-grid,
+          .gallery-vertical,
+          .gallery-custom,
+          .image-repeater
+        )
+      ),
     .layout-row > .layout-column,
     .split-feature > :is(.split-feature__media, .split-feature__copy),
     :is(.card-grid, .image-grid, .home-grid) > .card,
-    :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater) > * {
+    :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater)
+      > * {
       animation: editorial-reveal auto var(--motion-ease) both;
       animation-timeline: view();
-      animation-range: entry var(--reveal-start, 0%) entry var(--reveal-end, 85%);
+      animation-range: entry var(--reveal-start, 0%) entry
+        var(--reveal-end, 85%);
     }
 
     /* A split feature inside a column already travels with that column. */
-    .layout-column .split-feature > :is(.split-feature__media, .split-feature__copy),
+    .layout-column
+      .split-feature
+      > :is(.split-feature__media, .split-feature__copy),
     .layout-column :is(.card-grid, .image-grid, .home-grid) > .card,
-    .layout-column :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater) > * {
+    .layout-column
+      :is(.gallery-grid, .gallery-vertical, .gallery-custom, .image-repeater)
+      > * {
       animation: none;
     }
 
@@ -476,7 +769,8 @@ body .mews-book-now-button:disabled {
         --reveal-end: 100%;
       }
 
-      :is(.layout-row, .card-grid, .image-grid, .home-grid) > :nth-child(n + 4) {
+      :is(.layout-row, .card-grid, .image-grid, .home-grid)
+        > :nth-child(n + 4) {
         --reveal-start: 60%;
         --reveal-end: 100%;
       }
@@ -485,10 +779,20 @@ body .mews-book-now-button:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
-  :is(.ui-action, .button-link, .text-link, .site-header-shell,
-    .site-header, .site-toolbar, .accordion-panel, .accordion-icon),
+  :is(
+    .ui-action,
+    .button-link,
+    .text-link,
+    .site-header-shell,
+    .site-header,
+    .site-toolbar,
+    .accordion-panel,
+    .accordion-icon
+  ),
   .site-header-shell .site-toolbar {
     transition: none;
   }

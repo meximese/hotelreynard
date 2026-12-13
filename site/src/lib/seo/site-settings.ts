@@ -3,6 +3,8 @@ import groq from "groq";
 import { hasSanityConfig } from "@/lib/sanity/client";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import { urlFor } from "@/lib/sanity/image";
+import type { SiteNavigation } from "@/lib/content/navigation";
+import { navigationProjection } from "@/lib/content/projections";
 import type { SanityImage, SeoSettings } from "@/lib/content/types";
 
 export interface BusinessDetails {
@@ -16,6 +18,16 @@ export interface BusinessDetails {
   };
   phone?: string;
   email?: string;
+  hours?: {
+    entries?: {
+      _key?: string;
+      label?: string;
+      days?: string;
+      hours?: string;
+      note?: string;
+    }[] | null;
+    note?: string;
+  } | null;
   socialLinks?: { url?: string }[];
 }
 export interface SiteSettings {
@@ -23,13 +35,16 @@ export interface SiteSettings {
   seo?: SeoSettings;
   hotel?: BusinessDetails;
   restaurant?: BusinessDetails;
+  navigation?: SiteNavigation | null;
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   if (!hasSanityConfig()) return {};
   return (
     (await sanityFetch<SiteSettings | null>({
-      query: groq`*[_type == "siteSettings" && _id == "siteSettings"][0]{siteTitle, seo, hotel, restaurant}`,
+      query: groq`*[_type == "siteSettings" && _id == "siteSettings"][0]{
+        siteTitle, seo, hotel, restaurant, ${navigationProjection}
+      }`,
       tags: ["siteSettings"],
       stega: false,
     })) || {}

@@ -1,4 +1,9 @@
-:where(.page-shell, .home-shell, .site-footer-panel, .site-header > .site-toolbar) {
+:where(
+  .page-shell,
+  .home-shell,
+  .site-footer-panel,
+  .site-header > .site-toolbar
+) {
   width: var(--shell-width);
   margin-inline: auto;
 }
@@ -792,7 +797,12 @@ body .mews-book-now-button:disabled {
 }
 
 .site-footer {
-  padding-block: var(--space-2xl) clamp(5rem, 10vw, 8rem);
+  padding-block: var(--space-2xl);
+  /* position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--space-2xl);
+  top: auto; */
 }
 
 .site-footer-panel {
