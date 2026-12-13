@@ -1,4 +1,4 @@
-import { starterNavigation, validNavigationHref } from "../../../../shared/navigation";
+import { validNavigationHref } from "../../../../shared/navigation";
 import type { SiteSettings } from "@/lib/seo/site-settings";
 import { resolveSanityLinkHref } from "./links";
 import type { SanityLink } from "./types";
@@ -65,9 +65,7 @@ export function resolveNavigationMenu(settings: SiteSettings): NavigationMenuDat
 }
 
 export function resolveSiteNavigation(navigation?: SiteNavigation | null): NavigationItem[] {
-  if (!navigation) return starterNavigation;
-
-  return (navigation.links ?? []).flatMap((link) => {
+  return (navigation?.links ?? []).flatMap((link) => {
     if (!link || link.hidden === true) return [];
     const label = link.label?.trim();
     const href = resolveSanityLinkHref(link)?.trim();

@@ -1,11 +1,3 @@
-import { siteSections } from "./content-routes";
-
-export const starterNavigation = siteSections.map(({ id, title }) => ({
-  _key: id,
-  label: title,
-  href: `/${id}`,
-}));
-
 export function validNavigationHref(href: string, type: "relative" | "external") {
   if (/\s|\\/.test(href)) return false;
   if (type === "relative") return href.startsWith("/") && !href.startsWith("//");

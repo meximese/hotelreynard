@@ -45,13 +45,13 @@ import {
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
 
-test("site navigation uses starter links until customized, skips hidden links, and preserves order", async () => {
+test("site navigation shows only configured links, skips hidden links, and preserves order", async () => {
   const query = parse(`*[_id == "siteSettings"][0]{${navigationProjection}}`);
   const settings = { _id: "siteSettings" };
   const readNavigation = async (dataset: unknown[]) =>
     (await (await evaluate(query, { dataset })).get()).navigation;
 
-  assert.ok(resolveSiteNavigation(await readNavigation([settings])).some(({ href }) => href === "/rooms"));
+  assert.deepEqual(resolveSiteNavigation(await readNavigation([settings])), []);
   const hiddenLink = {
     _key: "hidden",
     label: "Artists",
@@ -71,10 +71,10 @@ test("site navigation uses starter links until customized, skips hidden links, a
         _key: "page",
         label: "Dinner",
         linkType: "internal",
-        reference: { _ref: "dinner" },
+        reference: { _ref: "dinner", _weak: true },
         hidden: false,
       },
-      { _key: "missing", label: "Missing", linkType: "internal", reference: { _ref: "missing" } },
+      { _key: "missing", label: "Missing", linkType: "internal", reference: { _ref: "missing", _weak: true } },
       { _key: "room", label: "Alder", linkType: "internal", reference: { _ref: "alder" } },
       { _key: "external", label: "Visit Troutdale", linkType: "external", href: "https://example.com" },
       { _key: "invalid", label: "Invalid", linkType: "relative", href: "//example.com" },

@@ -1,6 +1,5 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {NavigationLinksInput} from '../../components/NavigationLinksInput'
 
 export default defineType({
   name: 'siteSettings',
@@ -33,7 +32,6 @@ export default defineType({
     defineField({
       name: 'navigation',
       title: 'Main menu',
-      description: 'The website uses starter links until you customize the menu here.',
       type: 'object',
       group: 'navigation',
       fields: [
@@ -44,7 +42,6 @@ export default defineType({
             'Drag links to reorder them. Use Hide link to remove a link from the website menu.',
           type: 'array',
           of: [defineArrayMember({type: 'navigationLink'})],
-          components: {input: NavigationLinksInput},
         }),
       ],
     }),

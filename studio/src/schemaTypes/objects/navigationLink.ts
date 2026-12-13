@@ -35,6 +35,7 @@ export default defineType({
       name: 'reference',
       title: 'Page',
       type: 'reference',
+      weak: true,
       to: internalLinkTargetTypes,
       options: {filter: '_type != "room" || coalesce(isPublicPageEnabled, true)'},
       hidden: ({parent}) => parent?.linkType !== 'internal',
