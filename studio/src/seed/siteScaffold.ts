@@ -472,6 +472,7 @@ export const singletonDocuments = [
   {
     _id: "homePage",
     _type: "homePage",
+    editorName: "Original home page",
     title: "Hotel Reynard",
     intro:
       "You can check in. You can head for the river. You can chase trailheads. You can come back dusty. You can clean up. You can order another round. You can eat late. You can sleep hard. You can do it all again tomorrow.",

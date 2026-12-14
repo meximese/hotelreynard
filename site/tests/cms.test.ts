@@ -21,6 +21,7 @@ import {
   resolveArtworkPlacements,
 } from "../src/lib/content/section-artwork";
 import { resolveSectionWidth } from "../../shared/content-layout";
+import { documentPath, selectedHomePageFilter } from "../../shared/content-routes";
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
 import { resolveNavigationMenu, resolveSiteNavigation } from "../src/lib/content/navigation";
 import {
@@ -44,6 +45,37 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("only the chosen home page supplies the root route and its sitemap entry", async () => {
+  const original = { _id: "homePage", _type: "homePage", seo: { noIndex: true } };
+  const winter = {
+    _id: "winter",
+    _type: "homePage",
+    _updatedAt: "2026-12-01T00:00:00Z",
+  };
+  const choice = {
+    _id: "homeSettings",
+    _type: "homeSettings",
+    homePage: { _type: "reference", _ref: winter._id },
+  };
+  const query = parse(`*[${selectedHomePageFilter}]`);
+  const matches = async (dataset: unknown[]) => (await evaluate(query, { dataset })).get();
+
+  // Publishing a new option alone never switches the site.
+  assert.deepEqual(await matches([winter, original]), [original]);
+  assert.deepEqual(await matches([winter, { ...choice, _id: "drafts.homeSettings" }, original]), [original]);
+  assert.deepEqual(await matches([winter]), []);
+  assert.deepEqual(await matches([original, choice]), [original]);
+  assert.deepEqual(await matches([original, choice, { ...winter, _type: "page" }]), [original]);
+
+  const selected = await matches([original, choice, winter]);
+  assert.deepEqual(selected, [winter]);
+  assert.deepEqual(buildSitemap(selected, "https://hotel.example"), [
+    { url: "https://hotel.example/", lastModified: winter._updatedAt },
+  ]);
+  assert.equal(documentPath(original), "/");
+  assert.equal(documentPath(winter), "/");
+});
 
 test("site navigation shows only configured links, skips hidden links, and preserves order", async () => {
   const query = parse(`*[_id == "siteSettings"][0]{${navigationProjection}}`);

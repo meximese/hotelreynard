@@ -77,6 +77,20 @@ npm run email:dev
 
 The archived Reynard wordmark morph lives in [site/src/components/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/src/components/archive/reynard-wordmark-morph) with source SVGs in [site/public/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/public/archive/reynard-wordmark-morph).
 
+## Home page
+
+Under **Home → Home pages**, create a page or duplicate an existing one.
+Give it a **Name in Studio** so editors can tell the options apart. The **Title**
+field can appear in search results and social previews.
+
+Under **Home → Choose home page**, select a page and open **Presentation** to
+preview the draft at `/`. Publish the page first, then publish the choice to
+switch what visitors see. Publishing edits to the selected page updates it in
+place. To switch back, select the previous page and publish the choice again.
+
+The original `homePage` document serves `/` until the first selection is published.
+Other options have no separate site URLs. Keep unpublished material in drafts.
+
 ## CMS layouts
 
 Pages with a Sections field support layout rows, hidden sections, section anchors,

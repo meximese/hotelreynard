@@ -24,7 +24,21 @@ export const deskStructure: StructureResolver = (S) =>
         .id('home')
         .title('Home /')
         .icon(HomeIcon)
-        .child(S.editor().schemaType('homePage').documentId('homePage')),
+        .child(
+          S.list()
+            .title('Home')
+            .items([
+              S.listItem()
+                .title('Choose home page')
+                .icon(HomeIcon)
+                .child(S.editor().schemaType('homeSettings').documentId('homeSettings')),
+              S.listItem()
+                .title('Home pages')
+                .icon(DocumentTextIcon)
+                .schemaType('homePage')
+                .child(S.documentTypeList('homePage').title('Home pages')),
+            ]),
+        ),
       ...siteSections.map((section) =>
         S.listItem()
           .id(section.id)

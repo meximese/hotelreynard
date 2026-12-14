@@ -5,15 +5,23 @@ export default defineType({
   name: 'homePage',
   title: 'Home page',
   icon: HomeIcon,
-  description: 'The main homepage content and section order for the website.',
+  description: 'Manage which page visitors see under Home → Choose home page.',
   type: 'document',
   groups: [
-    {name: 'hero', title: 'Hero', default: true},
-    {name: 'page', title: 'Page'},
+    {name: 'page', title: 'Page', default: true},
+    {name: 'hero', title: 'Hero'},
     {name: 'sections', title: 'Sections'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    defineField({
+      name: 'editorName',
+      title: 'Name in Studio',
+      description: 'Give this page a name like “Winter” or “Summer”. Visitors won’t see it.',
+      type: 'string',
+      group: 'page',
+      validation: (Rule) => Rule.required(),
+    }),
     defineField({
       name: 'hero',
       title: 'Top hero',
@@ -24,7 +32,7 @@ export default defineType({
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal title for this page.',
+      description: 'Used for search and sharing when no SEO title is set.',
       type: 'string',
       group: 'page',
     }),
@@ -52,15 +60,16 @@ export default defineType({
   ],
   preview: {
     select: {
+      editorName: 'editorName',
       title: 'title',
       sections: 'sections',
       media: 'hero.media',
     },
-    prepare({media, sections, title}) {
+    prepare({editorName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Home page',
+        title: editorName || title || 'Home page',
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

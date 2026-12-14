@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSanityClient, hasSanityConfig } from "@/lib/sanity/client";
 import { siteOrigin } from "@/lib/seo/site-settings";
 import { buildSitemap, type SitemapDocument } from "@/lib/seo/sitemap";
-import { siteSections } from "../../../shared/content-routes";
+import { selectedHomePageFilter, siteSections } from "../../../shared/content-routes";
 import type { CmsRedirect } from "../../../shared/redirects";
 
 export const revalidate = 120;
@@ -16,13 +16,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     noIndex: boolean;
   }>(
     `{
-    "documents": *[_type in $types]{_id, _type, _updatedAt, slug, section, seo{noIndex}, isPublicPageEnabled},
+    "documents": *[_type in $types || (${selectedHomePageFilter})]{_id, _type, _updatedAt, slug, section, seo{noIndex}, isPublicPageEnabled},
     "redirects": *[_type == "redirect"]{source, destination, permanent},
     "noIndex": *[_type == "siteSettings" && _id == "siteSettings"][0].seo.noIndex
   }`,
     {
       types: [
-        "homePage",
         "page",
         ...siteSections.flatMap(({ landingType, detailType }) => [
           landingType,

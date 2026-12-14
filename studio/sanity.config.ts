@@ -3,18 +3,17 @@ import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {defineDocuments, defineLocations, presentationTool, type DocumentResolver} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
-import {documentPath, siteSections} from '../shared/content-routes'
+import {documentPath, selectedHomePageFilter, siteSections} from '../shared/content-routes'
 import {studioDataset, studioProjectId, studioSitePreviewUrl} from './src/env'
 import {schemaTypes} from './src/schemaTypes'
 import {deskStructure} from './src/structure'
 
 const singletonTypes = new Set<string>([
   'siteSettings',
-  'homePage',
+  'homeSettings',
   ...siteSections.map((section) => section.landingType),
 ])
 const routableTypes = [
-  'homePage',
   'page',
   ...siteSections.flatMap((section) => [section.landingType, section.detailType]),
 ]
@@ -33,7 +32,7 @@ export default defineConfig({
       },
       resolve: {
         mainDocuments: defineDocuments([
-          {route: '/', type: 'homePage'},
+          {route: '/', filter: selectedHomePageFilter},
           ...siteSections.flatMap((section): DocumentResolver[] => [
             {
               route: `/${section.id}`,
@@ -58,20 +57,23 @@ export default defineConfig({
             }),
           },
         ]),
-        locations: Object.fromEntries(routableTypes.map((type) => [
-          type,
-          defineLocations({
-            select: {title: 'title', slug: 'slug.current', section: 'section'},
-            resolve: (document) => {
-              const href = documentPath({
-                _type: type,
-                slug: {current: document?.slug},
-                section: document?.section,
-              })
-              return href ? {locations: [{title: document?.title || href, href}]} : null
-            },
-          }),
-        ])),
+        locations: {
+          homeSettings: {locations: [{title: 'Home page', href: '/'}]},
+          ...Object.fromEntries(routableTypes.map((type) => [
+            type,
+            defineLocations({
+              select: {title: 'title', slug: 'slug.current', section: 'section'},
+              resolve: (document) => {
+                const href = documentPath({
+                  _type: type,
+                  slug: {current: document?.slug},
+                  section: document?.section,
+                })
+                return href ? {locations: [{title: document?.title || href, href}]} : null
+              },
+            }),
+          ])),
+        },
       },
     }),
     media(),
@@ -80,7 +82,7 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     templates: (templates) => [
-      ...templates.filter((template) => !singletonTypes.has(template.schemaType)),
+      ...templates,
       ...siteSections.map((section) => ({
         id: `page-${section.id}`,
         title: `Page under ${section.title}`,
@@ -90,8 +92,17 @@ export default defineConfig({
     ],
   },
   document: {
-    actions: (actions, context) => singletonTypes.has(context.schemaType)
-      ? actions.filter(({action}) => action !== 'duplicate' && action !== 'delete')
-      : actions,
+    // Keep initial values available when opening a singleton for the first time.
+    newDocumentOptions: (options) =>
+      options.filter(({templateId}) => !singletonTypes.has(templateId)),
+    actions: (actions, {schemaType, documentId}) => {
+      // The original is the fallback before the first selection. Allow duplicating it.
+      if (schemaType === 'homePage' && documentId === 'homePage') {
+        return actions.filter(({action}) => action !== 'delete' && action !== 'unpublish')
+      }
+      return singletonTypes.has(schemaType)
+        ? actions.filter(({action}) => action !== 'duplicate' && action !== 'delete')
+        : actions
+    },
   },
 })

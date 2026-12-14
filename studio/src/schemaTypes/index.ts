@@ -9,6 +9,7 @@ import artist from './documents/artist'
 import artworkPage from './documents/artworkPage'
 import eventsPage from './documents/eventsPage'
 import homePage from './documents/homePage'
+import homeSettings from './documents/homeSettings'
 import menu from './documents/menu'
 import restaurantPage from './documents/restaurantPage'
 import page from './documents/page'
@@ -66,6 +67,7 @@ export const schemaTypes = [
   redirect,
   siteSettings,
   homePage,
+  homeSettings,
   menu,
   restaurantPage,
   eventsPage,

@@ -9,6 +9,7 @@ import groq from "groq";
 import { cache } from "react";
 import {
   getSection,
+  selectedHomePageFilter,
   type SiteSection,
 } from "../../../../shared/content-routes";
 import { hasSanityConfig } from "@/lib/sanity/client";
@@ -23,7 +24,7 @@ import type {
   SectionLandingPageData,
 } from "./types";
 
-const HOME_PAGE_QUERY = groq`*[_type == "homePage"][0]{
+const HOME_PAGE_QUERY = groq`*[${selectedHomePageFilter}][0]{
   _id,
   _type,
   ${pageHeroProjection},
@@ -63,7 +64,7 @@ export async function getHomePage(): Promise<HomePageData> {
 
   const data = await sanityFetch<HomePageData | null>({
     query: HOME_PAGE_QUERY,
-    tags: ["homePage", "room", "event"],
+    tags: ["homeSettings", "homePage", "room", "event"],
     revalidate: DEFAULT_SANITY_REVALIDATE,
   });
 

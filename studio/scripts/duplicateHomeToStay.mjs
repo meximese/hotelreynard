@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getCliClient } from "sanity/cli";
+import { selectedHomePageFilter } from "../../shared/content-routes.ts";
 
 const scriptDir = path.dirname(new URL(import.meta.url).pathname);
 const studioDir = path.resolve(scriptDir, "..");
@@ -34,7 +35,7 @@ const client = getCliClient({
   token: writeToken,
 });
 
-const homePage = await client.fetch(`*[_type == "homePage"][0]{
+const homePage = await client.fetch(`*[${selectedHomePageFilter}][0]{
   hero,
   title,
   intro,
