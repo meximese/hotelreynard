@@ -1,5 +1,6 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName} from '../shared/cmsName'
 
 export default defineType({
   name: 'homeSettings',
@@ -19,7 +20,10 @@ export default defineType({
     }),
   ],
   preview: {
-    select: {name: 'homePage.editorName', title: 'homePage.title'},
-    prepare: ({name, title}) => ({title: 'Choose home page', subtitle: name || title}),
+    select: {cmsName: 'homePage.cmsName', title: 'homePage.title'},
+    prepare: ({cmsName, title}) => ({
+      title: 'Choose home page',
+      subtitle: cmsDisplayName('homePage', cmsName, title),
+    }),
   },
 })

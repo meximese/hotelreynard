@@ -1,5 +1,6 @@
 import {BookIcon} from '@sanity/icons/Book'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'restaurantPage',
@@ -22,10 +23,11 @@ export default defineType({
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The restaurant page title.',
+      description: 'The main heading visitors see on this page.',
       type: 'string',
       group: 'page',
       validation: (Rule) => Rule.required(),
@@ -68,15 +70,16 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       menus: 'menus',
       media: 'hero.media',
     },
-    prepare({media, menus, title}) {
+    prepare({cmsName, media, menus, title}) {
       const count = Array.isArray(menus) ? menus.length : 0
 
       return {
-        title: title || 'Restaurant',
+        title: cmsDisplayName('restaurantPage', cmsName, title),
         subtitle: `${count} menu${count === 1 ? '' : 's'}`,
         media,
       }

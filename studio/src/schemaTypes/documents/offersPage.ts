@@ -1,5 +1,6 @@
 import {TagIcon} from '@sanity/icons/Tag'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'offersPage',
@@ -21,10 +22,11 @@ export default defineType({
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal title for this page.',
+      description: 'The main heading visitors see on this page.',
       type: 'string',
       group: 'page',
     }),
@@ -54,15 +56,16 @@ export default defineType({
   initialValue: {title: 'Offers'},
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       sections: 'sections',
       media: 'hero.media',
     },
-    prepare({media, sections, title}) {
+    prepare({cmsName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Offers page',
+        title: cmsDisplayName('offersPage', cmsName, title),
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

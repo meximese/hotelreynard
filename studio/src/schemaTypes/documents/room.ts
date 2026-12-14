@@ -1,6 +1,7 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'room',
@@ -15,10 +16,11 @@ export default defineType({
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The room name shown in the editor and on the website.',
+      description: 'The room name shown on the website.',
       type: 'string',
       group: 'page',
       validation: (Rule) => Rule.required(),
@@ -140,17 +142,18 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       status: 'status',
       publiclyNamed: 'publiclyNamed',
       media: 'heroImage',
     },
-    prepare({media, publiclyNamed, slug, status, title}) {
+    prepare({cmsName, media, publiclyNamed, slug, status, title}) {
       const parts = [slug ? `/rooms/${slug}` : null, status, publiclyNamed === false ? 'Unnamed publicly' : null].filter(Boolean)
 
       return {
-        title: title || 'Room',
+        title: cmsDisplayName('room', cmsName, title),
         subtitle: parts.join(' • ') || 'Room',
         media,
       }

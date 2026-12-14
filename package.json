@@ -12,7 +12,7 @@
     "seed:import": "npm run seed:import --workspace=@hotelreynard/studio",
     "email:dev": "npm run preview:dev --workspace=@hotelreynard/email",
     "email:preview": "npm run preview:build --workspace=@hotelreynard/email",
-    "test:cms": "npm run test:cms --workspace=@hotelreynard/site"
+    "test:cms": "npm run test:cms --workspace=@hotelreynard/site && node --import tsx --test studio/tests/cms-names.test.ts"
   },
   "keywords": [
     "Next.js",

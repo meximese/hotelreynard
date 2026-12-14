@@ -1,6 +1,7 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'event',
@@ -15,6 +16,7 @@ export default defineType({
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
@@ -121,17 +123,18 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       startDateTime: 'startDateTime',
       status: 'status',
       media: 'heroImage',
     },
-    prepare({media, slug, startDateTime, status, title}) {
+    prepare({cmsName, media, slug, startDateTime, status, title}) {
       const parts = [slug ? `/events/${slug}` : null, status, startDateTime].filter(Boolean)
 
       return {
-        title: title || 'Event',
+        title: cmsDisplayName('event', cmsName, title),
         subtitle: parts.join(' • ') || 'No schedule yet',
         media,
       }

@@ -105,7 +105,9 @@ const sectionContentProjection = groq`    ...,
     // sectionBody is plain text; older documents may still contain Portable Text.
     "body": coalesce(string(body), pt::text(body)),
     artwork[]{
-      ...,
+      _key,
+      _type,
+      layer,
       mobile{${artworkPlacementProjection}},
       tablet{${artworkPlacementProjection}},
       desktop{${artworkPlacementProjection}}
@@ -117,7 +119,9 @@ export const pageSectionsProjection = groq`
     ${sectionContentProjection},
     _type == "layoutRow" => {
       columns[]{
-        ...,
+        _key,
+        _type,
+        verticalAlign,
         "content": content[]{${sectionSourceProjection}}[]{${sectionContentProjection}}
       }
     }

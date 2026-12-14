@@ -1,6 +1,7 @@
 import {UserIcon} from '@sanity/icons/User'
 import {defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'artist',
@@ -22,6 +23,7 @@ export default defineType({
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
@@ -71,16 +73,17 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       sections: 'sections',
       media: 'hero.media',
     },
-    prepare({media, sections, slug, title}) {
+    prepare({cmsName, media, sections, slug, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || slug || 'Artist',
+        title: cmsDisplayName('artist', cmsName, title),
         subtitle: slug ? `/artists/${slug} • ${count} section${count === 1 ? '' : 's'}` : `${count} section${count === 1 ? '' : 's'}`,
         media,
       }

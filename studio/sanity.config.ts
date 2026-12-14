@@ -6,6 +6,7 @@ import {structureTool} from 'sanity/structure'
 import {documentPath, selectedHomePageFilter, siteSections} from '../shared/content-routes'
 import {studioDataset, studioProjectId, studioSitePreviewUrl} from './src/env'
 import {schemaTypes} from './src/schemaTypes'
+import {cmsDisplayName} from './src/schemaTypes/shared/cmsName'
 import {deskStructure} from './src/structure'
 
 const singletonTypes = new Set<string>([
@@ -62,14 +63,15 @@ export default defineConfig({
           ...Object.fromEntries(routableTypes.map((type) => [
             type,
             defineLocations({
-              select: {title: 'title', slug: 'slug.current', section: 'section'},
+              select: {cmsName: 'cmsName', title: 'title', slug: 'slug.current', section: 'section'},
               resolve: (document) => {
                 const href = documentPath({
                   _type: type,
                   slug: {current: document?.slug},
                   section: document?.section,
                 })
-                return href ? {locations: [{title: document?.title || href, href}]} : null
+                const title = cmsDisplayName(type, document?.cmsName, document?.title)
+                return href ? {locations: [{title, href}]} : null
               },
             }),
           ])),

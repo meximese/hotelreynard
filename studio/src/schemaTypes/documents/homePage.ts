@@ -1,5 +1,6 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'homePage',
@@ -15,20 +16,13 @@ export default defineType({
   ],
   fields: [
     defineField({
-      name: 'editorName',
-      title: 'Name in Studio',
-      description: 'Give this page a name like “Winter” or “Summer”. Visitors won’t see it.',
-      type: 'string',
-      group: 'page',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
       name: 'hero',
       title: 'Top hero',
       description: 'The hero image and optional content shown at the top of the homepage.',
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
@@ -60,16 +54,16 @@ export default defineType({
   ],
   preview: {
     select: {
-      editorName: 'editorName',
+      cmsName: 'cmsName',
       title: 'title',
       sections: 'sections',
       media: 'hero.media',
     },
-    prepare({editorName, media, sections, title}) {
+    prepare({cmsName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: editorName || title || 'Home page',
+        title: cmsDisplayName('homePage', cmsName, title),
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

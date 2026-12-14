@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 import {DashboardIcon} from '@sanity/icons/Dashboard'
 import {gridSpacingOptions, rowLayouts, spacingValues} from '../../../../shared/content-layout'
 import {VisualOptionsInput} from '../../components/VisualOptionsInput'
@@ -46,12 +47,7 @@ export default defineType({
           type: 'object',
           icon: DashboardIcon,
           fields: [
-            defineField({
-              name: 'title',
-              title: 'Editor label',
-              description: 'A label to identify this column in Studio.',
-              type: 'string',
-            }),
+            cmsNameField,
             defineField({
               name: 'verticalAlign',
               title: 'Vertical alignment',
@@ -76,9 +72,9 @@ export default defineType({
             }),
           ],
           preview: {
-            select: {title: 'title', content: 'content'},
-            prepare: ({title, content}) => ({
-              title: title || 'Column',
+            select: {cmsName: 'cmsName', content: 'content'},
+            prepare: ({cmsName, content}) => ({
+              title: cmsDisplayName('layoutColumn', cmsName),
               subtitle: `${content?.length || 0} sections`,
             }),
           },

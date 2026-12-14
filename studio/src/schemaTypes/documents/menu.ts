@@ -1,6 +1,7 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'menu',
@@ -13,10 +14,11 @@ export default defineType({
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    {...cmsNameField, group: 'menu'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal and display name for this menu.',
+      description: 'The menu name shown on the website.',
       type: 'string',
       group: 'menu',
       validation: (Rule) => Rule.required(),
@@ -57,15 +59,16 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       sections: 'sections',
     },
-    prepare({sections, slug, title}) {
+    prepare({cmsName, sections, slug, title}) {
       const sectionCount = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Menu',
+        title: cmsDisplayName('menu', cmsName, title),
         subtitle: `${slug ? `/restaurant/${slug} • ` : ''}${sectionCount} section${sectionCount === 1 ? '' : 's'}`,
       }
     },

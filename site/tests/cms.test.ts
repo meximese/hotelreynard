@@ -358,6 +358,7 @@ test("section artwork resolves image assets in sections, columns, and reusable r
     artwork: [
       {
         _key: "badge",
+        cmsName: "Internal badge name",
         layer: "foreground",
         desktop: {
           image: {
@@ -385,6 +386,7 @@ test("section artwork resolves image assets in sections, columns, and reusable r
           _type: "layoutRow",
           columns: [
             {
+              cmsName: "Internal column name",
               content: [{ _type: "reference", _ref: "shared", _key: "nested" }],
             },
           ],
@@ -397,11 +399,13 @@ test("section artwork resolves image assets in sections, columns, and reusable r
       dataset,
     })
   ).get();
+  assert.equal(result.sections[2].columns[0].cmsName, undefined);
   for (const item of [
     result.sections[0],
     result.sections[1],
     result.sections[2].columns[0].content[0],
   ]) {
+    assert.equal(item.artwork[0].cmsName, undefined);
     assert.equal(
       item.artwork[0].desktop.image.asset.metadata.dimensions.width,
       200,
@@ -615,6 +619,7 @@ test("GROQ resolves reusable sections and links at both page and column levels",
     {
       _id: "dining",
       _type: "page",
+      cmsName: "Internal dining name",
       title: "Dining",
       slug: { current: "dining" },
     },
@@ -639,6 +644,8 @@ test("GROQ resolves reusable sections and links at both page and column levels",
   assert.equal(result.sections[0]._key, "ref");
   assert.equal(result.sections[0]._sourceId, "shared");
   assert.equal(result.sections[0]._sourceKey, "shared-content");
+  assert.equal(result.sections[0].callsToAction[0].reference.title, "Dining");
+  assert.equal(result.sections[0].callsToAction[0].reference.cmsName, undefined);
   assert.equal(
     result.sections[0].callsToAction[0].reference.slug.current,
     "dining",
