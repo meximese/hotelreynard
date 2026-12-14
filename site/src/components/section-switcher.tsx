@@ -17,6 +17,7 @@ import { OpenTableEmbedBlockSection } from "@/components/sections/open-table-emb
 import { QuoteBlockSection } from "@/components/sections/quote-block-section";
 import { RichTextBlockSection } from "@/components/sections/rich-text-block-section";
 import { RoomFeedSection } from "@/components/sections/room-feed-section";
+import { OfferFeedSection } from "@/components/sections/offer-feed-section";
 import { ArtistFeedSection } from "@/components/sections/artist-feed-section";
 import type { Event, PageSection } from "@/lib/content/types";
 
@@ -101,6 +102,14 @@ export function SectionSwitcher({
     return (
       <SectionBody alignClassName={textAlignClass} stack>
         <RoomFeedSection section={section} />
+      </SectionBody>
+    );
+  }
+
+  if (section._type === "offerFeedBlock" && section.offers?.length) {
+    return (
+      <SectionBody alignClassName={textAlignClass} stack>
+        <OfferFeedSection section={section} />
       </SectionBody>
     );
   }

@@ -56,6 +56,25 @@ export const deskStructure: StructureResolver = (S) =>
                   .child(
                     S.editor().schemaType(section.landingType).documentId(section.landingType),
                   ),
+                ...(section.id !== 'restaurant'
+                  ? [
+                      S.listItem()
+                        .id(`${section.detailType}-list`)
+                        .title(section.title)
+                        .icon(sectionIcons[section.id])
+                        .schemaType(section.detailType)
+                        .child(
+                          S.documentTypeList(section.detailType)
+                            .title(section.title)
+                            .defaultOrdering([
+                              section.id === 'events'
+                                ? {field: 'startDateTime', direction: 'desc'}
+                                : {field: 'title', direction: 'asc'},
+                            ])
+                            .initialValueTemplates([S.initialValueTemplateItem(section.detailType)]),
+                        ),
+                    ]
+                  : []),
                 S.listItem()
                   .id(`${section.id}-children`)
                   .title('Child pages')
@@ -64,11 +83,18 @@ export const deskStructure: StructureResolver = (S) =>
                     S.documentList()
                       .id(`${section.id}-children`)
                       .title(`${section.title} child pages`)
-                      .filter('_type == $detailType || (_type == "page" && section == $section)')
+                      .apiVersion('2026-07-01')
+                      .filter(
+                        section.id !== 'restaurant'
+                          ? '_type == "page" && section == $section'
+                          : '_type == $detailType || (_type == "page" && section == $section)',
+                      )
                       .params({detailType: section.detailType, section: section.id})
                       .defaultOrdering([{field: 'title', direction: 'asc'}])
                       .initialValueTemplates([
-                        S.initialValueTemplateItem(section.detailType),
+                        ...(section.id !== 'restaurant'
+                          ? []
+                          : [S.initialValueTemplateItem(section.detailType)]),
                         S.initialValueTemplateItem(`page-${section.id}`),
                       ]),
                   ),
@@ -84,6 +110,7 @@ export const deskStructure: StructureResolver = (S) =>
             .id('root-pages')
             .title('Other top-level pages')
             .schemaType('page')
+            .apiVersion('2026-07-01')
             .filter('_type == "page" && coalesce(section, "root") == "root"')
             .initialValueTemplates([S.initialValueTemplateItem('page')]),
         ),

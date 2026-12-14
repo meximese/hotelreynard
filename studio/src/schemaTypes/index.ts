@@ -46,6 +46,7 @@ import quoteBlock from './objects/quoteBlock'
 import richPortableText from './objects/richPortableText'
 import richTextBlock from './objects/richTextBlock'
 import roomFeedBlock from './objects/roomFeedBlock'
+import offerFeedBlock from './objects/offerFeedBlock'
 import artistFeedBlock from './objects/artistFeedBlock'
 import seo from './objects/seo'
 import seoImage from './objects/seoImage'
@@ -108,6 +109,7 @@ export const schemaTypes = [
   imageTextBlock,
   quoteBlock,
   roomFeedBlock,
+  offerFeedBlock,
   artistFeedBlock,
   bookingEmbedBlock,
   openTableEmbedBlock,

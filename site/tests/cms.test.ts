@@ -7,8 +7,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MenuRenderer } from "../src/components/menu-renderer";
 import { MenuLinks } from "../src/components/page-templates/menu-links";
 import { portableTextComponents } from "../src/components/portable-text";
+import { EventCard } from "../src/components/event-card";
+import { PageTemplate } from "../src/components/page-templates/page-template";
 import { RoomCard } from "../src/components/room-card";
-import type { Menu, Room } from "../src/lib/content/types";
+import type { Event, Menu, Room } from "../src/lib/content/types";
 import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
 import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
@@ -25,6 +27,8 @@ import { documentPath, selectedHomePageFilter } from "../../shared/content-route
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
 import { resolveNavigationMenu, resolveSiteNavigation } from "../src/lib/content/navigation";
 import {
+  eventCardProjection,
+  upcomingEventsQuery,
   navigationProjection,
   pageSectionsProjection,
   pageHeroProjection,
@@ -842,4 +846,245 @@ test("hidden rows suppress their nested feeds and visible columns retain their f
       .map(({ limit }) => limit),
     [5],
   );
+});
+
+test("event cards and details share the public title, type, image and Pacific date", async () => {
+  const event: Event = {
+    _id: "supper",
+    _type: "event",
+    slug: { _type: "slug", current: "supper" },
+    title: "Courtyard Supper",
+    eventType: "dinner",
+    startDateTime: "2027-08-07T01:00:00Z",
+    endDateTime: "2027-08-07T04:00:00Z",
+    heroImage: { _type: "image", alt: "Courtyard table" },
+    venueType: "outdoorSpace",
+    summary: "Dinner under the trees.",
+    sections: [
+      { _type: "quoteBlock", quote: "A seasonal menu" },
+      { _type: "quoteBlock", quote: "Hidden details", hidden: true },
+      { _type: "eventFeedBlock", limit: 1 },
+    ],
+  };
+  const card = await (
+    await evaluate(parse(`*[0]{_id, _type, title, slug, ${eventCardProjection}}`), {
+      dataset: [event],
+    })
+  ).get();
+  assert.deepEqual(card.heroImage, event.heroImage);
+  assert.equal(card.summary, undefined);
+  assert.equal(card.sections, undefined);
+  const listing = renderToStaticMarkup(createElement(EventCard, { event }));
+  const detail = renderToStaticMarkup(
+    createElement(PageTemplate, {
+      document: event,
+      upcomingEvents: [{ ...card, _id: "music", title: "Evening Jazz" }],
+    }),
+  );
+  for (const html of [listing, detail]) {
+    assert.match(html, /Courtyard Supper/);
+    assert.match(html, /Dinner/);
+    assert.match(html, /August 6, 2027/);
+    assert.doesNotMatch(html, /outdoorSpace|Hidden details/);
+  }
+  assert.match(listing, /href="\/events\/supper"/);
+  assert.doesNotMatch(listing, /Dinner under the trees|A seasonal menu|6:00/);
+  assert.match(detail, /6:00.*9:00/);
+  assert.match(detail, /Dinner under the trees.*A seasonal menu.*Evening Jazz/);
+});
+
+test("event feeds filter by document type and time before applying the limit", async () => {
+  const timestamp = new Date("2027-02-10T18:00:00Z");
+  const event = {
+    _type: "event",
+    title: "Music Night",
+    eventType: "music",
+    startDateTime: "2027-02-10T19:00:00Z",
+    slug: { current: "music-night" },
+  };
+  const dataset = [
+    {
+      ...event,
+      _id: "ordinary",
+      _type: "page",
+      section: "events",
+      status: "scheduled",
+    },
+    { ...event, _id: "overview", _type: "eventsPage" },
+    {
+      ...event,
+      _id: "past",
+      startDateTime: "2026-08-06T18:00:00-07:00",
+      status: "scheduled",
+    },
+    {
+      ...event,
+      _id: "ended",
+      startDateTime: "2027-02-10T17:00:00Z",
+      endDateTime: timestamp.toISOString(),
+    },
+    {
+      ...event,
+      _id: "ongoing",
+      startDateTime: "2027-02-10T17:00:00Z",
+      endDateTime: "2027-02-10T18:30:00Z",
+    },
+    { ...event, _id: "cancelled", status: "cancelled" },
+    { ...event, _id: "incomplete", slug: null },
+    {
+      ...event,
+      _id: "undated",
+      startDateTime: null,
+      endDateTime: "2027-02-10T19:00:00Z",
+    },
+    { ...event, _id: "later", startDateTime: "2027-02-10T12:00:00-08:00" },
+    { ...event, _id: "sold-out", status: "soldOut" },
+    { ...event, _id: "no-status", startDateTime: "2027-02-10T18:45:00Z" },
+  ];
+  const fetchEvents = async (limit: number) => {
+    const params = { limit };
+    const query = parse(upcomingEventsQuery, { params });
+    return (
+      await evaluate(query, { dataset, params, timestamp })
+    ).get() as Promise<Event[]>;
+  };
+  const all = await fetchEvents(20);
+  assert.deepEqual(
+    all.map(({ _id }) => _id),
+    ["ongoing", "no-status", "sold-out", "later"],
+  );
+  assert.deepEqual(await fetchEvents(2), all.slice(0, 2));
+  assert.match(
+    renderToStaticMarkup(createElement(EventCard, { event: all[2] })),
+    /Sold out/,
+  );
+  const mixed = renderToStaticMarkup(
+    createElement(PageSections, {
+      sections: [{ _type: "eventFeedBlock", limit: 1 }],
+      upcomingEvents: [
+        {
+          ...all[0],
+          _type: "page",
+          title: "Ordinary page",
+        } as unknown as Event,
+        ...all,
+      ],
+    }),
+  );
+  assert.match(mixed, /Music Night/);
+  assert.doesNotMatch(mixed, /Ordinary page/);
+  const empty = renderToStaticMarkup(
+    createElement(PageSections, {
+      sections: [{ _type: "eventFeedBlock", title: "What's on" }],
+      upcomingEvents: [],
+    }),
+  );
+  assert.doesNotMatch(empty, /<section/);
+});
+
+test("room, offer and artist feeds preserve selections and exclude ordinary pages", async () => {
+  for (const type of ["room", "offer", "artist"]) {
+    const field = `${type}s`;
+    const listing = {
+      _type: type,
+      title: "First choice",
+      cmsName: "Staff name",
+      slug: { current: "first" },
+      summary: "Card introduction",
+      heroImage: { _type: "sectionImage", alt: "Card photo" },
+    };
+    const invalid = ["page", "wrong", "missing", "incomplete"];
+    if (type === "room") invalid.push("hidden");
+    const feed = (ids: string[]) => ({
+      _type: `${type}FeedBlock`,
+      title: "Listings",
+      [field]: ids.map((_ref) => ({ _type: "reference", _ref })),
+    });
+    const dataset = [
+      { ...listing, _id: "page", _type: "page", section: field },
+      { ...listing, _id: "wrong", _type: "event" },
+      { ...listing, _id: "incomplete", slug: null },
+      { ...listing, _id: "hidden", status: "hidden" },
+      {
+        ...listing,
+        _id: "second",
+        title: "Second choice",
+        slug: { current: "second" },
+        isPublicPageEnabled: false,
+      },
+      { ...listing, _id: "first" },
+      {
+        _id: "reusable",
+        _type: "reusableSection",
+        sections: [feed(["first"])],
+      },
+      {
+        _id: "overview",
+        sections: [
+          feed([...invalid, "second", "first"]),
+          feed(invalid),
+          { _type: "reference", _ref: "reusable", _key: "reuse" },
+        ],
+      },
+    ];
+    const result = await (
+      await evaluate(
+        parse(`*[_id == "overview"][0]{${pageSectionsProjection}}`),
+        { dataset },
+      )
+    ).get();
+    const [ordered, empty, reused] = result.sections;
+    assert.deepEqual(
+      ordered[field].map(({ _id }) => _id),
+      ["second", "first"],
+    );
+    assert.equal(ordered[field][0].cmsName, undefined);
+    assert.equal(ordered[field][0].heroImage.alt, "Card photo");
+    assert.equal(reused[field][0]._id, "first");
+    const html = renderToStaticMarkup(
+      createElement(PageSections, { sections: [ordered] }),
+    );
+    assert.match(html, /Second choice.*First choice/);
+    assert.match(html, /Card introduction/);
+    assert.ok(html.includes(`href="/${field}/first"`));
+    assert.equal(html.includes(`href="/${field}/second"`), type !== "room");
+    assert.doesNotMatch(
+      renderToStaticMarkup(createElement(PageSections, { sections: [empty] })),
+      /Listings/,
+    );
+  }
+});
+
+test("room, offer and artist pages render the introduction and ordered sections", () => {
+  for (const type of ["room", "offer", "artist"] as const) {
+    const html = renderToStaticMarkup(
+      createElement(PageTemplate, {
+        document: {
+          _type: type,
+          _id: type,
+          slug: { _type: "slug", current: "sample" },
+          title: "Sample title",
+          summary: "Short introduction",
+          sections: [
+            { _type: "quoteBlock", quote: "First section" },
+            { _type: "quoteBlock", quote: "Private section", hidden: true },
+            { _type: "eventFeedBlock" },
+          ],
+        },
+        upcomingEvents: [
+          {
+            _type: "event",
+            _id: "music",
+            title: "Music Night",
+            slug: { _type: "slug", current: "music-night" },
+          },
+        ],
+      }),
+    );
+    assert.match(
+      html,
+      /Sample title.*Short introduction.*First section.*Music Night/,
+    );
+    assert.doesNotMatch(html, /Private section/);
+  }
 });

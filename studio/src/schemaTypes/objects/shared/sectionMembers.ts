@@ -7,6 +7,7 @@ export const sectionMembers = [
   defineArrayMember({type: 'imageGridBlock'}),
   defineArrayMember({type: 'quoteBlock'}),
   defineArrayMember({type: 'roomFeedBlock'}),
+  defineArrayMember({type: 'offerFeedBlock'}),
   defineArrayMember({type: 'artistFeedBlock'}),
   defineArrayMember({type: 'bookingEmbedBlock'}),
   defineArrayMember({type: 'openTableEmbedBlock'}),
@@ -19,7 +20,16 @@ export const sectionMembers = [
 
 // Composed sections stay at page level; columns contain independent content blocks.
 export const columnSectionMembers = sectionMembers.filter(
-  ({type}) => !['imageTextBlock', 'imageGridBlock', 'roomFeedBlock', 'artistFeedBlock', 'eventFeedBlock', 'galleryBlock'].includes(type),
+  ({type}) =>
+    ![
+      'imageTextBlock',
+      'imageGridBlock',
+      'roomFeedBlock',
+      'offerFeedBlock',
+      'artistFeedBlock',
+      'eventFeedBlock',
+      'galleryBlock',
+    ].includes(type),
 )
 
 export const reusableSectionMember = defineArrayMember({
@@ -35,6 +45,7 @@ const thumbnails: Record<string, string> = {
   imageGridBlock: 'card-list',
   quoteBlock: 'quote-list',
   roomFeedBlock: 'card-list',
+  offerFeedBlock: 'card-list',
   artistFeedBlock: 'person-list',
   bookingEmbedBlock: 'callout',
   openTableEmbedBlock: 'form-module',
@@ -76,6 +87,7 @@ export const sectionInsertMenu = {
       title: 'Hotel & dining',
       of: [
         'roomFeedBlock',
+        'offerFeedBlock',
         'artistFeedBlock',
         'eventFeedBlock',
         'bookingEmbedBlock',

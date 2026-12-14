@@ -30,6 +30,10 @@ export function PageSections({
     <div className={`page-sections${nested ? " page-sections--nested" : ""}`}>
       {sections.map((section, index) => {
         if (!section._type || section.hidden) return null;
+        if (section._type === "roomFeedBlock" && !section.rooms?.length) return null;
+        if (section._type === "offerFeedBlock" && !section.offers?.length) return null;
+        if (section._type === "artistFeedBlock" && !section.artists?.length) return null;
+        if (section._type === "eventFeedBlock" && !upcomingEvents.length) return null;
         const key = section._key || `${section._type}-${index}`;
         const sectionPath = section._sourceId
           ? `sections[_key=="${section._sourceKey}"]`

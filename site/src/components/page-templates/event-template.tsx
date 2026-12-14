@@ -1,33 +1,30 @@
-import {PortableText} from "@portabletext/react";
-import {PageShell} from "@/components/page-shell";
-import {CtaActions} from "@/components/cta-actions";
-import {portableTextComponents} from "@/components/portable-text";
-import {SanityImageView} from "@/components/sanity-image";
-import type {Event} from "@/lib/content/types";
+import { eventLabel, formatEventDate } from "../../../../shared/events";
+import { ContentPageTemplate } from "./content-page-template";
+import type { Event } from "@/lib/content/types";
+import { cleanStegaString } from "@/lib/sanity/preview";
 
-export function EventTemplate({event}: {event: Event}) {
+export function EventTemplate({
+  event,
+  upcomingEvents,
+}: {
+  event: Event;
+  upcomingEvents?: Event[];
+}) {
+  const category = eventLabel(
+    cleanStegaString(event.eventType || ""),
+    cleanStegaString(event.status || ""),
+  );
+  const schedule = formatEventDate(
+    event.startDateTime,
+    event.endDateTime,
+    "dateTime",
+  );
+
   return (
-    <PageShell
-      eyebrow="Event"
-      title={event.title}
-      pageIntro={[]}
-      documentId={event._id}
-      documentType={event._type || "event"}
-    >
-      <SanityImageView
-        image={event.heroImage}
-        alt={event.title}
-        width={1600}
-        height={1100}
-        sizes="100vw"
-        className="hero-image"
-      />
-      {event.body?.length ? (
-        <div className="rich-body">
-          <PortableText components={portableTextComponents} value={event.body} />
-        </div>
-      ) : null}
-      <CtaActions actions={event.callsToAction} />
-    </PageShell>
+    <ContentPageTemplate
+      page={event}
+      eyebrow={[category, schedule].filter(Boolean).join(" · ")}
+      upcomingEvents={upcomingEvents}
+    />
   );
 }

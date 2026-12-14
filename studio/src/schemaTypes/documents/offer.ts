@@ -2,6 +2,7 @@ import {TagIcon} from '@sanity/icons/Tag'
 import {defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
+import {listingContentFields, pageGroups} from '../shared/pageFields'
 
 export default defineType({
   name: 'offer',
@@ -9,27 +10,15 @@ export default defineType({
   icon: TagIcon,
   description: 'An offer detail page with introductory copy, images, and page sections.',
   type: 'document',
-  groups: [
-    {name: 'hero', title: 'Hero', default: true},
-    {name: 'page', title: 'Page'},
-    {name: 'sections', title: 'Sections'},
-    {name: 'seo', title: 'SEO'},
-  ],
+  groups: pageGroups,
   fields: [
-    defineField({
-      name: 'hero',
-      title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the page.',
-      type: 'heroBlock',
-      group: 'hero',
-    }),
-    {...cmsNameField, group: 'page'},
+    {...cmsNameField, group: 'details'},
     defineField({
       name: 'title',
       title: 'Title',
       description: 'The offer name, shown in listings and on its detail page.',
       type: 'string',
-      group: 'page',
+      group: 'details',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -37,32 +26,11 @@ export default defineType({
       title: 'Slug',
       description: 'The final part of the offer URL, such as weekend-stay in /offers/weekend-stay.',
       type: 'slug',
-      group: 'page',
+      group: 'details',
       options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
       validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
-    defineField({
-      name: 'summary',
-      title: 'Listing summary',
-      description: 'A short introduction used in offer listings.',
-      type: 'text',
-      rows: 3,
-      group: 'page',
-    }),
-    defineField({
-      name: 'pageIntro',
-      title: 'Page intro',
-      description: 'Introductory copy shown at the top of the offer page.',
-      type: 'standardPortableText',
-      group: 'page',
-    }),
-    defineField({
-      name: 'sections',
-      title: 'Sections',
-      description: 'Add and arrange images, offer details, and booking calls to action here.',
-      type: 'pageSection',
-      group: 'sections',
-    }),
+    ...listingContentFields,
     defineField({
       name: 'seo',
       title: 'SEO',
@@ -77,7 +45,7 @@ export default defineType({
       title: 'title',
       slug: 'slug.current',
       sections: 'sections',
-      media: 'hero.media',
+      media: 'heroImage',
     },
     prepare({cmsName, media, sections, slug, title}) {
       const count = Array.isArray(sections) ? sections.length : 0

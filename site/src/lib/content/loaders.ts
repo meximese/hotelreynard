@@ -1,9 +1,11 @@
 import { visibleSections } from "./section-layout";
 import {
-  linkProjection,
+  eventCardProjection,
   pageSectionsProjection,
   pageHeroProjection,
+  roomCardFields,
   portableTextBlockProjection,
+  upcomingEventsQuery,
 } from "./projections";
 import groq from "groq";
 import { cache } from "react";
@@ -34,17 +36,8 @@ const HOME_PAGE_QUERY = groq`*[${selectedHomePageFilter}][0]{
   ${pageSectionsProjection}
 }`;
 
-const FEATURED_ROOMS_QUERY = groq`*[_type == "room"] | order(sortOrder asc, title asc)[0...8]{
-  _id,
-  _type,
-  title,
-  slug,
-  shortDescription,
-  heroImage,
-  gallery,
-  highlights,
-  isPublicPageEnabled
-}`;
+const FEATURED_ROOMS_QUERY = groq`*[_type == "room" && status != "hidden"]
+  | order(sortOrder asc, title asc)[0...8]{${roomCardFields}}`;
 
 function emptyHomePage(): HomePageData {
   return {
@@ -90,23 +83,12 @@ export async function getUpcomingEvents(limit = 6): Promise<Event[]> {
     return [];
   }
 
-  const data = await sanityFetch<Event[]>({
-    query: groq`*[_type == "event" && status == "scheduled"] | order(startDateTime asc)[0...$limit]{
-      _id,
-      _type,
-      title,
-      slug,
-      summary,
-      venueType,
-      startDateTime,
-      heroImage
-    }`,
+  return sanityFetch<Event[]>({
+    query: upcomingEventsQuery,
     params: { limit },
     tags: ["event"],
     revalidate: DEFAULT_SANITY_REVALIDATE,
   });
-
-  return data;
 }
 
 export async function getUpcomingEventsForSections(sections?: PageSection[]) {
@@ -213,29 +195,19 @@ export const getSectionChild = cache(
       slug,
       section,
       seo{metaTitle, metaDescription, openGraphImage, noIndex},
-      _type in ["page", "artist", "offer"] => {
+      _type == "page" => {
         ${pageHeroProjection},
-        pageIntro[]${portableTextBlockProjection},
-        summary,
+        pageIntro[]${portableTextBlockProjection}
+      },
+      _type in ["page", "room", "artist", "offer", "event"] => {
         ${pageSectionsProjection}
       },
-      _type in ["room", "event"] => {
-        "body": body.content[]${portableTextBlockProjection},
-        heroImage
-      },
-      _type == "room" => {
-        shortDescription,
-        gallery,
-        highlights,
-        isPublicPageEnabled
-      },
+      _type in ["room", "artist", "offer"] => {summary, heroImage},
+      _type == "room" => {highlights, isPublicPageEnabled},
       _type == "event" => {
         summary,
         venueType,
-        startDateTime,
-        endDateTime,
-        status,
-        "callsToAction": callsToAction[]${linkProjection}
+        ${eventCardProjection}
       },
       _type == "menu" => {
         intro,

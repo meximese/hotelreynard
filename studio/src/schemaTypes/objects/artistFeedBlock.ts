@@ -1,3 +1,4 @@
+import {feedFields} from './shared/feedFields'
 import {sectionFields} from './shared/sectionFields'
 import {UsersIcon} from '@sanity/icons/Users'
 import {defineArrayMember, defineField, defineType} from 'sanity'
@@ -12,39 +13,13 @@ export default defineType({
   groups: sectionGroups,
   fields: [
     ...sectionFields,
-    defineField({
-      name: 'eyebrow',
-      title: 'Eyebrow',
-      description: 'The smaller text that sits above the title to provide context.',
-      type: 'sectionEyebrow',
-      group: 'content',
-    }),
-    defineField({
-      name: 'title',
-      title: 'Title',
-      description: 'The large text that is the primary focus of the block.',
-      type: 'sectionTitle',
-      group: 'content',
-    }),
-    defineField({
-      name: 'body',
-      title: 'Body',
-      description: 'Optional supporting copy shown above the artist feed.',
-      type: 'sectionBody',
-      group: 'content',
-    }),
-    defineField({
-      name: 'textAlign',
-      title: 'Text alignment',
-      description: 'Choose how the section heading and supporting copy are aligned.',
-      type: 'sectionTextAlign',
-      group: 'layout',
-    }),
+    ...feedFields,
     defineField({
       name: 'artists',
       title: 'Artists',
       description: 'Choose and order the artists to feature in this section.',
       type: 'array',
+      validation: (Rule) => Rule.unique(),
       of: [
         defineArrayMember({
           type: 'reference',

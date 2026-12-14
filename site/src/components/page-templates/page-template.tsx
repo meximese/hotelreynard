@@ -8,11 +8,11 @@ import type {Event, SectionChild} from "@/lib/content/types";
 export function PageTemplate({document, upcomingEvents}: {document: SectionChild; upcomingEvents?: Event[]}) {
   switch (document._type) {
     case "room":
-      return <RoomTemplate room={document} />;
+      return <RoomTemplate room={document} upcomingEvents={upcomingEvents} />;
     case "menu":
       return <MenuTemplate menu={document} />;
     case "event":
-      return <EventTemplate event={document} />;
+      return <EventTemplate event={document} upcomingEvents={upcomingEvents} />;
     case "artist":
       return <ContentPageTemplate page={document} eyebrow="Artist" upcomingEvents={upcomingEvents} />;
     case "offer":

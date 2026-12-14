@@ -2,6 +2,7 @@ import {HomeIcon} from '@sanity/icons/Home'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
 import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
+import {listingContentFields, pageGroups} from '../shared/pageFields'
 
 export default defineType({
   name: 'room',
@@ -9,20 +10,15 @@ export default defineType({
   icon: HomeIcon,
   description: 'A room content type used for room pages and curated room lists.',
   type: 'document',
-  groups: [
-    {name: 'page', title: 'Page', default: true},
-    {name: 'details', title: 'Details'},
-    {name: 'media', title: 'Media'},
-    {name: 'seo', title: 'SEO'},
-  ],
+  groups: pageGroups,
   fields: [
-    {...cmsNameField, group: 'page'},
+    {...cmsNameField, group: 'details'},
     defineField({
       name: 'title',
       title: 'Title',
       description: 'The room name shown on the website.',
       type: 'string',
-      group: 'page',
+      group: 'details',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -30,16 +26,16 @@ export default defineType({
       title: 'Slug',
       description: 'The path used for this room in the website URL.',
       type: 'slug',
-      group: 'page',
+      group: 'details',
       options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
       validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
     defineField({
       name: 'status',
       title: 'Status',
-      description: 'Controls whether this room is hidden, featured, or generally published.',
+      description: 'Hidden rooms are excluded from room feeds.',
       type: 'string',
-      group: 'page',
+      group: 'details',
       options: {list: ['hidden', 'featured', 'published']},
       initialValue: 'published',
     }),
@@ -49,41 +45,15 @@ export default defineType({
       description: 'Turn this on if this room should be referred to by name on the public site.',
       type: 'boolean',
       initialValue: true,
-      group: 'page',
+      group: 'details',
     }),
     defineField({
-      name: 'shortDescription',
-      title: 'Short description',
-      description: 'A short summary used in listings and headers.',
-      type: 'text',
-      rows: 3,
-      group: 'page',
-    }),
-    defineField({
-      name: 'body',
-      title: 'Body',
-      description: 'Longer formatted content for the room page.',
-      type: 'richTextBlock',
-      group: 'page',
-    }),
-    defineField({
-      name: 'heroImage',
-      title: 'Hero image',
-      description: 'The main image used for this room.',
-      type: 'sectionImage',
-      group: 'media',
-    }),
-    defineField({
-      name: 'gallery',
-      title: 'Gallery',
-      description: 'Additional images for the room page.',
-      type: 'array',
-      group: 'media',
-      of: [
-        defineArrayMember({
-          type: 'sectionImage',
-        }),
-      ],
+      name: 'isPublicPageEnabled',
+      title: 'Public page enabled',
+      description: 'Turn this off if the room should not have its own public room page.',
+      type: 'boolean',
+      initialValue: true,
+      group: 'details',
     }),
     defineField({
       name: 'highlights',
@@ -121,17 +91,10 @@ export default defineType({
       group: 'details',
     }),
     defineField({name: 'roomSize', title: 'Room size', description: 'The room size, if you want to show it.', type: 'string', group: 'details'}),
-    defineField({name: 'sortOrder', title: 'Sort order', description: 'Controls the manual ordering of rooms in curated lists.', type: 'number', group: 'details'}),
+    defineField({name: 'sortOrder', title: 'Sort order', description: 'Used for featured rooms. In a room feed, drag rooms to set their order.', type: 'number', group: 'details'}),
     defineField({name: 'bookingLabel', title: 'Booking label', description: 'Optional custom text for room-specific booking buttons.', type: 'string', group: 'details'}),
     defineField({name: 'bookingCategoryKey', title: 'Booking category key', description: 'Optional booking system key for this room category.', type: 'string', group: 'details'}),
-    defineField({
-      name: 'isPublicPageEnabled',
-      title: 'Public page enabled',
-      description: 'Turn this off if the room should not have its own public room page.',
-      type: 'boolean',
-      initialValue: true,
-      group: 'page',
-    }),
+    ...listingContentFields,
     defineField({
       name: 'seo',
       title: 'SEO',

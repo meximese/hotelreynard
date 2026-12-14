@@ -91,34 +91,21 @@ export interface NewsletterSignup {
   successRedirect?: SanityLink;
 }
 
-export interface Room {
-  _id: string;
+export interface Room extends ContentPage {
   _type: "room";
-  title: string;
   slug: Slug;
-  shortDescription?: string;
-  body?: PortableTextBlock[];
-  heroImage?: SanityImage;
-  gallery?: SanityImage[];
   highlights?: string[];
   isPublicPageEnabled?: boolean;
-  seo?: SeoSettings;
 }
 
-export interface Event {
-  _id: string;
+export interface Event extends ContentPage {
   _type: "event";
-  title: string;
   slug: Slug;
-  summary?: string;
+  eventType?: string;
   venueType?: string;
   startDateTime?: string;
   endDateTime?: string;
   status?: string;
-  body?: PortableTextBlock[];
-  heroImage?: SanityImage;
-  callsToAction?: SanityLink[];
-  seo?: SeoSettings;
 }
 
 export interface HoursEntry {
@@ -179,6 +166,7 @@ export interface PageSection {
   items?: string[];
   questions?: FaqItem[];
   rooms?: Room[];
+  offers?: Offer[];
   artists?: Artist[];
   content?: PortableTextBlock[];
   entries?: HoursEntry[];
@@ -206,6 +194,8 @@ export interface ContentPage {
   _id: string;
   _type: string;
   hero?: PageHero;
+  heroImage?: SanityImage;
+  summary?: string;
   title: string;
   pageIntro?: PortableTextBlock[];
   sections?: PageSection[];
@@ -229,13 +219,11 @@ export interface HomePageData extends SanityDocumentIdentity {
 export interface Artist extends ContentPage {
   _type: "artist";
   slug: Slug;
-  summary?: string;
 }
 
 export interface Offer extends ContentPage {
   _type: "offer";
   slug: Slug;
-  summary?: string;
 }
 
 export interface SectionLandingPageData extends ContentPage {

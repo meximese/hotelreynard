@@ -6,6 +6,7 @@ import sharp from 'sharp';
 import {PageSections} from '../../site/src/components/page-sections';
 import {ImageFigure} from '../../site/src/components/image-figure';
 import {RoomCard} from '../../site/src/components/room-card';
+import {OfferCard} from '../../site/src/components/offer-card';
 import {ArtistCard} from '../../site/src/components/artist-card';
 import {EventCard} from '../../site/src/components/event-card';
 import {ImageGridCard} from '../../site/src/components/image-grid-card';
@@ -61,9 +62,10 @@ assert.equal((gridHtml.match(/<article/g) || []).length, 3);
 assert.ok(!gridHtml.includes('data-slot'));
 const sharedCopy = {title: 'Card example', slug: {current: 'example'}, _id: 'example'};
 const cards = [
-  <RoomCard room={{...sharedCopy, _type: 'room', heroImage: photo, shortDescription: 'Room description', highlights: ['King bed']}}/>,
-  <ArtistCard artist={{...sharedCopy, _type: 'artist', hero: {media: photo}, summary: 'Artist description'}}/>,
+  <RoomCard room={{...sharedCopy, _type: 'room', heroImage: photo, summary: 'Room description', highlights: ['King bed']}}/>,
+  <ArtistCard artist={{...sharedCopy, _type: 'artist', heroImage: photo, summary: 'Artist description'}}/>,
   <EventCard event={{...sharedCopy, _type: 'event', heroImage: photo, summary: 'Event description'}}/>,
+  <OfferCard offer={{...sharedCopy, _type: 'offer', heroImage: photo, summary: 'Offer description'}}/>,
   <ImageGridCard card={{title: 'Card example', media: photo, body: 'Image description', callsToAction: [{linkType: 'relative', href: '/rooms', label: 'Explore'}]}}/>,
 ];
 for (const card of cards) {
@@ -77,6 +79,7 @@ for (const card of cards) {
 assert.ok(renderToStaticMarkup(cards[0]).includes('King bed'));
 assert.ok(renderToStaticMarkup(cards[1]).includes('/artists/example'));
 assert.ok(renderToStaticMarkup(cards[2]).includes('/events/example'));
+assert.ok(renderToStaticMarkup(cards[3]).includes('/offers/example'));
 for (const displayMode of ['grid', 'vertical', 'custom', 'stickyScroll'] as const) {
   const section: PageSection = {_type: 'galleryBlock', displayMode, images: [{...photo, layout: 'half'}, {...photo, layout: 'half'}]};
   assert.equal((render([section]).match(/<figcaption/g) || []).length, 2);

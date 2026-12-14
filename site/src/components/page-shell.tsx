@@ -5,11 +5,13 @@ import {CtaActions} from "@/components/cta-actions";
 import {portableTextComponents} from "@/components/portable-text";
 import {SanityImageView} from "@/components/sanity-image";
 import {BuiHeadline, BuiText} from "@/components/ui/typography";
-import type {PageHero} from "@/lib/content/types";
+import type {PageHero, SanityImage} from "@/lib/content/types";
 import {createSanityDataAttribute} from "@/lib/sanity/preview";
 
 export function PageShell({
   hero,
+  heroImage,
+  summary,
   eyebrow,
   title,
   pageIntro,
@@ -18,6 +20,8 @@ export function PageShell({
   children,
 }: {
   hero?: PageHero;
+  heroImage?: SanityImage;
+  summary?: string;
   eyebrow: string;
   title: string;
   pageIntro?: PortableTextBlock[];
@@ -25,6 +29,7 @@ export function PageShell({
   documentType?: string;
   children?: React.ReactNode;
 }) {
+  const image = heroImage ?? hero?.media;
   const titleAttr =
     documentId && documentType
       ? createSanityDataAttribute({
@@ -38,7 +43,7 @@ export function PageShell({
       ? createSanityDataAttribute({
           id: documentId,
           type: documentType,
-          path: ["pageIntro"],
+          path: [summary ? "summary" : "pageIntro"],
         })
       : undefined;
   const heroAttr =
@@ -46,26 +51,26 @@ export function PageShell({
       ? createSanityDataAttribute({
           id: documentId,
           type: documentType,
-          path: ["hero"],
+          path: [heroImage ? "heroImage" : "hero"],
         })
       : undefined;
 
   return (
     <main className="page-shell">
-      {hero?.media || hero?.title || hero?.body ? (
+      {image || hero?.title || hero?.body ? (
         <section className="page-top-hero" data-sanity={heroAttr}>
-          {hero.media ? (
+          {image ? (
             <SanityImageView
-              image={hero.media}
-              mobileImage={hero.mobileMedia}
-              alt={hero.title || title}
+              image={image}
+              mobileImage={hero?.mobileMedia}
+              alt={heroImage?.alt || hero?.title || title}
               width={1800}
               height={1200}
               sizes="100vw"
               className="home-hero-image"
             />
           ) : null}
-          {hero.title || hero.body ? (
+          {hero?.title || hero?.body ? (
             <div className="page-top-hero__caption">
               <BuiText as="span" className="home-hero-name">
                 {hero.title}
@@ -85,7 +90,9 @@ export function PageShell({
         <BuiHeadline as="h1" data-sanity={titleAttr}>
           {title}
         </BuiHeadline>
-        {pageIntro?.length ? (
+        {summary ? (
+          <p className="lede" data-sanity={introAttr}>{summary}</p>
+        ) : pageIntro?.length ? (
           <div className="lede" data-sanity={introAttr}>
             <PortableText components={portableTextComponents} value={pageIntro} />
           </div>

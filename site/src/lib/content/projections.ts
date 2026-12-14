@@ -45,30 +45,28 @@ const artworkPlacementProjection = groq`
   image{asset->{url, metadata{dimensions{width, height}}}}
 `;
 
+const listingCardFields = groq`_id, _type, title, slug, summary, heroImage`;
+
+export const roomCardFields = groq`
+  ${listingCardFields}, status, highlights, isPublicPageEnabled
+`;
+
 const sectionContentProjection = groq`    ...,
     _type == "artistFeedBlock" => {
-      "artists": (artists[]->{
-        _id,
-        _type,
-        title,
-        slug,
-        summary,
-        hero{media}
-      })[defined(slug.current)]
+      "artists": (artists[]->{${listingCardFields}})[
+        _type == "artist" && defined(slug.current) && slug.current != ""
+      ]
+    },
+    _type == "offerFeedBlock" => {
+      "offers": (offers[]->{${listingCardFields}})[
+        _type == "offer" && defined(slug.current) && slug.current != ""
+      ]
     },
     _type == "roomFeedBlock" => {
-      ...,
-      "rooms": rooms[]->{
-        _id,
-        _type,
-        title,
-        slug,
-        shortDescription,
-        heroImage,
-        gallery,
-        highlights,
-        isPublicPageEnabled
-      }
+      "rooms": (rooms[]->{${roomCardFields}})[
+        _type == "room" && status != "hidden" &&
+        (isPublicPageEnabled == false || (defined(slug.current) && slug.current != ""))
+      ]
     },
     _type == "richTextBlock" => {
       content[]${portableTextBlockProjection}
@@ -139,3 +137,25 @@ export const pageHeroProjection = groq`
     "callsToAction": callsToAction[]${linkProjection}
   }
 `;
+
+export const eventCardProjection = groq`
+  heroImage,
+  eventType,
+  status,
+  startDateTime,
+  endDateTime
+`;
+
+export const upcomingEventsQuery = groq`*[
+  _type == "event" &&
+  defined(slug.current) && slug.current != "" &&
+  status != "cancelled" &&
+  defined(dateTime(startDateTime)) &&
+  (dateTime(startDateTime) >= dateTime(now()) || dateTime(endDateTime) > dateTime(now()))
+] | order(dateTime(startDateTime) asc, _id asc)[0...$limit]{
+  _id,
+  _type,
+  title,
+  slug,
+  ${eventCardProjection}
+}`;

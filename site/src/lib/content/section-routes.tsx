@@ -75,12 +75,9 @@ export async function SectionChildRoute({
   ) {
     notFound();
   }
-  const events =
-    document._type === "page" ||
-    document._type === "artist" ||
-    document._type === "offer"
-      ? await getUpcomingEventsForSections(document.sections)
-      : [];
+  const events = document._type === "menu"
+    ? []
+    : await getUpcomingEventsForSections(document.sections);
   return (
     <>
       <JsonLd
