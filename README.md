@@ -136,10 +136,10 @@ Reusable sections are ordinary Sanity documents containing one section. Insert a
 reference from a page or column. Publish the shared document to update every use.
 Rows and references cannot be nested inside a reusable section.
 
-Studio thumbnails are temporary matches from SanityPress. Replace the files in
-`studio/static/section-thumbnails` or update the mapping in
-`studio/src/schemaTypes/objects/shared/sectionMembers.ts`. Attribution is alongside
-the images.
+Studio thumbnails are temporary matches from SanityPress. Update the files in both
+`studio/static/section-thumbnails` and `site/public/static/section-thumbnails`.
+The mapping lives in `studio/src/schemaTypes/objects/shared/sectionMembers.ts`.
+Attribution is alongside the images.
 
 ### Section widths and preview guides
 
