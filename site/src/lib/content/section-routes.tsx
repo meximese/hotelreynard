@@ -7,7 +7,6 @@ import {
 import { getSiteSettings } from "@/lib/seo/site-settings";
 import { notFound } from "next/navigation";
 import { ContentPageTemplate } from "@/components/page-templates/content-page-template";
-import { MenuLinks } from "@/components/page-templates/menu-links";
 import { PageTemplate } from "@/components/page-templates/page-template";
 import { metadataForPage } from "@/lib/seo/metadata";
 import {
@@ -44,11 +43,7 @@ export async function SectionLandingRoute({
         page={page}
         eyebrow={getSection(section).title}
         upcomingEvents={events}
-      >
-        {section === "restaurant" && page.menus?.length ? (
-          <MenuLinks menus={page.menus} />
-        ) : null}
-      </ContentPageTemplate>
+      />
     </>
   );
 }
@@ -75,9 +70,7 @@ export async function SectionChildRoute({
   ) {
     notFound();
   }
-  const events = document._type === "menu"
-    ? []
-    : await getUpcomingEventsForSections(document.sections);
+  const events = await getUpcomingEventsForSections(document.sections);
   return (
     <>
       <JsonLd

@@ -71,22 +71,12 @@ export interface MenuItem {
   prices?: MenuPrice[];
 }
 
-export interface MenuSection {
-  _key?: string;
-  title: string;
-  description?: string;
-  items?: MenuItem[] | null;
+export interface Menu extends ContentPage {
+  _type: "menu";
+  slug?: Slug | null;
 }
 
-export interface Menu {
-  _id: string;
-  _type: "menu";
-  title: string;
-  slug?: Slug | null;
-  intro?: string;
-  sections?: MenuSection[] | null;
-  seo?: SeoSettings;
-}
+export type LinkedMenu = Menu & { slug: { current: string } };
 
 export interface BookingButton {
   label?: string;
@@ -171,11 +161,13 @@ export interface PageSection {
   media?: SanityMedia;
   images?: GalleryItem[];
   cards?: ImageGridCard[];
-  items?: string[];
+  description?: string;
+  items?: MenuItem[] | null;
   questions?: FaqItem[];
   rooms?: Room[];
   offers?: Offer[];
   artists?: Artist[];
+  menus?: (Menu | null)[] | null;
   content?: PortableTextBlock[];
   entries?: HoursEntry[];
   limit?: number;
@@ -231,10 +223,6 @@ export interface Artist extends ContentPage {
 export interface Offer extends ContentPage {
   _type: "offer";
   slug: Slug;
-}
-
-export interface SectionLandingPageData extends ContentPage {
-  menus?: (Menu | null)[] | null;
 }
 
 export type SectionChild = Room | Menu | Event | Artist | Offer | GenericPage;

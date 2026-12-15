@@ -70,6 +70,11 @@ const sectionContentProjection = groq`    ...,
         _type == "artist" && defined(slug.current) && slug.current != ""
       ]
     },
+    _type == "menuFeedBlock" => {
+      "menus": (menus[]->{${listingCardFields}})[
+        _type == "menu" && defined(slug.current) && slug.current != ""
+      ]
+    },
     _type == "offerFeedBlock" => {
       "offers": (offers[]->{${listingCardFields}})[
         _type == "offer" && defined(slug.current) && slug.current != ""

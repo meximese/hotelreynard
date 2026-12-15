@@ -56,25 +56,21 @@ export const deskStructure: StructureResolver = (S) =>
                   .child(
                     S.editor().schemaType(section.landingType).documentId(section.landingType),
                   ),
-                ...(section.id !== 'restaurant'
-                  ? [
-                      S.listItem()
-                        .id(`${section.detailType}-list`)
-                        .title(section.title)
-                        .icon(sectionIcons[section.id])
-                        .schemaType(section.detailType)
-                        .child(
-                          S.documentTypeList(section.detailType)
-                            .title(section.title)
-                            .defaultOrdering([
-                              section.id === 'events'
-                                ? {field: 'startDateTime', direction: 'desc'}
-                                : {field: 'title', direction: 'asc'},
-                            ])
-                            .initialValueTemplates([S.initialValueTemplateItem(section.detailType)]),
-                        ),
-                    ]
-                  : []),
+                S.listItem()
+                  .id(`${section.detailType}-list`)
+                  .title(section.detailType === 'menu' ? 'Menus' : section.title)
+                  .icon(sectionIcons[section.id])
+                  .schemaType(section.detailType)
+                  .child(
+                    S.documentTypeList(section.detailType)
+                      .title(section.detailType === 'menu' ? 'Menus' : section.title)
+                      .defaultOrdering([
+                        section.id === 'events'
+                          ? {field: 'startDateTime', direction: 'desc'}
+                          : {field: 'title', direction: 'asc'},
+                      ])
+                      .initialValueTemplates([S.initialValueTemplateItem(section.detailType)]),
+                  ),
                 S.listItem()
                   .id(`${section.id}-children`)
                   .title('Child pages')
@@ -84,19 +80,10 @@ export const deskStructure: StructureResolver = (S) =>
                       .id(`${section.id}-children`)
                       .title(`${section.title} child pages`)
                       .apiVersion('2026-07-01')
-                      .filter(
-                        section.id !== 'restaurant'
-                          ? '_type == "page" && section == $section'
-                          : '_type == $detailType || (_type == "page" && section == $section)',
-                      )
-                      .params({detailType: section.detailType, section: section.id})
+                      .filter('_type == "page" && section == $section')
+                      .params({section: section.id})
                       .defaultOrdering([{field: 'title', direction: 'asc'}])
-                      .initialValueTemplates([
-                        ...(section.id !== 'restaurant'
-                          ? []
-                          : [S.initialValueTemplateItem(section.detailType)]),
-                        S.initialValueTemplateItem(`page-${section.id}`),
-                      ]),
+                      .initialValueTemplates([S.initialValueTemplateItem(`page-${section.id}`)]),
                   ),
               ]),
           ),

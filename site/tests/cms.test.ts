@@ -4,8 +4,6 @@ import { PortableText } from "@portabletext/react";
 import { evaluate, parse } from "groq-js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MenuRenderer } from "../src/components/menu-renderer";
-import { MenuLinks } from "../src/components/page-templates/menu-links";
 import { portableTextComponents } from "../src/components/portable-text";
 import { EventCard } from "../src/components/event-card";
 import { PageTemplate } from "../src/components/page-templates/page-template";
@@ -215,40 +213,39 @@ test("Portable Text renders referenced pages and legacy href annotations", async
   assert.match(markup, /<\/a>Unpublished page<\/p>/);
 });
 
-test("menu links skip unresolved references and drafts without a usable slug", () => {
+test("menu feeds omit unresolved or incomplete drafts, including the heading of an empty feed", () => {
   const menu: Menu = {
     _id: "menu-dinner",
     _type: "menu",
     title: "Dinner",
-    intro: "Seasonal dishes",
+    summary: "Seasonal dishes",
     slug: { _type: "slug", current: "dinner" },
   };
-  const incompleteMenus: (Menu | null)[] = [
+  const incompleteMenus = [
     null,
     { ...menu, slug: undefined },
     { ...menu, slug: null },
-    { ...menu, slug: { _type: "slug", current: "" } },
-    { ...menu, slug: { _type: "slug", current: "  " } },
+    { ...menu, slug: { _type: "slug" as const, current: "" } },
+    { ...menu, slug: { _type: "slug" as const, current: "  " } },
   ];
-
+  const renderFeed = (menus?: (Menu | null)[] | null) =>
+    renderToStaticMarkup(createElement(PageSections, {
+      sections: [{ _type: "menuFeedBlock", title: "Today's menus", menus }],
+    }));
   for (const menus of [undefined, null, [], incompleteMenus]) {
-    assert.equal(renderToStaticMarkup(createElement(MenuLinks, { menus })), "");
+    assert.doesNotMatch(renderFeed(menus), /<section/);
   }
 
-  const markup = renderToStaticMarkup(
-    createElement(MenuLinks, {
-      menus: [
-        ...incompleteMenus,
-        menu,
-        { ...menu, _id: "menu-lunch", title: "Lunch", slug: { _type: "slug", current: "lunch" } },
-      ],
-    }),
-  );
+  const markup = renderFeed([
+    ...incompleteMenus,
+    menu,
+    { ...menu, _id: "menu-lunch", title: "Lunch", slug: { _type: "slug", current: "lunch" } },
+  ]);
   assert.equal((markup.match(/<article/g) || []).length, 2);
-  assert.match(markup, /href="\/restaurant\/dinner"[^>]*>Dinner<\/a>/);
-  assert.match(markup, /href="\/restaurant\/lunch"[^>]*>Lunch<\/a>/);
+  assert.match(markup, /href="\/restaurant\/dinner"/);
+  assert.match(markup, /href="\/restaurant\/lunch"/);
   assert.match(markup, /Seasonal dishes/);
-  assert.ok(markup.indexOf(">Dinner</a>") < markup.indexOf(">Lunch</a>"));
+  assert.match(markup, /Dinner.*Lunch/);
 });
 
 test("menu previews render while draft sections and items are unset", () => {
@@ -259,22 +256,22 @@ test("menu previews render while draft sections and items are unset", () => {
     slug: { _type: "slug", current: "dinner" },
   };
 
-  for (const sections of [undefined, null, []]) {
+  for (const sections of [undefined, []]) {
     const markup = renderToStaticMarkup(
-      createElement(MenuRenderer, { menu: { ...menu, sections } }),
+      createElement(PageTemplate, { document: { ...menu, sections } }),
     );
-    assert.match(markup, /class="menu-sections"/);
-    assert.doesNotMatch(markup, /<section/);
+    assert.doesNotMatch(markup, /class="menu-items"/);
   }
 
   for (const items of [undefined, null, []]) {
     const markup = renderToStaticMarkup(
-      createElement(MenuRenderer, {
-        menu: {
+      createElement(PageTemplate, {
+        document: {
           ...menu,
           sections: [
-            { _key: "new", title: "New section", items },
+            { _type: "menuSection", _key: "new", title: "New section", items },
             {
+              _type: "menuSection",
               _key: "mains",
               title: "Mains",
               items: [{ name: "Pasta", price: { amount: 24 } }],
@@ -286,7 +283,45 @@ test("menu previews render while draft sections and items are unset", () => {
     assert.match(markup, /<h2>New section<\/h2>/);
     assert.match(markup, /<h3>Pasta<\/h3>/);
     assert.match(markup, /\$24/);
+    assert.equal(markup.match(/class="page-section menu-sections"/g)?.length, 1);
   }
+});
+
+test("menu sections and regular page content render in editorial order with all prices", async () => {
+  const menu: Menu = {
+    _type: "menu",
+    _id: "dinner",
+    title: "Dinner",
+    slug: { _type: "slug", current: "dinner" },
+    summary: "Served from five",
+    sections: [
+      { _type: "quoteBlock", quote: "Welcome to the table" },
+      {
+        _type: "menuSection",
+        title: "Mains",
+        description: "Made in house",
+        items: [{ name: "Pasta", price: { amount: 24 } }],
+      },
+      { _type: "quoteBlock", quote: "Ask about allergens" },
+      {
+        _type: "menuSection",
+        title: "Drinks",
+        items: [{
+          name: "Pinot noir",
+          multiplePrices: true,
+          prices: [{ label: "glass", amount: 12.5 }, { label: "bottle", amount: 50 }],
+        }],
+      },
+      { _type: "quoteBlock", quote: "See you soon" },
+    ],
+  };
+  const query = parse(`*[_id == "dinner"][0]{..., ${pageSectionsProjection}}`);
+  const document = await (await evaluate(query, { dataset: [menu] })).get();
+  const html = renderToStaticMarkup(createElement(PageTemplate, { document }));
+  assert.match(html, /Dinner.*Served from five.*Welcome to the table.*Mains.*Made in house.*Pasta.*\$24/);
+  assert.match(html, /\$24.*Ask about allergens.*Drinks.*Pinot noir.*\$12\.50 \/ glass.*\$50 \/ bottle.*See you soon/);
+  assert.equal(html.match(/Mains/g)?.length, 1);
+  assert.equal(html.match(/class="page-section menu-sections"/g)?.length, 2);
 });
 
 test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
@@ -982,9 +1017,10 @@ test("event feeds filter by document type and time before applying the limit", a
   assert.doesNotMatch(empty, /<section/);
 });
 
-test("room, offer and artist feeds preserve selections and exclude ordinary pages", async () => {
-  for (const type of ["room", "offer", "artist"]) {
+test("room, offer, artist and menu feeds preserve selections and exclude ordinary pages", async () => {
+  for (const type of ["room", "offer", "artist", "menu"]) {
     const field = `${type}s`;
+    const parent = type === "menu" ? "restaurant" : field;
     const listing = {
       _type: type,
       title: "First choice",
@@ -1001,7 +1037,7 @@ test("room, offer and artist feeds preserve selections and exclude ordinary page
       [field]: ids.map((_ref) => ({ _type: "reference", _ref })),
     });
     const dataset = [
-      { ...listing, _id: "page", _type: "page", section: field },
+      { ...listing, _id: "page", _type: "page", section: parent },
       { ...listing, _id: "wrong", _type: "event" },
       { ...listing, _id: "incomplete", slug: null },
       { ...listing, _id: "hidden", status: "hidden" },
@@ -1046,8 +1082,8 @@ test("room, offer and artist feeds preserve selections and exclude ordinary page
     );
     assert.match(html, /Second choice.*First choice/);
     assert.match(html, /Card introduction/);
-    assert.ok(html.includes(`href="/${field}/first"`));
-    assert.equal(html.includes(`href="/${field}/second"`), type !== "room");
+    assert.ok(html.includes(`href="/${parent}/first"`));
+    assert.equal(html.includes(`href="/${parent}/second"`), type !== "room");
     assert.doesNotMatch(
       renderToStaticMarkup(createElement(PageSections, { sections: [empty] })),
       /Listings/,
@@ -1055,8 +1091,8 @@ test("room, offer and artist feeds preserve selections and exclude ordinary page
   }
 });
 
-test("room, offer and artist pages render the introduction and ordered sections", () => {
-  for (const type of ["room", "offer", "artist"] as const) {
+test("room, offer, artist and menu pages render the introduction and ordered sections", () => {
+  for (const type of ["room", "offer", "artist", "menu"] as const) {
     const html = renderToStaticMarkup(
       createElement(PageTemplate, {
         document: {

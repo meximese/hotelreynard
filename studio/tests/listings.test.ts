@@ -2,11 +2,15 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import artist from '../src/schemaTypes/documents/artist'
 import artworkPage from '../src/schemaTypes/documents/artworkPage'
+import menu from '../src/schemaTypes/documents/menu'
+import restaurantPage from '../src/schemaTypes/documents/restaurantPage'
 import offer from '../src/schemaTypes/documents/offer'
 import offersPage from '../src/schemaTypes/documents/offersPage'
 import room from '../src/schemaTypes/documents/room'
 import roomsPage from '../src/schemaTypes/documents/roomsPage'
 import artistFeed from '../src/schemaTypes/objects/artistFeedBlock'
+import menuSection from '../src/schemaTypes/objects/menuSection'
+import menuFeed from '../src/schemaTypes/objects/menuFeedBlock'
 import offerFeed from '../src/schemaTypes/objects/offerFeedBlock'
 import roomFeed from '../src/schemaTypes/objects/roomFeedBlock'
 import {
@@ -15,7 +19,7 @@ import {
 } from '../src/schemaTypes/objects/shared/sectionMembers'
 
 test('listing and overview editors separate details, content and SEO', () => {
-  for (const schema of [artist, artworkPage, offer, offersPage, room, roomsPage]) {
+  for (const schema of [artist, artworkPage, menu, restaurantPage, offer, offersPage, room, roomsPage]) {
     const tabs = schema.groups?.filter(({hidden}) => !hidden)
     assert.deepEqual(
       tabs?.map(({title}) => title),
@@ -40,9 +44,18 @@ test('listing and overview editors separate details, content and SEO', () => {
   }
 })
 
+test('menu sections are available alongside regular content and keep the menu item editor', () => {
+  assert.ok(sectionMembers.some(({type}) => type === menuSection.name))
+  const items = menuSection.fields.find(({name}) => name === 'items')
+  assert.ok(items && 'of' in items && items.of)
+  assert.deepEqual(items.of.map(({type}) => type), ['menuItem'])
+  assert.ok(items.validation)
+})
+
 test('curated feeds only pick matching documents and stay outside layout columns', () => {
   for (const [feed, type] of [
     [artistFeed, 'artist'],
+    [menuFeed, 'menu'],
     [offerFeed, 'offer'],
     [roomFeed, 'room'],
   ] as const) {

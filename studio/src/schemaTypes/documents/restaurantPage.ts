@@ -1,64 +1,46 @@
 import {BookIcon} from '@sanity/icons/Book'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
 import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
+import {pageGroups} from '../shared/pageFields'
 
 export default defineType({
   name: 'restaurantPage',
   title: 'Restaurant page',
   icon: BookIcon,
-  description: 'The core restaurant page, including its child menus and page sections.',
+  description: 'The landing page content for the restaurant section.',
   type: 'document',
-  groups: [
-    {name: 'hero', title: 'Hero', default: true},
-    {name: 'page', title: 'Page'},
-    {name: 'menus', title: 'Menus'},
-    {name: 'sections', title: 'Sections'},
-    {name: 'seo', title: 'SEO'},
-  ],
+  groups: pageGroups,
   fields: [
-    defineField({
-      name: 'hero',
-      title: 'Top hero',
-      description: 'An image or video with optional text shown at the top of the restaurant page.',
-      type: 'heroBlock',
-      group: 'hero',
-    }),
-    {...cmsNameField, group: 'page'},
+    {...cmsNameField, group: 'details'},
     defineField({
       name: 'title',
       title: 'Title',
       description: 'The main heading visitors see on this page.',
       type: 'string',
-      group: 'page',
+      group: 'details',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'hero',
+      title: 'Top hero',
+      description: 'An image or video with optional text shown at the top of the restaurant page.',
+      type: 'heroBlock',
+      group: 'content',
     }),
     defineField({
       name: 'pageIntro',
       title: 'Page intro',
-      description: 'The introductory copy for the restaurant page.',
+      description:
+        'The introductory copy for the restaurant page. Use the Intro style when you want larger lead text.',
       type: 'standardPortableText',
-      group: 'page',
-    }),
-    defineField({
-      name: 'menus',
-      title: 'Featured menus',
-      description: 'Choose and order menu links on the overview. Every menu has its own page under /restaurant.',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'reference',
-          to: [{type: 'menu'}],
-          options: {disableNew: true},
-        }),
-      ],
-      group: 'menus',
+      group: 'content',
     }),
     defineField({
       name: 'sections',
       title: 'Sections',
-      description: 'Add and arrange the sections for the restaurant page.',
+      description: 'Add a Menu feed to feature menus alongside other restaurant sections.',
       type: 'pageSection',
-      group: 'sections',
+      group: 'content',
     }),
     defineField({
       name: 'seo',
@@ -68,19 +50,20 @@ export default defineType({
       group: 'seo',
     }),
   ],
+  initialValue: {title: 'Restaurant'},
   preview: {
     select: {
       cmsName: 'cmsName',
       title: 'title',
-      menus: 'menus',
+      sections: 'sections',
       media: 'hero.media.image',
     },
-    prepare({cmsName, media, menus, title}) {
-      const count = Array.isArray(menus) ? menus.length : 0
+    prepare({cmsName, media, sections, title}) {
+      const count = Array.isArray(sections) ? sections.length : 0
 
       return {
         title: cmsDisplayName('restaurantPage', cmsName, title),
-        subtitle: `${count} menu${count === 1 ? '' : 's'}`,
+        subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }
     },

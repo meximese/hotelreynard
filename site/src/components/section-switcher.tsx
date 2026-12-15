@@ -18,6 +18,8 @@ import { QuoteBlockSection } from "@/components/sections/quote-block-section";
 import { RichTextBlockSection } from "@/components/sections/rich-text-block-section";
 import { RoomFeedSection } from "@/components/sections/room-feed-section";
 import { OfferFeedSection } from "@/components/sections/offer-feed-section";
+import { MenuSectionBlock } from "@/components/sections/menu-section-block";
+import { MenuFeedSection } from "@/components/sections/menu-feed-section";
 import { ArtistFeedSection } from "@/components/sections/artist-feed-section";
 import type { Event, PageSection } from "@/lib/content/types";
 
@@ -26,6 +28,7 @@ export function getSectionTextAlignClass(textAlign?: PageSection["textAlign"]) {
 }
 
 export function sectionHasHeader(section: PageSection) {
+  if (section._type === "menuSection") return false;
   if (!section.eyebrow && !section.title) {
     return false;
   }
@@ -118,6 +121,18 @@ export function SectionSwitcher({
     return (
       <SectionBody alignClassName={textAlignClass} stack>
         <ArtistFeedSection section={section} />
+      </SectionBody>
+    );
+  }
+
+  if (section._type === "menuSection") {
+    return <MenuSectionBlock section={section} />;
+  }
+
+  if (section._type === "menuFeedBlock" && section.menus?.length) {
+    return (
+      <SectionBody alignClassName={textAlignClass} stack>
+        <MenuFeedSection section={section} />
       </SectionBody>
     );
   }

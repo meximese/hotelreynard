@@ -554,26 +554,15 @@ body .mews-book-now-button:disabled {
   text-transform: uppercase;
 }
 
-.menu-renderer {
-  display: grid;
-  gap: var(--space-2xl);
-  padding-bottom: var(--space-2xl);
-}
-
-.menu-intro {
-  max-width: 42rem;
-  margin: 0 auto;
-  font-family: var(--font-heading-light);
-  font-size: var(--type-intro);
-  line-height: var(--leading-relaxed);
-  text-align: center;
-}
-
 .menu-sections {
   display: grid;
   gap: var(--space-2xl);
   width: min(100%, 54rem);
   margin-inline: auto;
+}
+
+.menu-sections > .page-section {
+  padding-bottom: 0;
 }
 
 .menu-section {
@@ -640,13 +629,13 @@ body .mews-book-now-button:disabled {
 }
 
 @media (min-width: 768px) {
-  .menu-sections {
+  .menu-sections:has(> section + section) {
     display: block;
     columns: 2;
     column-gap: clamp(2rem, 6vw, 5rem);
   }
 
-  .menu-section {
+  .menu-sections > .page-section:not(:only-child) {
     break-inside: avoid;
     margin-bottom: var(--space-2xl);
   }
