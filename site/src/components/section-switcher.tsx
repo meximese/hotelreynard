@@ -1,7 +1,5 @@
-import {
-  LayoutRowSection,
-  type SectionEditingContext,
-} from "@/components/sections/layout-row-section";
+import { FlowColumnsSection } from "@/components/sections/flow-columns-section";
+import { LayoutRowSection } from "@/components/sections/layout-row-section";
 import type { ReactNode } from "react";
 import { PrivateEventsInquiry } from "@/components/private-events-inquiry";
 import { SectionBody } from "@/components/section-body";
@@ -40,6 +38,14 @@ export function sectionHasHeader(section: PageSection) {
   return !!(section.eyebrow || section.title);
 }
 
+export interface LayoutSectionProps {
+  section: PageSection;
+  upcomingEvents?: Event[];
+  documentId?: string;
+  documentType?: string;
+  sectionPath?: string;
+}
+
 export function SectionSwitcher({
   section,
   upcomingEvents = [],
@@ -47,16 +53,13 @@ export function SectionSwitcher({
   documentId,
   documentType,
   sectionPath,
-}: {
-  section: PageSection;
-  upcomingEvents?: Event[];
-  header?: ReactNode;
-} & SectionEditingContext) {
+}: LayoutSectionProps & { header?: ReactNode }) {
   const textAlignClass = getSectionTextAlignClass(section.textAlign);
 
-  if (section._type === "layoutRow") {
+  if (section._type === "layoutRow" || section._type === "flowColumns") {
+    const Layout = section._type === "layoutRow" ? LayoutRowSection : FlowColumnsSection;
     return (
-      <LayoutRowSection
+      <Layout
         section={section}
         upcomingEvents={upcomingEvents}
         documentId={documentId}

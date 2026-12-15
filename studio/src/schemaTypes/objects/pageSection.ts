@@ -6,6 +6,11 @@ export default defineType({
   title: 'Page sections',
   description: 'Add and arrange the sections that make up this page.',
   type: 'array',
-  of: [...sectionMembers, defineArrayMember({type: 'layoutRow'}), reusableSectionMember],
+  of: [
+    ...sectionMembers,
+    defineArrayMember({type: 'layoutRow'}),
+    defineArrayMember({type: 'flowColumns'}),
+    reusableSectionMember,
+  ],
   options: {insertMenu: sectionInsertMenu},
 })

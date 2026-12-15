@@ -29,6 +29,10 @@ export function PageSections({
 }) {
   function renderSection(section: PageSection, index: number) {
     if (!section._type || section.hidden) return null;
+    if (
+      section._type === "flowColumns" &&
+      !section.blocks?.some((block) => block._type && !block.hidden)
+    ) return null;
     if (section._type === "roomFeedBlock" && !section.rooms?.length) return null;
     if (section._type === "offerFeedBlock" && !section.offers?.length) return null;
     if (section._type === "artistFeedBlock" && !section.artists?.length) return null;
@@ -91,32 +95,9 @@ export function PageSections({
     );
   }
 
-  // Preserve the original section indices for Studio while sharing columns between adjacent menus.
-  const blocks = [];
-  for (let index = 0; index < sections.length; index++) {
-    const section = sections[index];
-    if (section._type !== "menuSection" || nested) {
-      blocks.push(renderSection(section, index));
-      continue;
-    }
-
-    const menus = [renderSection(section, index)];
-    while (sections[index + 1]?._type === "menuSection") {
-      index++;
-      menus.push(renderSection(sections[index], index));
-    }
-    if (menus.some(Boolean)) {
-      blocks.push(
-        <section className="page-section menu-sections" key={section._key || index}>
-          {menus}
-        </section>,
-      );
-    }
-  }
-
   return (
     <div className={`page-sections${nested ? " page-sections--nested" : ""}`}>
-      {blocks}
+      {sections.map(renderSection)}
     </div>
   );
 }

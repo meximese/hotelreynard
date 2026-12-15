@@ -60,6 +60,7 @@ const thumbnails: Record<string, string> = {
   richTextBlock: 'prose',
   faqBlock: 'accordion-list',
   layoutRow: 'card-list',
+  flowColumns: 'blog-index',
   reference: 'callout',
 }
 
@@ -103,6 +104,11 @@ export const sectionInsertMenu = {
         'inquiryBlock',
       ],
     },
-    {name: 'layout', title: 'Layout & reuse', of: ['layoutRow', 'reference']},
+    {name: 'layout', title: 'Layout & reuse', of: ['layoutRow', 'flowColumns', 'reference']},
   ],
+}
+
+export const columnContent = {
+  of: [...columnSectionMembers, reusableSectionMember],
+  options: {insertMenu: {filter: true, views: sectionInsertMenu.views}},
 }

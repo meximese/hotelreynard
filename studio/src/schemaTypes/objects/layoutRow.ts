@@ -1,11 +1,12 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 import {DashboardIcon} from '@sanity/icons/Dashboard'
-import {gridSpacingOptions, rowLayouts, spacingValues} from '../../../../shared/content-layout'
+import {rowLayouts} from '../../../../shared/content-layout'
 import {VisualOptionsInput} from '../../components/VisualOptionsInput'
 import {ColumnsInput} from '../../components/ColumnsInput'
 import {sectionFields} from './shared/sectionFields'
-import {columnSectionMembers, reusableSectionMember, sectionInsertMenu} from './shared/sectionMembers'
+import {columnContent} from './shared/sectionMembers'
+import {columnGapField} from './shared/layoutFields'
 import {sectionGroups} from './shared/sectionGroups'
 
 export default defineType({
@@ -67,8 +68,7 @@ export default defineType({
               title: 'Content',
               description: 'Add blocks that fill this column. Media + Text, grids, feeds, and galleries belong outside layout rows.',
               type: 'array',
-              of: [...columnSectionMembers, reusableSectionMember],
-              options: {insertMenu: {filter: true, views: sectionInsertMenu.views}},
+              ...columnContent,
             }),
           ],
           preview: {
@@ -81,23 +81,7 @@ export default defineType({
         }),
       ],
     }),
-    defineField({
-      name: 'gap',
-      title: 'Column gap',
-      description: 'Space between columns, using the same quarter grid-guide steps as section spacing.',
-      type: 'string',
-      group: 'layout',
-      initialValue: 'grid025',
-      options: {
-        list: gridSpacingOptions.map(({value}, index) => ({title: String(index), value})),
-      },
-      validation: (Rule) =>
-        Rule.custom((value) =>
-          !value || Object.hasOwn(spacingValues, value)
-            ? true
-            : 'Choose a spacing preset.',
-        ),
-    }),
+    columnGapField,
     defineField({
       name: 'reverseOnMobile',
       title: 'Reverse columns on mobile',

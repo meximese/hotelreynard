@@ -9,6 +9,9 @@ export const rowLayouts = [
   { title: "Four columns", value: "quarters", columns: [1, 1, 1, 1] },
 ] as const;
 
+export const flowColumnCounts = [2, 3, 4] as const;
+export type FlowColumnCount = (typeof flowColumnCounts)[number];
+
 export const sectionWidths = [
   { title: "Full bleed", value: "bleed" },
   { title: "Full width", value: "full" },

@@ -2,6 +2,7 @@ import redirect from './documents/redirect'
 import sectionArtwork from './objects/sectionArtwork'
 import sectionArtworkPlacement from './objects/sectionArtworkPlacement'
 import layoutRow from './objects/layoutRow'
+import flowColumns from './objects/flowColumns'
 import sectionSpacing from './objects/sectionSpacing'
 import reusableSection from './documents/reusableSection'
 import event from './documents/event'
@@ -65,6 +66,7 @@ export const schemaTypes = [
   sectionArtwork,
   sectionArtworkPlacement,
   layoutRow,
+  flowColumns,
   sectionSpacing,
   reusableSection,
   redirect,

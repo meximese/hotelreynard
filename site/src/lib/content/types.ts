@@ -1,4 +1,5 @@
 import type {
+  FlowColumnCount,
   RowLayout,
   SectionSpacing,
   SectionSpacingToken,
@@ -139,6 +140,8 @@ export interface PageSection {
   contentWidth?: SectionWidth | "default";
   spacing?: SectionSpacing;
   columns?: LayoutColumn[];
+  columnCount?: FlowColumnCount;
+  blocks?: PageSection[];
   gap?: SectionSpacingToken;
   reverseOnMobile?: boolean;
   _sourceId?: string;

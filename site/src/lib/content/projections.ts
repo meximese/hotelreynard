@@ -129,15 +129,20 @@ const sectionContentProjection = groq`    ...,
     }
 `;
 
+const columnBlocksProjection = groq`[]{${sectionSourceProjection}}[]{${sectionContentProjection}}`;
+
 export const pageSectionsProjection = groq`
   "sections": sections[]{${sectionSourceProjection}}[]{
     ${sectionContentProjection},
+    _type == "flowColumns" => {
+      "blocks": blocks${columnBlocksProjection}
+    },
     _type == "layoutRow" => {
       columns[]{
         _key,
         _type,
         verticalAlign,
-        "content": content[]{${sectionSourceProjection}}[]{${sectionContentProjection}}
+        "content": content${columnBlocksProjection}
       }
     }
   }

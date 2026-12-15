@@ -1,8 +1,30 @@
 import {defineField, type ConditionalPropertyCallbackContext} from 'sanity'
+import {gridSpacingOptions, spacingValues} from '../../../../../shared/content-layout'
 
 export function isInLayoutColumn({path}: Pick<ConditionalPropertyCallbackContext, 'path'>) {
-  return path.some((segment, index) => segment === 'columns' && path[index + 2] === 'content')
+  return path.some(
+    (segment, index) =>
+      segment === 'blocks' || (segment === 'columns' && path[index + 2] === 'content'),
+  )
 }
+
+export const columnGapField = defineField({
+  name: 'gap',
+  title: 'Column gap',
+  description: 'Space between columns, using the same quarter grid-guide steps as section spacing.',
+  type: 'string',
+  group: 'layout',
+  initialValue: 'grid025',
+  options: {
+    list: gridSpacingOptions.map(({value}, index) => ({title: String(index), value})),
+  },
+  validation: (Rule) =>
+    Rule.custom((value) =>
+      !value || Object.hasOwn(spacingValues, value)
+        ? true
+        : 'Choose a spacing preset.',
+    ),
+})
 
 export const blockAlignField = defineField({
   name: 'blockAlign',

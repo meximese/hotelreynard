@@ -283,7 +283,8 @@ test("menu previews render while draft sections and items are unset", () => {
     assert.match(markup, /<h2>New section<\/h2>/);
     assert.match(markup, /<h3>Pasta<\/h3>/);
     assert.match(markup, /\$24/);
-    assert.equal(markup.match(/class="page-section menu-sections"/g)?.length, 1);
+    assert.equal(markup.match(/class="menu-section"/g)?.length, 2);
+    assert.doesNotMatch(markup, /menu-sections|flow-columns/);
   }
 });
 
@@ -321,7 +322,62 @@ test("menu sections and regular page content render in editorial order with all 
   assert.match(html, /Dinner.*Served from five.*Welcome to the table.*Mains.*Made in house.*Pasta.*\$24/);
   assert.match(html, /\$24.*Ask about allergens.*Drinks.*Pinot noir.*\$12\.50 \/ glass.*\$50 \/ bottle.*See you soon/);
   assert.equal(html.match(/Mains/g)?.length, 1);
-  assert.equal(html.match(/class="page-section menu-sections"/g)?.length, 2);
+  assert.doesNotMatch(html, /menu-sections|flow-columns/);
+});
+
+test("flow columns preserve a single ordered list of menu, media and reusable blocks", async () => {
+  const quote = { _type: "quoteBlock", _key: "copy", quote: "From the garden" };
+  const clip = { _id: "file-test-mp4", url: "https://cdn.sanity.io/files/test/production/test.mp4" };
+  const dataset = [
+    clip,
+    { _id: "reuse", _type: "reusableSection", sections: [quote] },
+    {
+      _id: "dinner",
+      sections: [{
+        _type: "flowColumns",
+        _key: "flow",
+        columnCount: 3,
+        gap: "grid05",
+        contentWidth: "narrow",
+        blocks: [
+          { _type: "menuSection", title: "Mains", items: [{ name: "Ravioli", price: { amount: 24 } }] },
+          { _type: "reference", _key: "link", _ref: "reuse" },
+          { _type: "imageBlock", media: { video: { asset: { _ref: clip._id } } } },
+          { _type: "quoteBlock", hidden: true, quote: "Invisible" },
+          { _type: "menuSection", title: "Dessert", items: [{ name: "Apple pie" }] },
+        ],
+      }],
+    },
+  ];
+  const query = parse(`*[_id == "dinner"][0]{${pageSectionsProjection}}`);
+  const { sections } = await (await evaluate(query, { dataset })).get();
+  assert.equal(sections[0].blocks[1]._sourceId, "reuse");
+  assert.equal(sections[0].blocks[1]._sourceKey, "copy");
+  assert.equal(sections[0].blocks[2].media.videoUrl, clip.url);
+  const html = renderToStaticMarkup(createElement(PageSections, { sections }));
+  assert.match(html, /data-content-width="narrow"/);
+  assert.match(html, /class="flow-columns"/);
+  assert.match(html, /--flow-column-count:3/);
+  assert.match(html, /--layout-gap:var\(--section-spacing-step-2\)/);
+  assert.match(html, /Mains.*Ravioli.*\$24.*From the garden.*<video .*Dessert.*Apple pie/);
+  assert.doesNotMatch(html, /Invisible|layout-column|menu-sections/);
+});
+
+test("manual rows and flow columns share gap settings and keep distinct layouts", () => {
+  const block = { _type: "menuSection", title: "Specials" };
+  const html = renderToStaticMarkup(createElement(PageSections, {
+    sections: [
+      { _type: "flowColumns", gap: "grid0", blocks: [block] },
+      { _type: "layoutRow", layout: "33-66", gap: "grid0", reverseOnMobile: true,
+        columns: [{ _key: "left", content: [block] }, { _key: "right", content: [block] }] },
+      { _type: "flowColumns", blocks: [{ ...block, hidden: true }] },
+    ],
+  }));
+  assert.equal(html.match(/class="flow-columns"/g)?.length, 1);
+  assert.match(html, /--flow-column-count:2/);
+  assert.equal(html.match(/--layout-gap:var\(--section-spacing-step-0\)/g)?.length, 2);
+  assert.match(html, /class="layout-row" data-reverse-mobile="true" data-layout="33-66"/);
+  assert.equal(html.match(/class="layout-column"/g)?.length, 2);
 });
 
 test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
@@ -853,7 +909,7 @@ test("JSON-LD uses authoritative fields, omits absent businesses, and escapes sc
   );
 });
 
-test("hidden rows suppress their nested feeds and visible columns retain their feed limits", () => {
+test("both column layouts skip hidden feeds and preserve visible feed limits", () => {
   const sections = visibleSections([
     {
       _type: "layoutRow",
@@ -874,12 +930,20 @@ test("hidden rows suppress their nested feeds and visible columns retain their f
         },
       ],
     },
+    { _type: "flowColumns", hidden: true, blocks: [{ _type: "eventFeedBlock", limit: 12 }] },
+    {
+      _type: "flowColumns",
+      blocks: [
+        { _type: "eventFeedBlock", limit: 7 },
+        { _type: "eventFeedBlock", hidden: true, limit: 10 },
+      ],
+    },
   ]);
   assert.deepEqual(
     sections
       .filter(({ _type }) => _type === "eventFeedBlock")
       .map(({ limit }) => limit),
-    [5],
+    [5, 7],
   );
 });
 
