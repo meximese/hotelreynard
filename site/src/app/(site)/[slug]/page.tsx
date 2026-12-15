@@ -8,7 +8,7 @@ import {
   getUpcomingEventsForSections,
 } from "@/lib/content/loaders";
 import { metadataForPage } from "@/lib/seo/metadata";
-import { reservedRootSlugs } from "../../../../shared/content-routes";
+import { reservedRootSlugs } from "../../../../../shared/content-routes";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -18,7 +18,7 @@ export const selectedHomePageFilter = `_type == "homePage" && _id == coalesce(
 
 export const reservedRootSlugs: readonly string[] = [
   ...siteSections.map((section) => section.id),
-  "api", "artwork", "menus", "_next", "admin", "sitemap.xml", "robots.txt",
+  "api", "artwork", "menus", "_next", "admin", "studio", "sitemap.xml", "robots.txt",
 ];
 
 export function getSection(section: SiteSection) {

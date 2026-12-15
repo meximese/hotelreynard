@@ -17,11 +17,14 @@ test('manual and automatic columns are separate top-level layouts with shared co
     assert.ok(field)
     assert.deepEqual(flowColumns.fields.find(({name}) => name === key), field)
   }
-  assert.equal(flowColumns.fields.find(({name}) => name === 'columns'), undefined)
-  assert.equal(flowColumns.fields.find(({name}) => name === 'columnCount')?.initialValue, 2)
+  const field = (key: string) => flowColumns.fields.find(({name}) => name === key)
+  assert.equal(field('columns'), undefined)
+  const count = field('columnCount')
+  assert.ok(count && 'initialValue' in count)
+  assert.equal(count.initialValue, 2)
   const blocks = flowColumns.fields.find(({name}) => name === 'blocks')
   assert.ok(blocks && 'of' in blocks && blocks.of)
-  const types = blocks.of.map(({type}) => type)
+  const types: string[] = blocks.of.map(({type}) => type)
   for (const type of ['menuSection', 'richTextBlock', 'imageBlock', 'reference']) {
     assert.ok(types.includes(type))
   }

@@ -12,7 +12,7 @@ export function validRedirectSource(value: string) {
   return (
     typeof value === "string" &&
     /^\/(?!\/)[^\s?#\\]*$/.test(value) &&
-    !/^\/(?:api|_next|admin)(?:\/|$)/.test(value) &&
+    !/^\/(?:api|_next|admin|studio)(?:\/|$)/.test(value) &&
     !/\.[a-z0-9]+$/i.test(value)
   );
 }

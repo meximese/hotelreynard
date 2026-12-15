@@ -12,6 +12,10 @@ function readEnv(name: string) {
 export const visualEditingEnabled =
   process.env.NEXT_PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
 
+export const studioEmbedded =
+  process.env.NEXT_PUBLIC_SANITY_STUDIO_EMBEDDED === "true";
+export const studioPath = "/studio";
+
 export function readRequiredSanityEnv(name: string) {
   const value = readEnv(name);
 
@@ -50,6 +54,8 @@ export function readRequiredSanityUrlEnv(name: string) {
   return parsed.toString().replace(/\/$/, "");
 }
 
-export const studioUrl = visualEditingEnabled
-  ? readRequiredSanityUrlEnv("NEXT_PUBLIC_SANITY_STUDIO_URL")
-  : null;
+export const studioUrl = studioEmbedded
+  ? studioPath
+  : visualEditingEnabled
+    ? readRequiredSanityUrlEnv("NEXT_PUBLIC_SANITY_STUDIO_URL")
+    : null;

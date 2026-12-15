@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import event from '../src/schemaTypes/documents/event'
 
 test('events separate metadata, page content and SEO into three tabs', () => {
-  const tabs = event.groups?.filter(({hidden}) => !hidden)
+  const tabs = event.groups?.filter((tab) => !('hidden' in tab && tab.hidden))
   assert.deepEqual(tabs?.map(({title}) => title), ['Details', 'Content', 'SEO'])
   assert.equal(tabs?.find((tab) => tab.default)?.name, 'details')
 
@@ -24,7 +24,8 @@ test('events separate metadata, page content and SEO into three tabs', () => {
   assert.deepEqual(fieldsIn('seo'), ['seo'])
 
   const field = (key: string) => event.fields.find(({name}) => name === key)
-  assert.ok(field('title')?.validation)
+  const title = field('title')
+  assert.ok(title && 'validation' in title && title.validation)
   assert.equal(field('summary')?.title, 'Short description')
   assert.equal(field('sections')?.type, 'pageSection')
   assert.equal(field('body'), undefined)

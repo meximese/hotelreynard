@@ -12,7 +12,7 @@ The primary frontend in this repo is the Next.js app in [site](/Users/vinh/dev/r
 
 ## Getting Started
 
-Install dependencies from the repo root:
+Use Node.js 22.21 or later for Sanity 7. Install dependencies from the repo root:
 
 ```bash
 npm install
@@ -40,14 +40,21 @@ That starts:
 ## Environment Templates
 
 - [site/.env.example](/Users/vinh/dev/reynard/hotelreynard/site/.env.example) defines frontend Sanity env vars.
-- [studio/.env.example](/Users/vinh/dev/reynard/hotelreynard/studio/.env.example) defines Studio Presentation env vars.
+- [studio/env.example](studio/env.example) defines standalone Studio and Presentation settings.
 
-The important split is:
+### Embedded Studio
 
-- `NEXT_PUBLIC_SANITY_STUDIO_URL` = the Studio origin
-- `SANITY_STUDIO_SITE_PREVIEW_URL` = the site origin that Presentation opens
+Set `NEXT_PUBLIC_SANITY_STUDIO_EMBEDDED=true` in the site's environment before building
+to serve Studio at `/studio`. It uses the site's Sanity project and dataset. Presentation
+opens the current site origin, and visual editing links point to `/studio`.
+Allow the exact site origin (for example, `http://localhost:3000` or the stable staging
+URL) with credentials in Sanity's CORS settings. Omit the `/studio` path.
 
-Both URL env vars are normalized to remove a trailing slash. Missing or invalid values now fail loudly at startup instead of falling back to localhost.
+With the flag unset or `false`, `/studio` returns 404 and visual editing uses
+`NEXT_PUBLIC_SANITY_STUDIO_URL`. The standalone Studio runs in either mode and
+opens `SANITY_STUDIO_SITE_PREVIEW_URL` in Presentation. Both Studios share
+[the same configuration](studio/src/config.ts). Draft previews still require
+`NEXT_PUBLIC_SANITY_VISUAL_EDITING_ENABLED=true` and a server-only `SANITY_API_READ_TOKEN`.
 
 ## Useful Commands
 
@@ -114,7 +121,7 @@ to validate and replace the two development demo pages and any existing drafts.
 
 Sibling sections have a 48px top margin using `.page-sections > section + section`,
 including sections inside columns. Adjust `--section-stack-gap` in
-`site/src/app/editorial-layouts.css` to change that baseline. Slider padding is
+`site/src/app/(site)/editorial-layouts.css` to change that baseline. Slider padding is
 additional space inside each section and defaults to zero. Unset tablet/desktop
 padding inherits from smaller screens; explicit zero removes padding. Column gap
 is controlled on the row.
@@ -122,7 +129,7 @@ All four padding sliders are labeled 0–8, mapping to 0–2 grid-guide steps in
 A step is one guide column plus its gap, derived in CSS from the document width
 and the responsive 4/8/12-column guides.
 The slider positions map to `--section-spacing-step-0` through
-`--section-spacing-step-8` in `site/src/app/editorial-layouts.css`. Each can be
+`--section-spacing-step-8` in `site/src/app/(site)/editorial-layouts.css`. Each can be
 adjusted individually; `--section-spacing-unit` controls their shared increment.
 
 Reusable sections are ordinary Sanity documents containing one section. Insert a

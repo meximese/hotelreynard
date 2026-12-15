@@ -20,7 +20,7 @@ import {
 
 test('listing and overview editors separate details, content and SEO', () => {
   for (const schema of [artist, artworkPage, menu, restaurantPage, offer, offersPage, room, roomsPage]) {
-    const tabs = schema.groups?.filter(({hidden}) => !hidden)
+    const tabs = schema.groups?.filter((tab) => !('hidden' in tab && tab.hidden))
     assert.deepEqual(
       tabs?.map(({title}) => title),
       ['Details', 'Content', 'SEO'],
@@ -28,7 +28,8 @@ test('listing and overview editors separate details, content and SEO', () => {
     assert.equal(tabs?.find((tab) => tab.default)?.name, 'details')
     const field = (key: string) => schema.fields.find(({name}) => name === key)
     assert.equal(field('cmsName')?.group, 'details')
-    assert.equal(field('cmsName')?.validation, undefined)
+    const cmsName = field('cmsName')
+    assert.ok(cmsName && !('validation' in cmsName && cmsName.validation))
     assert.equal(field('title')?.group, 'details')
     assert.equal(field('seo')?.group, 'seo')
     assert.equal(field('sections')?.type, 'pageSection')
@@ -37,7 +38,8 @@ test('listing and overview editors separate details, content and SEO', () => {
       assert.deepEqual(content, ['hero', 'pageIntro', 'sections'])
     } else {
       assert.equal(field('slug')?.group, 'details')
-      assert.ok(field('title')?.validation)
+      const title = field('title')
+      assert.ok(title && 'validation' in title && title.validation)
       assert.deepEqual(content, ['summary', 'heroImage', 'sections'])
       assert.equal(field('body'), undefined)
     }
