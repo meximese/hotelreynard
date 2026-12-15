@@ -4,11 +4,11 @@ import { PortableText } from "@portabletext/react";
 import { evaluate, parse } from "groq-js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MenuRenderer } from "../src/components/menu-renderer";
-import { MenuLinks } from "../src/components/page-templates/menu-links";
 import { portableTextComponents } from "../src/components/portable-text";
+import { EventCard } from "../src/components/event-card";
+import { PageTemplate } from "../src/components/page-templates/page-template";
 import { RoomCard } from "../src/components/room-card";
-import type { Menu, Room } from "../src/lib/content/types";
+import type { Event, Menu, Room } from "../src/lib/content/types";
 import { ImageTextBlockSection } from "../src/components/sections/image-text-block-section";
 import { CrestHatched } from "../src/components/svg/crest-hatched";
 import { PageSections } from "../src/components/page-sections";
@@ -21,9 +21,12 @@ import {
   resolveArtworkPlacements,
 } from "../src/lib/content/section-artwork";
 import { resolveSectionWidth } from "../../shared/content-layout";
+import { documentPath, selectedHomePageFilter } from "../../shared/content-routes";
 import { galleryModeForImageField } from "../../studio/src/schemaTypes/objects/shared/galleryImageFields";
 import { resolveNavigationMenu, resolveSiteNavigation } from "../src/lib/content/navigation";
 import {
+  eventCardProjection,
+  upcomingEventsQuery,
   navigationProjection,
   pageSectionsProjection,
   pageHeroProjection,
@@ -44,6 +47,37 @@ import {
   eventStructuredData,
   serializeJsonLd,
 } from "../src/lib/seo/structured-data";
+
+test("only the chosen home page supplies the root route and its sitemap entry", async () => {
+  const original = { _id: "homePage", _type: "homePage", seo: { noIndex: true } };
+  const winter = {
+    _id: "winter",
+    _type: "homePage",
+    _updatedAt: "2026-12-01T00:00:00Z",
+  };
+  const choice = {
+    _id: "homeSettings",
+    _type: "homeSettings",
+    homePage: { _type: "reference", _ref: winter._id },
+  };
+  const query = parse(`*[${selectedHomePageFilter}]`);
+  const matches = async (dataset: unknown[]) => (await evaluate(query, { dataset })).get();
+
+  // Publishing a new option alone never switches the site.
+  assert.deepEqual(await matches([winter, original]), [original]);
+  assert.deepEqual(await matches([winter, { ...choice, _id: "drafts.homeSettings" }, original]), [original]);
+  assert.deepEqual(await matches([winter]), []);
+  assert.deepEqual(await matches([original, choice]), [original]);
+  assert.deepEqual(await matches([original, choice, { ...winter, _type: "page" }]), [original]);
+
+  const selected = await matches([original, choice, winter]);
+  assert.deepEqual(selected, [winter]);
+  assert.deepEqual(buildSitemap(selected, "https://hotel.example"), [
+    { url: "https://hotel.example/", lastModified: winter._updatedAt },
+  ]);
+  assert.equal(documentPath(original), "/");
+  assert.equal(documentPath(winter), "/");
+});
 
 test("site navigation shows only configured links, skips hidden links, and preserves order", async () => {
   const query = parse(`*[_id == "siteSettings"][0]{${navigationProjection}}`);
@@ -179,40 +213,39 @@ test("Portable Text renders referenced pages and legacy href annotations", async
   assert.match(markup, /<\/a>Unpublished page<\/p>/);
 });
 
-test("menu links skip unresolved references and drafts without a usable slug", () => {
+test("menu feeds omit unresolved or incomplete drafts, including the heading of an empty feed", () => {
   const menu: Menu = {
     _id: "menu-dinner",
     _type: "menu",
     title: "Dinner",
-    intro: "Seasonal dishes",
+    summary: "Seasonal dishes",
     slug: { _type: "slug", current: "dinner" },
   };
-  const incompleteMenus: (Menu | null)[] = [
+  const incompleteMenus = [
     null,
     { ...menu, slug: undefined },
     { ...menu, slug: null },
-    { ...menu, slug: { _type: "slug", current: "" } },
-    { ...menu, slug: { _type: "slug", current: "  " } },
+    { ...menu, slug: { _type: "slug" as const, current: "" } },
+    { ...menu, slug: { _type: "slug" as const, current: "  " } },
   ];
-
+  const renderFeed = (menus?: (Menu | null)[] | null) =>
+    renderToStaticMarkup(createElement(PageSections, {
+      sections: [{ _type: "menuFeedBlock", title: "Today's menus", menus }],
+    }));
   for (const menus of [undefined, null, [], incompleteMenus]) {
-    assert.equal(renderToStaticMarkup(createElement(MenuLinks, { menus })), "");
+    assert.doesNotMatch(renderFeed(menus), /<section/);
   }
 
-  const markup = renderToStaticMarkup(
-    createElement(MenuLinks, {
-      menus: [
-        ...incompleteMenus,
-        menu,
-        { ...menu, _id: "menu-lunch", title: "Lunch", slug: { _type: "slug", current: "lunch" } },
-      ],
-    }),
-  );
+  const markup = renderFeed([
+    ...incompleteMenus,
+    menu,
+    { ...menu, _id: "menu-lunch", title: "Lunch", slug: { _type: "slug", current: "lunch" } },
+  ]);
   assert.equal((markup.match(/<article/g) || []).length, 2);
-  assert.match(markup, /href="\/restaurant\/dinner"[^>]*>Dinner<\/a>/);
-  assert.match(markup, /href="\/restaurant\/lunch"[^>]*>Lunch<\/a>/);
+  assert.match(markup, /href="\/restaurant\/dinner"/);
+  assert.match(markup, /href="\/restaurant\/lunch"/);
   assert.match(markup, /Seasonal dishes/);
-  assert.ok(markup.indexOf(">Dinner</a>") < markup.indexOf(">Lunch</a>"));
+  assert.match(markup, /Dinner.*Lunch/);
 });
 
 test("menu previews render while draft sections and items are unset", () => {
@@ -223,22 +256,22 @@ test("menu previews render while draft sections and items are unset", () => {
     slug: { _type: "slug", current: "dinner" },
   };
 
-  for (const sections of [undefined, null, []]) {
+  for (const sections of [undefined, []]) {
     const markup = renderToStaticMarkup(
-      createElement(MenuRenderer, { menu: { ...menu, sections } }),
+      createElement(PageTemplate, { document: { ...menu, sections } }),
     );
-    assert.match(markup, /class="menu-sections"/);
-    assert.doesNotMatch(markup, /<section/);
+    assert.doesNotMatch(markup, /class="menu-items"/);
   }
 
   for (const items of [undefined, null, []]) {
     const markup = renderToStaticMarkup(
-      createElement(MenuRenderer, {
-        menu: {
+      createElement(PageTemplate, {
+        document: {
           ...menu,
           sections: [
-            { _key: "new", title: "New section", items },
+            { _type: "menuSection", _key: "new", title: "New section", items },
             {
+              _type: "menuSection",
               _key: "mains",
               title: "Mains",
               items: [{ name: "Pasta", price: { amount: 24 } }],
@@ -250,7 +283,101 @@ test("menu previews render while draft sections and items are unset", () => {
     assert.match(markup, /<h2>New section<\/h2>/);
     assert.match(markup, /<h3>Pasta<\/h3>/);
     assert.match(markup, /\$24/);
+    assert.equal(markup.match(/class="menu-section"/g)?.length, 2);
+    assert.doesNotMatch(markup, /menu-sections|flow-columns/);
   }
+});
+
+test("menu sections and regular page content render in editorial order with all prices", async () => {
+  const menu: Menu = {
+    _type: "menu",
+    _id: "dinner",
+    title: "Dinner",
+    slug: { _type: "slug", current: "dinner" },
+    summary: "Served from five",
+    sections: [
+      { _type: "quoteBlock", quote: "Welcome to the table" },
+      {
+        _type: "menuSection",
+        title: "Mains",
+        description: "Made in house",
+        items: [{ name: "Pasta", price: { amount: 24 } }],
+      },
+      { _type: "quoteBlock", quote: "Ask about allergens" },
+      {
+        _type: "menuSection",
+        title: "Drinks",
+        items: [{
+          name: "Pinot noir",
+          multiplePrices: true,
+          prices: [{ label: "glass", amount: 12.5 }, { label: "bottle", amount: 50 }],
+        }],
+      },
+      { _type: "quoteBlock", quote: "See you soon" },
+    ],
+  };
+  const query = parse(`*[_id == "dinner"][0]{..., ${pageSectionsProjection}}`);
+  const document = await (await evaluate(query, { dataset: [menu] })).get();
+  const html = renderToStaticMarkup(createElement(PageTemplate, { document }));
+  assert.match(html, /Dinner.*Served from five.*Welcome to the table.*Mains.*Made in house.*Pasta.*\$24/);
+  assert.match(html, /\$24.*Ask about allergens.*Drinks.*Pinot noir.*\$12\.50 \/ glass.*\$50 \/ bottle.*See you soon/);
+  assert.equal(html.match(/Mains/g)?.length, 1);
+  assert.doesNotMatch(html, /menu-sections|flow-columns/);
+});
+
+test("flow columns preserve a single ordered list of menu, media and reusable blocks", async () => {
+  const quote = { _type: "quoteBlock", _key: "copy", quote: "From the garden" };
+  const clip = { _id: "file-test-mp4", url: "https://cdn.sanity.io/files/test/production/test.mp4" };
+  const dataset = [
+    clip,
+    { _id: "reuse", _type: "reusableSection", sections: [quote] },
+    {
+      _id: "dinner",
+      sections: [{
+        _type: "flowColumns",
+        _key: "flow",
+        columnCount: 3,
+        gap: "grid05",
+        contentWidth: "narrow",
+        blocks: [
+          { _type: "menuSection", title: "Mains", items: [{ name: "Ravioli", price: { amount: 24 } }] },
+          { _type: "reference", _key: "link", _ref: "reuse" },
+          { _type: "imageBlock", media: { video: { asset: { _ref: clip._id } } } },
+          { _type: "quoteBlock", hidden: true, quote: "Invisible" },
+          { _type: "menuSection", title: "Dessert", items: [{ name: "Apple pie" }] },
+        ],
+      }],
+    },
+  ];
+  const query = parse(`*[_id == "dinner"][0]{${pageSectionsProjection}}`);
+  const { sections } = await (await evaluate(query, { dataset })).get();
+  assert.equal(sections[0].blocks[1]._sourceId, "reuse");
+  assert.equal(sections[0].blocks[1]._sourceKey, "copy");
+  assert.equal(sections[0].blocks[2].media.videoUrl, clip.url);
+  const html = renderToStaticMarkup(createElement(PageSections, { sections }));
+  assert.match(html, /data-content-width="narrow"/);
+  assert.match(html, /class="flow-columns"/);
+  assert.match(html, /--flow-column-count:3/);
+  assert.match(html, /--layout-gap:var\(--section-spacing-step-2\)/);
+  assert.match(html, /Mains.*Ravioli.*\$24.*From the garden.*<video .*Dessert.*Apple pie/);
+  assert.doesNotMatch(html, /Invisible|layout-column|menu-sections/);
+});
+
+test("manual rows and flow columns share gap settings and keep distinct layouts", () => {
+  const block = { _type: "menuSection", title: "Specials" };
+  const html = renderToStaticMarkup(createElement(PageSections, {
+    sections: [
+      { _type: "flowColumns", gap: "grid0", blocks: [block] },
+      { _type: "layoutRow", layout: "33-66", gap: "grid0", reverseOnMobile: true,
+        columns: [{ _key: "left", content: [block] }, { _key: "right", content: [block] }] },
+      { _type: "flowColumns", blocks: [{ ...block, hidden: true }] },
+    ],
+  }));
+  assert.equal(html.match(/class="flow-columns"/g)?.length, 1);
+  assert.match(html, /--flow-column-count:2/);
+  assert.equal(html.match(/--layout-gap:var\(--section-spacing-step-0\)/g)?.length, 2);
+  assert.match(html, /class="layout-row" data-reverse-mobile="true" data-layout="33-66"/);
+  assert.equal(html.match(/class="layout-column"/g)?.length, 2);
 });
 
 test("image dimensions follow the Sanity crop instead of the original asset ratio", () => {
@@ -326,6 +453,7 @@ test("section artwork resolves image assets in sections, columns, and reusable r
     artwork: [
       {
         _key: "badge",
+        cmsName: "Internal badge name",
         layer: "foreground",
         desktop: {
           image: {
@@ -353,6 +481,7 @@ test("section artwork resolves image assets in sections, columns, and reusable r
           _type: "layoutRow",
           columns: [
             {
+              cmsName: "Internal column name",
               content: [{ _type: "reference", _ref: "shared", _key: "nested" }],
             },
           ],
@@ -365,11 +494,13 @@ test("section artwork resolves image assets in sections, columns, and reusable r
       dataset,
     })
   ).get();
+  assert.equal(result.sections[2].columns[0].cmsName, undefined);
   for (const item of [
     result.sections[0],
     result.sections[1],
     result.sections[2].columns[0].content[0],
   ]) {
+    assert.equal(item.artwork[0].cmsName, undefined);
     assert.equal(
       item.artwork[0].desktop.image.asset.metadata.dimensions.width,
       200,
@@ -583,6 +714,7 @@ test("GROQ resolves reusable sections and links at both page and column levels",
     {
       _id: "dining",
       _type: "page",
+      cmsName: "Internal dining name",
       title: "Dining",
       slug: { current: "dining" },
     },
@@ -607,6 +739,8 @@ test("GROQ resolves reusable sections and links at both page and column levels",
   assert.equal(result.sections[0]._key, "ref");
   assert.equal(result.sections[0]._sourceId, "shared");
   assert.equal(result.sections[0]._sourceKey, "shared-content");
+  assert.equal(result.sections[0].callsToAction[0].reference.title, "Dining");
+  assert.equal(result.sections[0].callsToAction[0].reference.cmsName, undefined);
   assert.equal(
     result.sections[0].callsToAction[0].reference.slug.current,
     "dining",
@@ -775,7 +909,7 @@ test("JSON-LD uses authoritative fields, omits absent businesses, and escapes sc
   );
 });
 
-test("hidden rows suppress their nested feeds and visible columns retain their feed limits", () => {
+test("both column layouts skip hidden feeds and preserve visible feed limits", () => {
   const sections = visibleSections([
     {
       _type: "layoutRow",
@@ -796,11 +930,350 @@ test("hidden rows suppress their nested feeds and visible columns retain their f
         },
       ],
     },
+    { _type: "flowColumns", hidden: true, blocks: [{ _type: "eventFeedBlock", limit: 12 }] },
+    {
+      _type: "flowColumns",
+      blocks: [
+        { _type: "eventFeedBlock", limit: 7 },
+        { _type: "eventFeedBlock", hidden: true, limit: 10 },
+      ],
+    },
   ]);
   assert.deepEqual(
     sections
       .filter(({ _type }) => _type === "eventFeedBlock")
       .map(({ limit }) => limit),
-    [5],
+    [5, 7],
   );
+});
+
+test("event cards and details share the public title, type, image and Pacific date", async () => {
+  const event: Event = {
+    _id: "supper",
+    _type: "event",
+    slug: { _type: "slug", current: "supper" },
+    title: "Courtyard Supper",
+    eventType: "dinner",
+    startDateTime: "2027-08-07T01:00:00Z",
+    endDateTime: "2027-08-07T04:00:00Z",
+    heroImage: { _type: "image", alt: "Courtyard table" },
+    venueType: "outdoorSpace",
+    summary: "Dinner under the trees.",
+    sections: [
+      { _type: "quoteBlock", quote: "A seasonal menu" },
+      { _type: "quoteBlock", quote: "Hidden details", hidden: true },
+      { _type: "eventFeedBlock", limit: 1 },
+    ],
+  };
+  const card = await (
+    await evaluate(parse(`*[0]{_id, _type, title, slug, ${eventCardProjection}}`), {
+      dataset: [event],
+    })
+  ).get();
+  assert.deepEqual(card.heroImage, event.heroImage);
+  assert.equal(card.summary, undefined);
+  assert.equal(card.sections, undefined);
+  const listing = renderToStaticMarkup(createElement(EventCard, { event }));
+  const detail = renderToStaticMarkup(
+    createElement(PageTemplate, {
+      document: event,
+      upcomingEvents: [{ ...card, _id: "music", title: "Evening Jazz" }],
+    }),
+  );
+  for (const html of [listing, detail]) {
+    assert.match(html, /Courtyard Supper/);
+    assert.match(html, /Dinner/);
+    assert.match(html, /August 6, 2027/);
+    assert.doesNotMatch(html, /outdoorSpace|Hidden details/);
+  }
+  assert.match(listing, /href="\/events\/supper"/);
+  assert.doesNotMatch(listing, /Dinner under the trees|A seasonal menu|6:00/);
+  assert.match(detail, /6:00.*9:00/);
+  assert.match(detail, /Dinner under the trees.*A seasonal menu.*Evening Jazz/);
+});
+
+test("event feeds filter by document type and time before applying the limit", async () => {
+  const timestamp = new Date("2027-02-10T18:00:00Z");
+  const event = {
+    _type: "event",
+    title: "Music Night",
+    eventType: "music",
+    startDateTime: "2027-02-10T19:00:00Z",
+    slug: { current: "music-night" },
+  };
+  const dataset = [
+    {
+      ...event,
+      _id: "ordinary",
+      _type: "page",
+      section: "events",
+      status: "scheduled",
+    },
+    { ...event, _id: "overview", _type: "eventsPage" },
+    {
+      ...event,
+      _id: "past",
+      startDateTime: "2026-08-06T18:00:00-07:00",
+      status: "scheduled",
+    },
+    {
+      ...event,
+      _id: "ended",
+      startDateTime: "2027-02-10T17:00:00Z",
+      endDateTime: timestamp.toISOString(),
+    },
+    {
+      ...event,
+      _id: "ongoing",
+      startDateTime: "2027-02-10T17:00:00Z",
+      endDateTime: "2027-02-10T18:30:00Z",
+    },
+    { ...event, _id: "cancelled", status: "cancelled" },
+    { ...event, _id: "incomplete", slug: null },
+    {
+      ...event,
+      _id: "undated",
+      startDateTime: null,
+      endDateTime: "2027-02-10T19:00:00Z",
+    },
+    { ...event, _id: "later", startDateTime: "2027-02-10T12:00:00-08:00" },
+    { ...event, _id: "sold-out", status: "soldOut" },
+    { ...event, _id: "no-status", startDateTime: "2027-02-10T18:45:00Z" },
+  ];
+  const fetchEvents = async (limit: number) => {
+    const params = { limit };
+    const query = parse(upcomingEventsQuery, { params });
+    return (
+      await evaluate(query, { dataset, params, timestamp })
+    ).get() as Promise<Event[]>;
+  };
+  const all = await fetchEvents(20);
+  assert.deepEqual(
+    all.map(({ _id }) => _id),
+    ["ongoing", "no-status", "sold-out", "later"],
+  );
+  assert.deepEqual(await fetchEvents(2), all.slice(0, 2));
+  assert.match(
+    renderToStaticMarkup(createElement(EventCard, { event: all[2] })),
+    /Sold out/,
+  );
+  const mixed = renderToStaticMarkup(
+    createElement(PageSections, {
+      sections: [{ _type: "eventFeedBlock", limit: 1 }],
+      upcomingEvents: [
+        {
+          ...all[0],
+          _type: "page",
+          title: "Ordinary page",
+        } as unknown as Event,
+        ...all,
+      ],
+    }),
+  );
+  assert.match(mixed, /Music Night/);
+  assert.doesNotMatch(mixed, /Ordinary page/);
+  const empty = renderToStaticMarkup(
+    createElement(PageSections, {
+      sections: [{ _type: "eventFeedBlock", title: "What's on" }],
+      upcomingEvents: [],
+    }),
+  );
+  assert.doesNotMatch(empty, /<section/);
+});
+
+test("room, offer, artist and menu feeds preserve selections and exclude ordinary pages", async () => {
+  for (const type of ["room", "offer", "artist", "menu"]) {
+    const field = `${type}s`;
+    const parent = type === "menu" ? "restaurant" : field;
+    const listing = {
+      _type: type,
+      title: "First choice",
+      cmsName: "Staff name",
+      slug: { current: "first" },
+      summary: "Card introduction",
+      heroImage: { _type: "sectionImage", alt: "Card photo" },
+    };
+    const invalid = ["page", "wrong", "missing", "incomplete"];
+    if (type === "room") invalid.push("hidden");
+    const feed = (ids: string[]) => ({
+      _type: `${type}FeedBlock`,
+      title: "Listings",
+      [field]: ids.map((_ref) => ({ _type: "reference", _ref })),
+    });
+    const dataset = [
+      { ...listing, _id: "page", _type: "page", section: parent },
+      { ...listing, _id: "wrong", _type: "event" },
+      { ...listing, _id: "incomplete", slug: null },
+      { ...listing, _id: "hidden", status: "hidden" },
+      {
+        ...listing,
+        _id: "second",
+        title: "Second choice",
+        slug: { current: "second" },
+        isPublicPageEnabled: false,
+      },
+      { ...listing, _id: "first" },
+      {
+        _id: "reusable",
+        _type: "reusableSection",
+        sections: [feed(["first"])],
+      },
+      {
+        _id: "overview",
+        sections: [
+          feed([...invalid, "second", "first"]),
+          feed(invalid),
+          { _type: "reference", _ref: "reusable", _key: "reuse" },
+        ],
+      },
+    ];
+    const result = await (
+      await evaluate(
+        parse(`*[_id == "overview"][0]{${pageSectionsProjection}}`),
+        { dataset },
+      )
+    ).get();
+    const [ordered, empty, reused] = result.sections;
+    assert.deepEqual(
+      ordered[field].map(({ _id }) => _id),
+      ["second", "first"],
+    );
+    assert.equal(ordered[field][0].cmsName, undefined);
+    assert.equal(ordered[field][0].heroImage.alt, "Card photo");
+    assert.equal(reused[field][0]._id, "first");
+    const html = renderToStaticMarkup(
+      createElement(PageSections, { sections: [ordered] }),
+    );
+    assert.match(html, /Second choice.*First choice/);
+    assert.match(html, /Card introduction/);
+    assert.ok(html.includes(`href="/${parent}/first"`));
+    assert.equal(html.includes(`href="/${parent}/second"`), type !== "room");
+    assert.doesNotMatch(
+      renderToStaticMarkup(createElement(PageSections, { sections: [empty] })),
+      /Listings/,
+    );
+  }
+});
+
+test("room, offer, artist and menu pages render the introduction and ordered sections", () => {
+  for (const type of ["room", "offer", "artist", "menu"] as const) {
+    const html = renderToStaticMarkup(
+      createElement(PageTemplate, {
+        document: {
+          _type: type,
+          _id: type,
+          slug: { _type: "slug", current: "sample" },
+          title: "Sample title",
+          summary: "Short introduction",
+          sections: [
+            { _type: "quoteBlock", quote: "First section" },
+            { _type: "quoteBlock", quote: "Private section", hidden: true },
+            { _type: "eventFeedBlock" },
+          ],
+        },
+        upcomingEvents: [
+          {
+            _type: "event",
+            _id: "music",
+            title: "Music Night",
+            slug: { _type: "slug", current: "music-night" },
+          },
+        ],
+      }),
+    );
+    assert.match(
+      html,
+      /Sample title.*Short introduction.*First section.*Music Night/,
+    );
+    assert.doesNotMatch(html, /Private section/);
+  }
+});
+
+test("media resolves Sanity files in heroes, mixed galleries, split sections and reusable columns", async () => {
+  const url = "https://cdn.sanity.io/files/example/production/clip.mp4";
+  const file = { _type: "sanity.fileAsset", _id: "file-clip-mp4", url };
+  const media = {
+    video: { asset: { _type: "reference", _ref: file._id } },
+    alt: "Fountain in the courtyard",
+    caption: "At dusk",
+    credit: "Hotel Reynard",
+  };
+  const image = {
+    asset: { _ref: "image-abc-1200x800-jpg", _type: "reference" },
+    crop: { top: 0.25, bottom: 0, left: 0, right: 0 },
+    hotspot: { x: 0.4, y: 0.6 },
+  };
+  const reusable = {
+    _id: "feature",
+    _type: "reusableSection",
+    sections: [{ _key: "clip", _type: "imageBlock", media }],
+  };
+  const page = {
+    _id: "page",
+    _type: "page",
+    title: "Courtyard",
+    hero: { media },
+    sections: [
+      { _type: "imageTextBlock", title: "An evening outside", media },
+      {
+        _type: "galleryBlock",
+        images: [
+          { _key: "still", image, alt: "The garden" },
+          { _key: "film", ...media, image, fullWidth: true },
+        ],
+      },
+      {
+        _type: "layoutRow",
+        columns: [{ content: [{ _type: "reference", _ref: reusable._id }] }],
+      },
+    ],
+  };
+  const query = parse(`*[_id == "page"][0]{..., ${pageHeroProjection}, ${pageSectionsProjection}}`);
+  const result = await (await evaluate(query, { dataset: [file, page, reusable] })).get();
+  const [split, gallery, row] = result.sections;
+  assert.equal(result.hero.media.videoUrl, url);
+  assert.equal(split.media.videoUrl, url);
+  assert.equal(row.columns[0].content[0].media.videoUrl, url);
+  const [still, film] = gallery.images;
+  assert.equal(still.videoUrl, null);
+  assert.equal(still.alt, "The garden");
+  assert.deepEqual(still.crop, image.crop);
+  assert.equal(film.videoUrl, url);
+  assert.deepEqual(film.asset, image.asset);
+  assert.deepEqual(film.hotspot, image.hotspot);
+  assert.equal(film.fullWidth, true);
+  assert.equal(film._key, "film");
+
+  const html = renderToStaticMarkup(createElement(PageTemplate, {
+    document: { ...result, sections: [split, row] },
+  }));
+  assert.equal(html.match(/<video /g)?.length, 3);
+  assert.match(html, /aria-label="Fountain in the courtyard"/);
+  assert.match(html, /src="https:\/\/cdn.sanity.io\/files\/example\/production\/clip.mp4"/);
+  assert.match(html, /controls=""/);
+  assert.match(html, /playsInline=""/i);
+  assert.doesNotMatch(html, / muted=""| loop=""/);
+  assert.match(html, /At dusk/);
+  assert.match(html, /Hotel Reynard/);
+});
+
+test("every gallery layout shows video-only items and provides playback without full controls", () => {
+  const clip = {
+    _key: "clip",
+    videoUrl: "https://cdn.sanity.io/files/example/production/clip.mp4",
+    autoplay: true,
+    loop: true,
+    muted: false,
+    controls: false,
+  };
+  for (const displayMode of ["grid", "repeater", "stickyScroll", "vertical", "custom"] as const) {
+    const html = renderToStaticMarkup(createElement(PageSections, {
+      sections: [{ _type: "galleryBlock", displayMode, images: [{}, clip] }],
+    }));
+    assert.equal(html.match(/<figure /g)?.length, 1, displayMode);
+    assert.match(html, /<video .*muted=""/, displayMode);
+    assert.match(html, / loop=""/);
+    assert.doesNotMatch(html, / controls=""/);
+    assert.match(html, /aria-label="Play video"/);
+  }
 });

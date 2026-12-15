@@ -1,3 +1,4 @@
+import {requireMedia} from './sectionMedia'
 import {VisualOptionsInput} from '../../components/VisualOptionsInput'
 import {sectionFields} from './shared/sectionFields'
 import {defineField, defineType} from 'sanity'
@@ -6,8 +7,8 @@ import {blockAlignField, isInLayoutColumn} from './shared/layoutFields'
 
 export default defineType({
   name: 'imageBlock',
-  title: 'Image block',
-  description: 'A simple image section with optional supporting copy.',
+  title: 'Media block',
+  description: 'An image or video section with optional supporting copy.',
   type: 'object',
   groups: sectionGroupsWithMedia,
   fields: [
@@ -16,9 +17,9 @@ export default defineType({
     defineField({
       name: 'imageWidth',
       components: {input: VisualOptionsInput},
-      title: 'Image size within section',
+      title: 'Media size within section',
       description:
-        'Choose the image size within a standalone section. Images inside layout columns always fill the column.',
+        'Choose the media width. Media inside a layout column fills that column.',
       type: 'string',
       initialValue: 'full',
       hidden: isInLayoutColumn,
@@ -49,7 +50,7 @@ export default defineType({
     defineField({
       name: 'body',
       title: 'Body',
-      description: 'Optional supporting copy shown with the image.',
+      description: 'Optional supporting copy shown with the image or video.',
       type: 'sectionBody',
       group: 'content',
     }),
@@ -61,10 +62,9 @@ export default defineType({
     }),
     defineField({
       name: 'media',
-      title: 'Image',
-      description: 'The image shown in this section.',
-      type: 'sectionImage',
-      validation: (Rule) => Rule.required(),
+      title: 'Media',
+      type: 'sectionMedia',
+      validation: (Rule) => Rule.required().custom(requireMedia),
       group: 'media',
     }),
   ],
@@ -73,12 +73,12 @@ export default defineType({
       title: 'title',
       eyebrow: 'eyebrow',
       body: 'body',
-      media: 'media',
+      media: 'media.image',
     },
     prepare({body, eyebrow, media, title}) {
       return {
-        title: title || eyebrow || 'Image block',
-        subtitle: body ? 'Image + supporting copy' : 'Image only',
+        title: title || eyebrow || 'Media block',
+        subtitle: body ? 'Media + supporting copy' : 'Media only',
         media,
       }
     },

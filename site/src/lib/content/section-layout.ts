@@ -19,17 +19,24 @@ export function sectionSpacingStyle(spacing?: SectionSpacing): CSSProperties {
   return result as CSSProperties;
 }
 
+export function columnGap(gap: PageSection["gap"]) {
+  const value = stegaClean(gap);
+  return value && Object.hasOwn(spacingValues, value)
+    ? spacingValues[value]
+    : "var(--space-lg)";
+}
+
 export function visibleSections(sections?: PageSection[]): PageSection[] {
   return (sections || [])
     .filter((section) => section._type && !section.hidden)
-    .flatMap((section) =>
-      section._type === "layoutRow"
-        ? [
-            section,
-            ...(section.columns?.flatMap((column) =>
-              visibleSections(column.content),
-            ) || []),
-          ]
-        : [section],
-    );
+    .flatMap((section) => {
+      if (section._type === "flowColumns") {
+        return [section, ...visibleSections(section.blocks)];
+      }
+      if (section._type === "layoutRow") {
+        const children = section.columns?.flatMap((column) => visibleSections(column.content));
+        return [section, ...(children || [])];
+      }
+      return [section];
+    });
 }

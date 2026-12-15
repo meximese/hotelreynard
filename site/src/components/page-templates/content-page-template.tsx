@@ -17,6 +17,8 @@ export function ContentPageTemplate({
   return (
     <PageShell
       hero={page.hero}
+      heroImage={page.heroImage}
+      summary={page.summary}
       eyebrow={eyebrow}
       title={page.title}
       pageIntro={page.pageIntro}

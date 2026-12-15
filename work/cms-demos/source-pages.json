@@ -86,7 +86,7 @@
                       "rotation": -10,
                       "width": 32
                     },
-                    "title": "Flowers over the photograph"
+                    "cmsName": "Flowers over the photograph"
                   }
                 ],
                 "clipArtwork": false,
@@ -101,7 +101,7 @@
                 "textAlign": "left"
               }
             ],
-            "title": "A quiet corner",
+            "cmsName": "A quiet corner",
             "verticalAlign": "center"
           },
           {
@@ -146,7 +146,7 @@
                 "title": "Less on the agenda. More to remember."
               }
             ],
-            "title": "The invitation",
+            "cmsName": "The invitation",
             "verticalAlign": "center"
           }
         ],
@@ -221,7 +221,7 @@
                 "title": "Make yourself at home."
               }
             ],
-            "title": "01 · Arrive",
+            "cmsName": "01 · Arrive",
             "verticalAlign": "top"
           },
           {
@@ -252,7 +252,7 @@
                 "title": "Follow your curiosity."
               }
             ],
-            "title": "02 · Explore",
+            "cmsName": "02 · Explore",
             "verticalAlign": "top"
           },
           {
@@ -283,7 +283,7 @@
                 "title": "Save room for dinner."
               }
             ],
-            "title": "03 · Gather",
+            "cmsName": "03 · Gather",
             "verticalAlign": "top"
           }
         ],
@@ -327,7 +327,7 @@
               "offsetY": 30,
               "width": 20
             },
-            "title": "Flowers tucked into the dining-room corner"
+            "cmsName": "Flowers tucked into the dining-room corner"
           }
         ],
         "blockAlign": "center",
@@ -625,7 +625,7 @@
                 ]
               }
             ],
-            "title": "Dinner downstairs",
+            "cmsName": "Dinner downstairs",
             "verticalAlign": "center"
           },
           {
@@ -660,7 +660,7 @@
                 "textAlign": "left"
               }
             ],
-            "title": "Something to share",
+            "cmsName": "Something to share",
             "verticalAlign": "center"
           }
         ],
@@ -701,7 +701,7 @@
                 "title": "Make a weekend of it."
               }
             ],
-            "title": "Book a room",
+            "cmsName": "Book a room",
             "verticalAlign": "top"
           },
           {
@@ -719,7 +719,7 @@
                 "title": "Pull up a chair."
               }
             ],
-            "title": "Book a table",
+            "cmsName": "Book a table",
             "verticalAlign": "top"
           }
         ],
@@ -875,7 +875,7 @@
                 "title": "Come for a meal. Stay for the conversation."
               }
             ],
-            "title": "Welcome to the restaurant",
+            "cmsName": "Welcome to the restaurant",
             "verticalAlign": "center"
           },
           {
@@ -919,7 +919,7 @@
                       "rotation": -10,
                       "width": 32
                     },
-                    "title": "A floral sticker beside the banquette"
+                    "cmsName": "A floral sticker beside the banquette"
                   }
                 ],
                 "clipArtwork": false,
@@ -934,7 +934,7 @@
                 "textAlign": "left"
               }
             ],
-            "title": "A table for two",
+            "cmsName": "A table for two",
             "verticalAlign": "center"
           }
         ],
@@ -1016,7 +1016,7 @@
                 ]
               }
             ],
-            "title": "Lunch",
+            "cmsName": "Lunch",
             "verticalAlign": "top"
           },
           {
@@ -1096,7 +1096,7 @@
                 ]
               }
             ],
-            "title": "Dinner",
+            "cmsName": "Dinner",
             "verticalAlign": "top"
           }
         ],
@@ -1169,7 +1169,7 @@
                       "_type": "sectionArtworkPlacement",
                       "width": 40
                     },
-                    "title": "Flowers behind the guest-room photo"
+                    "cmsName": "Flowers behind the guest-room photo"
                   }
                 ],
                 "media": {
@@ -1190,7 +1190,7 @@
                 "textAlign": "left"
               }
             ],
-            "title": "A room for the night",
+            "cmsName": "A room for the night",
             "verticalAlign": "center"
           },
           {
@@ -1264,7 +1264,7 @@
                 ]
               }
             ],
-            "title": "Stay together",
+            "cmsName": "Stay together",
             "verticalAlign": "center"
           }
         ],
@@ -1292,7 +1292,7 @@
                 "title": "We will save you a seat."
               }
             ],
-            "title": "Reserve a table",
+            "cmsName": "Reserve a table",
             "verticalAlign": "top"
           },
           {
@@ -1312,7 +1312,7 @@
                 "title": "Let dinner become a getaway."
               }
             ],
-            "title": "Stay upstairs",
+            "cmsName": "Stay upstairs",
             "verticalAlign": "top"
           }
         ],

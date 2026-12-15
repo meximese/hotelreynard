@@ -1,6 +1,7 @@
 import {LinkIcon} from '@sanity/icons/Link'
 import {defineField, defineType} from 'sanity'
 import {linkFields} from './shared/linkFields'
+import {linkPreview} from './shared/linkPreview'
 
 export default defineType({
   name: 'button',
@@ -18,43 +19,5 @@ export default defineType({
     }),
     ...linkFields,
   ],
-  preview: {
-    select: {
-      label: 'label',
-      linkType: 'linkType',
-      internalTitle: 'reference.title',
-      href: 'href',
-      specialAction: 'specialAction',
-    },
-    prepare({href, internalTitle, label, linkType, specialAction}) {
-      const destination =
-        label ||
-        internalTitle ||
-        href ||
-        (specialAction === 'bookingWidget'
-          ? 'Booking widget'
-          : specialAction === 'openTableWidget'
-            ? 'OpenTable inline widget'
-            : specialAction === 'openTableButton'
-              ? 'OpenTable reservation button'
-              : 'Choose a destination')
-
-      const typeLabel =
-        linkType === 'internal'
-          ? 'Internal'
-          : linkType === 'relative'
-            ? 'Relative'
-            : linkType === 'external'
-              ? 'External'
-              : linkType === 'special'
-                ? 'Special action'
-              : 'Link'
-
-      return {
-        title: destination,
-        subtitle:
-          label && (internalTitle || href) ? `${typeLabel} • ${internalTitle || href}` : typeLabel,
-      }
-    },
-  },
+  preview: linkPreview,
 })

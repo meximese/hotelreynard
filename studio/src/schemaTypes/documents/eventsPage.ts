@@ -1,5 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'eventsPage',
@@ -17,14 +18,15 @@ export default defineType({
     defineField({
       name: 'hero',
       title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the events page.',
+      description: 'An image or video with optional text shown at the top of the events page.',
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal title for this page.',
+      description: 'The main heading visitors see on this page.',
       type: 'string',
       group: 'page',
     }),
@@ -53,15 +55,16 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       sections: 'sections',
-      media: 'hero.media',
+      media: 'hero.media.image',
     },
-    prepare({media, sections, title}) {
+    prepare({cmsName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Events page',
+        title: cmsDisplayName('eventsPage', cmsName, title),
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

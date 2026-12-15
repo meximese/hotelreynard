@@ -2,6 +2,7 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineField, defineType} from 'sanity'
 import {reservedRootSlugs, siteSections} from '../../../../shared/content-routes'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'page',
@@ -19,14 +20,15 @@ export default defineType({
     defineField({
       name: 'hero',
       title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the page.',
+      description: 'An image or video with optional text shown at the top of the page.',
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The page title used in the editor and on the website.',
+      description: 'The main heading visitors see on this page.',
       type: 'string',
       group: 'page',
       validation: (Rule) => Rule.required(),
@@ -92,17 +94,18 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       section: 'section',
       sections: 'sections',
-      media: 'hero.media',
+      media: 'hero.media.image',
     },
-    prepare({media, section, sections, slug, title}) {
+    prepare({cmsName, media, section, sections, slug, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || slug || 'Page',
+        title: cmsDisplayName('page', cmsName, title),
         subtitle: slug ? `${section && section !== 'root' ? `/${section}` : ''}/${slug} • ${count} section${count === 1 ? '' : 's'}` : `${count} section${count === 1 ? '' : 's'}`,
         media,
       }

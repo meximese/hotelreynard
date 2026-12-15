@@ -21,7 +21,8 @@ This document captures the proposed content architecture for a fresh Hotel Reyna
 | Type | Kind | Route | Purpose | Notes |
 |---|---|---:|---|---|
 | `siteSettings` | singleton | none | global SEO, contact, social, booking widget config, footer, announcement | includes booking/widget config |
-| `homePage` | singleton | `/` | homepage composition | structured sections |
+| `homeSettings` | singleton | none | chooses the home page | one reference to a `homePage` |
+| `homePage` | collection | `/` for the selected page | homepage composition | structured sections |
 | `stayPage` | singleton | `/stay` | hotel overview and stay landing | references rooms |
 | `restaurantPage` | singleton | `/restaurant` | dining/bar overview | supports changing menu via CTA/PDF/external link |
 | `eventsPage` | singleton | `/events` | public events landing page | references event feed |
@@ -354,7 +355,7 @@ Avoid a single giant content loader file. Split queries by domain.
 
 | Editor Need | Best Model |
 |---|---|
-| Update homepage seasonally | `homePage` singleton with ordered sections |
+| Update homepage seasonally | Duplicate a `homePage`, then switch it under Home → Choose home page |
 | Add a new room story/gallery | `room` document |
 | Turn a room public later | enable room route / `isPublicPageEnabled` |
 | Add a new concert/dinner/pop-up | `event` document |

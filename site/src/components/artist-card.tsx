@@ -6,7 +6,7 @@ import { cleanStegaString, createSanityDataAttribute } from "@/lib/sanity/previe
 export function ArtistCard({ artist }: { artist: Artist }) {
   return (
     <ContentCard
-      image={artist.hero?.media}
+      image={artist.heroImage}
       eyebrow="Artist"
       title={artist.title}
       description={artist.summary}

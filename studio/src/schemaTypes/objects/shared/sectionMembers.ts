@@ -7,7 +7,10 @@ export const sectionMembers = [
   defineArrayMember({type: 'imageGridBlock'}),
   defineArrayMember({type: 'quoteBlock'}),
   defineArrayMember({type: 'roomFeedBlock'}),
+  defineArrayMember({type: 'offerFeedBlock'}),
   defineArrayMember({type: 'artistFeedBlock'}),
+  defineArrayMember({type: 'menuFeedBlock'}),
+  defineArrayMember({type: 'menuSection'}),
   defineArrayMember({type: 'bookingEmbedBlock'}),
   defineArrayMember({type: 'openTableEmbedBlock'}),
   defineArrayMember({type: 'newsletterSignup'}),
@@ -19,7 +22,17 @@ export const sectionMembers = [
 
 // Composed sections stay at page level; columns contain independent content blocks.
 export const columnSectionMembers = sectionMembers.filter(
-  ({type}) => !['imageTextBlock', 'imageGridBlock', 'roomFeedBlock', 'artistFeedBlock', 'eventFeedBlock', 'galleryBlock'].includes(type),
+  ({type}) =>
+    ![
+      'imageTextBlock',
+      'imageGridBlock',
+      'roomFeedBlock',
+      'offerFeedBlock',
+      'artistFeedBlock',
+      'menuFeedBlock',
+      'eventFeedBlock',
+      'galleryBlock',
+    ].includes(type),
 )
 
 export const reusableSectionMember = defineArrayMember({
@@ -35,7 +48,10 @@ const thumbnails: Record<string, string> = {
   imageGridBlock: 'card-list',
   quoteBlock: 'quote-list',
   roomFeedBlock: 'card-list',
+  offerFeedBlock: 'card-list',
   artistFeedBlock: 'person-list',
+  menuFeedBlock: 'card-list',
+  menuSection: 'step-list',
   bookingEmbedBlock: 'callout',
   openTableEmbedBlock: 'form-module',
   newsletterSignup: 'form-module',
@@ -44,6 +60,7 @@ const thumbnails: Record<string, string> = {
   richTextBlock: 'prose',
   faqBlock: 'accordion-list',
   layoutRow: 'card-list',
+  flowColumns: 'blog-index',
   reference: 'callout',
 }
 
@@ -76,7 +93,10 @@ export const sectionInsertMenu = {
       title: 'Hotel & dining',
       of: [
         'roomFeedBlock',
+        'offerFeedBlock',
         'artistFeedBlock',
+        'menuFeedBlock',
+        'menuSection',
         'eventFeedBlock',
         'bookingEmbedBlock',
         'openTableEmbedBlock',
@@ -84,6 +104,11 @@ export const sectionInsertMenu = {
         'inquiryBlock',
       ],
     },
-    {name: 'layout', title: 'Layout & reuse', of: ['layoutRow', 'reference']},
+    {name: 'layout', title: 'Layout & reuse', of: ['layoutRow', 'flowColumns', 'reference']},
   ],
+}
+
+export const columnContent = {
+  of: [...columnSectionMembers, reusableSectionMember],
+  options: {insertMenu: {filter: true, views: sectionInsertMenu.views}},
 }

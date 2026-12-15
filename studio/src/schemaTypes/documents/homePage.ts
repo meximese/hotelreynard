@@ -1,15 +1,16 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 
 export default defineType({
   name: 'homePage',
   title: 'Home page',
   icon: HomeIcon,
-  description: 'The main homepage content and section order for the website.',
+  description: 'Manage which page visitors see under Home → Choose home page.',
   type: 'document',
   groups: [
-    {name: 'hero', title: 'Hero', default: true},
-    {name: 'page', title: 'Page'},
+    {name: 'page', title: 'Page', default: true},
+    {name: 'hero', title: 'Hero'},
     {name: 'sections', title: 'Sections'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -17,14 +18,15 @@ export default defineType({
     defineField({
       name: 'hero',
       title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the homepage.',
+      description: 'An image or video with optional text shown at the top of the homepage.',
       type: 'heroBlock',
       group: 'hero',
     }),
+    {...cmsNameField, group: 'page'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal title for this page.',
+      description: 'Used for search and sharing when no SEO title is set.',
       type: 'string',
       group: 'page',
     }),
@@ -52,15 +54,16 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       sections: 'sections',
-      media: 'hero.media',
+      media: 'hero.media.image',
     },
-    prepare({media, sections, title}) {
+    prepare({cmsName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Home page',
+        title: cmsDisplayName('homePage', cmsName, title),
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

@@ -13,36 +13,29 @@ export default defineType({
     defineField({
       name: 'media',
       title: 'Media',
-      description: 'The main image shown in the hero area.',
-      type: 'sectionImage',
+      description: 'The image or video shown at the top of the page.',
+      type: 'sectionMedia',
       group: 'media',
     }),
     defineField({
       name: 'mobileMedia',
-      title: 'Mobile media',
+      title: 'Mobile image',
+      hidden: ({parent}) => Boolean(parent?.media?.video?.asset),
       description: 'Optional alternate image used for the page-level hero on smaller screens.',
       type: 'sectionImage',
       group: 'media',
     }),
     defineField({
-      name: 'caption',
-      title: 'Caption',
-      description: 'Optional small text used as an image caption.',
-      type: 'text',
-      rows: 1,
-      group: 'media',
-    }),
-    defineField({
       name: 'enableContent',
       title: 'Show hero content',
-      description: 'Turn this on to show the hero title and body on top of the image.',
+      description: 'Turn this on to show the hero title and body with the media.',
       type: 'boolean',
       group: 'content',
     }),
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The main hero title shown over the image when hero content is enabled.',
+      description: 'The main hero title shown with the media when hero content is enabled.',
       type: 'sectionTitle',
       group: 'content',
     }),
@@ -70,9 +63,9 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
-      caption: 'caption',
+      caption: 'media.caption',
       body: 'body',
-      media: 'media',
+      media: 'media.image',
       enableContent: 'enableContent',
     },
     prepare({body, caption, enableContent, media, title}) {
@@ -82,7 +75,7 @@ export default defineType({
           ? body
             ? 'Hero content enabled'
             : 'Hero content enabled, no body yet'
-          : 'Image-focused hero',
+          : 'Media only',
         media,
       }
     },

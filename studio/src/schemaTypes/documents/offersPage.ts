@@ -1,5 +1,7 @@
 import {TagIcon} from '@sanity/icons/Tag'
 import {defineField, defineType} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
+import {pageGroups} from '../shared/pageFields'
 
 export default defineType({
   name: 'offersPage',
@@ -7,26 +9,22 @@ export default defineType({
   icon: TagIcon,
   description: 'The landing page content for the offers section.',
   type: 'document',
-  groups: [
-    {name: 'hero', title: 'Hero', default: true},
-    {name: 'page', title: 'Page'},
-    {name: 'sections', title: 'Sections'},
-    {name: 'seo', title: 'SEO'},
-  ],
+  groups: pageGroups,
   fields: [
-    defineField({
-      name: 'hero',
-      title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the offers page.',
-      type: 'heroBlock',
-      group: 'hero',
-    }),
+    {...cmsNameField, group: 'details'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal title for this page.',
+      description: 'The main heading visitors see on this page.',
       type: 'string',
-      group: 'page',
+      group: 'details',
+    }),
+    defineField({
+      name: 'hero',
+      title: 'Top hero',
+      description: 'An image or video with optional text shown at the top of the offers page.',
+      type: 'heroBlock',
+      group: 'content',
     }),
     defineField({
       name: 'pageIntro',
@@ -34,14 +32,14 @@ export default defineType({
       description:
         'The introductory copy for the offers page. Use the Intro style when you want larger lead text.',
       type: 'standardPortableText',
-      group: 'page',
+      group: 'content',
     }),
     defineField({
       name: 'sections',
       title: 'Sections',
       description: 'Add and arrange the offers page sections here.',
       type: 'pageSection',
-      group: 'sections',
+      group: 'content',
     }),
     defineField({
       name: 'seo',
@@ -54,15 +52,16 @@ export default defineType({
   initialValue: {title: 'Offers'},
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       sections: 'sections',
-      media: 'hero.media',
+      media: 'hero.media.image',
     },
-    prepare({media, sections, title}) {
+    prepare({cmsName, media, sections, title}) {
       const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Offers page',
+        title: cmsDisplayName('offersPage', cmsName, title),
         subtitle: count ? `${count} section${count === 1 ? '' : 's'}` : 'No sections yet',
         media,
       }

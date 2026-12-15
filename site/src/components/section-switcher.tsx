@@ -1,7 +1,5 @@
-import {
-  LayoutRowSection,
-  type SectionEditingContext,
-} from "@/components/sections/layout-row-section";
+import { FlowColumnsSection } from "@/components/sections/flow-columns-section";
+import { LayoutRowSection } from "@/components/sections/layout-row-section";
 import type { ReactNode } from "react";
 import { PrivateEventsInquiry } from "@/components/private-events-inquiry";
 import { SectionBody } from "@/components/section-body";
@@ -17,6 +15,9 @@ import { OpenTableEmbedBlockSection } from "@/components/sections/open-table-emb
 import { QuoteBlockSection } from "@/components/sections/quote-block-section";
 import { RichTextBlockSection } from "@/components/sections/rich-text-block-section";
 import { RoomFeedSection } from "@/components/sections/room-feed-section";
+import { OfferFeedSection } from "@/components/sections/offer-feed-section";
+import { MenuSectionBlock } from "@/components/sections/menu-section-block";
+import { MenuFeedSection } from "@/components/sections/menu-feed-section";
 import { ArtistFeedSection } from "@/components/sections/artist-feed-section";
 import type { Event, PageSection } from "@/lib/content/types";
 
@@ -25,6 +26,7 @@ export function getSectionTextAlignClass(textAlign?: PageSection["textAlign"]) {
 }
 
 export function sectionHasHeader(section: PageSection) {
+  if (section._type === "menuSection") return false;
   if (!section.eyebrow && !section.title) {
     return false;
   }
@@ -36,6 +38,14 @@ export function sectionHasHeader(section: PageSection) {
   return !!(section.eyebrow || section.title);
 }
 
+export interface LayoutSectionProps {
+  section: PageSection;
+  upcomingEvents?: Event[];
+  documentId?: string;
+  documentType?: string;
+  sectionPath?: string;
+}
+
 export function SectionSwitcher({
   section,
   upcomingEvents = [],
@@ -43,16 +53,13 @@ export function SectionSwitcher({
   documentId,
   documentType,
   sectionPath,
-}: {
-  section: PageSection;
-  upcomingEvents?: Event[];
-  header?: ReactNode;
-} & SectionEditingContext) {
+}: LayoutSectionProps & { header?: ReactNode }) {
   const textAlignClass = getSectionTextAlignClass(section.textAlign);
 
-  if (section._type === "layoutRow") {
+  if (section._type === "layoutRow" || section._type === "flowColumns") {
+    const Layout = section._type === "layoutRow" ? LayoutRowSection : FlowColumnsSection;
     return (
-      <LayoutRowSection
+      <Layout
         section={section}
         upcomingEvents={upcomingEvents}
         documentId={documentId}
@@ -105,10 +112,30 @@ export function SectionSwitcher({
     );
   }
 
+  if (section._type === "offerFeedBlock" && section.offers?.length) {
+    return (
+      <SectionBody alignClassName={textAlignClass} stack>
+        <OfferFeedSection section={section} />
+      </SectionBody>
+    );
+  }
+
   if (section._type === "artistFeedBlock" && section.artists?.length) {
     return (
       <SectionBody alignClassName={textAlignClass} stack>
         <ArtistFeedSection section={section} />
+      </SectionBody>
+    );
+  }
+
+  if (section._type === "menuSection") {
+    return <MenuSectionBlock section={section} />;
+  }
+
+  if (section._type === "menuFeedBlock" && section.menus?.length) {
+    return (
+      <SectionBody alignClassName={textAlignClass} stack>
+        <MenuFeedSection section={section} />
       </SectionBody>
     );
   }

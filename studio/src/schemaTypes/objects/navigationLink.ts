@@ -2,6 +2,8 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {defineField, defineType} from 'sanity'
 import {validNavigationHref} from '../../../../shared/navigation'
 import {internalLinkTargetTypes, linkTypeOptions} from './shared/linkFields'
+import {cmsDisplayName} from '../shared/cmsName'
+import {referenceSelection} from './shared/linkPreview'
 
 export default defineType({
   name: 'navigationLink',
@@ -68,10 +70,11 @@ export default defineType({
       label: 'label',
       hidden: 'hidden',
       linkType: 'linkType',
-      page: 'reference.title',
+      ...referenceSelection,
       href: 'href',
     },
-    prepare({label, hidden, linkType, page, href}) {
+    prepare({label, hidden, linkType, cmsName, pageTitle, pageType, href}) {
+      const page = pageType && cmsDisplayName(pageType, cmsName, pageTitle)
       return {
         title: `${hidden ? 'Hidden · ' : ''}${label || 'Untitled link'}`,
         subtitle: linkType === 'internal' ? page : href,

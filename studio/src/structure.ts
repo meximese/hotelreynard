@@ -24,7 +24,21 @@ export const deskStructure: StructureResolver = (S) =>
         .id('home')
         .title('Home /')
         .icon(HomeIcon)
-        .child(S.editor().schemaType('homePage').documentId('homePage')),
+        .child(
+          S.list()
+            .title('Home')
+            .items([
+              S.listItem()
+                .title('Choose home page')
+                .icon(HomeIcon)
+                .child(S.editor().schemaType('homeSettings').documentId('homeSettings')),
+              S.listItem()
+                .title('Home pages')
+                .icon(DocumentTextIcon)
+                .schemaType('homePage')
+                .child(S.documentTypeList('homePage').title('Home pages')),
+            ]),
+        ),
       ...siteSections.map((section) =>
         S.listItem()
           .id(section.id)
@@ -43,6 +57,21 @@ export const deskStructure: StructureResolver = (S) =>
                     S.editor().schemaType(section.landingType).documentId(section.landingType),
                   ),
                 S.listItem()
+                  .id(`${section.detailType}-list`)
+                  .title(section.detailType === 'menu' ? 'Menus' : section.title)
+                  .icon(sectionIcons[section.id])
+                  .schemaType(section.detailType)
+                  .child(
+                    S.documentTypeList(section.detailType)
+                      .title(section.detailType === 'menu' ? 'Menus' : section.title)
+                      .defaultOrdering([
+                        section.id === 'events'
+                          ? {field: 'startDateTime', direction: 'desc'}
+                          : {field: 'title', direction: 'asc'},
+                      ])
+                      .initialValueTemplates([S.initialValueTemplateItem(section.detailType)]),
+                  ),
+                S.listItem()
                   .id(`${section.id}-children`)
                   .title('Child pages')
                   .icon(DocumentTextIcon)
@@ -50,13 +79,11 @@ export const deskStructure: StructureResolver = (S) =>
                     S.documentList()
                       .id(`${section.id}-children`)
                       .title(`${section.title} child pages`)
-                      .filter('_type == $detailType || (_type == "page" && section == $section)')
-                      .params({detailType: section.detailType, section: section.id})
+                      .apiVersion('2026-07-01')
+                      .filter('_type == "page" && section == $section')
+                      .params({section: section.id})
                       .defaultOrdering([{field: 'title', direction: 'asc'}])
-                      .initialValueTemplates([
-                        S.initialValueTemplateItem(section.detailType),
-                        S.initialValueTemplateItem(`page-${section.id}`),
-                      ]),
+                      .initialValueTemplates([S.initialValueTemplateItem(`page-${section.id}`)]),
                   ),
               ]),
           ),
@@ -70,6 +97,7 @@ export const deskStructure: StructureResolver = (S) =>
             .id('root-pages')
             .title('Other top-level pages')
             .schemaType('page')
+            .apiVersion('2026-07-01')
             .filter('_type == "page" && coalesce(section, "root") == "root"')
             .initialValueTemplates([S.initialValueTemplateItem('page')]),
         ),

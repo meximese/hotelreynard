@@ -77,6 +77,30 @@ npm run email:dev
 
 The archived Reynard wordmark morph lives in [site/src/components/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/src/components/archive/reynard-wordmark-morph) with source SVGs in [site/public/archive/reynard-wordmark-morph](/Users/vinh/dev/reynard/hotelreynard/site/public/archive/reynard-wordmark-morph).
 
+## CMS names
+
+**CMS Name** is optional and only identifies content in Studio. Lists and
+references use the public **Title** when the name is blank, then the content
+type. Changing a CMS name leaves the public heading, slug, and SEO unchanged.
+
+The `cms-names` migration moves existing home page names and editor labels for
+reusable sections, decorative artwork, and columns to `cmsName`. It leaves public
+titles intact.
+
+## Home page
+
+Under **Home → Home pages**, create a page or duplicate an existing one.
+Use **CMS Name** to tell seasonal versions apart. The **Title** field can
+appear in search results and social previews.
+
+Under **Home → Choose home page**, select a page and open **Presentation** to
+preview the draft at `/`. Publish the page first, then publish the choice to
+switch what visitors see. Publishing edits to the selected page updates it in
+place. To switch back, select the previous page and publish the choice again.
+
+The original `homePage` document serves `/` until the first selection is published.
+Other options have no separate site URLs. Keep unpublished material in drafts.
+
 ## CMS layouts
 
 Pages with a Sections field support layout rows, hidden sections, section anchors,

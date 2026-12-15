@@ -2,7 +2,7 @@ import {VisualOptionsInput} from '../../components/VisualOptionsInput'
 import {sectionFields} from './shared/sectionFields'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {sectionGroups} from './shared/sectionGroups'
-import {imageFields} from './shared/imageFields'
+import sectionMedia, {requireMedia} from './sectionMedia'
 import {blockAlignField} from './shared/layoutFields'
 import {galleryModeForImageField} from './shared/galleryImageFields'
 
@@ -18,14 +18,14 @@ export default defineType({
       components: {input: VisualOptionsInput},
       title: 'Display mode',
       description:
-        'Use a Layout row for freely arranged images. Editorial image pair is a one- or two-image composition with optional staggered sizes.',
+        'Use an editorial pair for one or two items with optional staggered sizes.',
       type: 'string',
       initialValue: 'grid',
       options: {
         layout: 'radio',
         list: [
           {title: 'Grid', value: 'grid'},
-          {title: 'Editorial image pair', value: 'repeater'},
+          {title: 'Editorial pair', value: 'repeater'},
           {title: 'Vertical', value: 'vertical'},
           {title: 'Custom', value: 'custom'},
           {title: 'Sticky scroll', value: 'stickyScroll'},
@@ -72,21 +72,23 @@ export default defineType({
     }),
     defineField({
       name: 'images',
-      title: 'Images',
-      description:
-        'Add the images for this gallery here. Editorial image pairs use one or two images.',
+      title: 'Images and videos',
+      description: 'Mix images and videos in the order they should appear.',
       type: 'array',
       of: [
         defineArrayMember({
-          type: 'image',
-          options: {hotspot: true},
+          name: 'galleryItem',
+          title: 'Media',
+          type: 'object',
+          preview: sectionMedia.preview,
+          validation: (Rule) => Rule.custom(requireMedia),
           fields: [
-            ...imageFields,
+            ...sectionMedia.fields,
             defineField({
               name: 'size',
-              title: 'Image size in pair',
+              title: 'Item size in pair',
               description:
-                'Large + large gives equal images. Large + small creates a staggered pair. For precise column proportions, use a Layout row.',
+                'Large + large gives equal sizes. Large + small creates a staggered pair. For precise column proportions, use a Layout row.',
               hidden: (context) => galleryModeForImageField(context) !== 'repeater',
               type: 'string',
               initialValue: 'big',
@@ -113,7 +115,7 @@ export default defineType({
             defineField({
               name: 'layout',
               title: 'Custom layout',
-              description: 'Position this image within a Custom gallery.',
+              description: 'Position this item within a Custom gallery.',
               hidden: (context) =>
                 galleryModeForImageField(context) !== 'custom' ||
                 context.parent?.fullWidth === true,
@@ -136,7 +138,7 @@ export default defineType({
           if (parent?.displayMode !== 'repeater') return true
           return images && images.length >= 1 && images.length <= 2
             ? true
-            : 'Editorial image pairs need one or two images.'
+            : 'Editorial pairs need one or two items.'
         }),
       group: 'content',
     }),
@@ -151,12 +153,12 @@ export default defineType({
     select: {
       title: 'title',
       displayMode: 'displayMode',
-      media: 'images.0',
+      media: 'images.0.image',
     },
     prepare({title, displayMode, media}) {
       const modeLabels: Record<string, string> = {
         grid: 'Grid',
-        repeater: 'Editorial image pair',
+        repeater: 'Editorial pair',
         vertical: 'Vertical',
         custom: 'Custom',
         stickyScroll: 'Sticky scroll',

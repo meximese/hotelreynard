@@ -1,14 +1,9 @@
 import type { CSSProperties } from "react";
 import { stegaClean } from "next-sanity";
 import { PageSections } from "@/components/page-sections";
-import { rowLayouts, spacingValues } from "../../../../shared/content-layout";
-import type { Event, PageSection } from "@/lib/content/types";
-
-export interface SectionEditingContext {
-  documentId?: string;
-  documentType?: string;
-  sectionPath?: string;
-}
+import { columnGap } from "@/lib/content/section-layout";
+import { rowLayouts } from "../../../../shared/content-layout";
+import type { LayoutSectionProps } from "@/components/section-switcher";
 
 export function LayoutRowSection({
   section,
@@ -16,22 +11,15 @@ export function LayoutRowSection({
   documentId,
   documentType,
   sectionPath,
-}: {
-  section: PageSection;
-  upcomingEvents: Event[];
-} & SectionEditingContext) {
+}: LayoutSectionProps) {
   const layout =
     rowLayouts.find(({ value }) => value === stegaClean(section.layout)) ||
     rowLayouts[1];
-  const gap = stegaClean(section.gap);
   const style = {
     "--layout-columns": layout.columns
       .map((width) => `minmax(0, ${width}fr)`)
       .join(" "),
-    "--layout-gap":
-      gap && Object.hasOwn(spacingValues, gap)
-        ? spacingValues[gap]
-        : "var(--space-lg)",
+    "--layout-gap": columnGap(section.gap),
   } as CSSProperties;
   return (
     <div

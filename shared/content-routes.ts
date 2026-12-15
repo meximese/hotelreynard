@@ -10,6 +10,12 @@ export const siteSections = [
 export type SiteSection = (typeof siteSections)[number]["id"];
 export type PageParent = SiteSection | "root";
 
+// Keep the original home page live until an editor publishes a selection.
+export const selectedHomePageFilter = `_type == "homePage" && _id == coalesce(
+  *[_type == "homeSettings" && _id == "homeSettings" && homePage->_type == "homePage"][0].homePage._ref,
+  "homePage"
+)`;
+
 export const reservedRootSlugs: readonly string[] = [
   ...siteSections.map((section) => section.id),
   "api", "artwork", "menus", "_next", "admin", "sitemap.xml", "robots.txt",

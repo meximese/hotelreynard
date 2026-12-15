@@ -7,9 +7,9 @@ import {verticalAlignField} from './shared/layoutFields'
 
 export default defineType({
   name: 'imageTextBlock',
-  title: 'Image + text block',
+  title: 'Media + text block',
   icon: ImageIcon,
-  description: 'A split section with an image and supporting text content.',
+  description: 'A split section with an image or video and supporting text content.',
   type: 'object',
   groups: sectionGroups,
   fields: [
@@ -33,15 +33,15 @@ export default defineType({
     defineField({
       name: 'body',
       title: 'Body',
-      description: 'Supporting copy shown next to the image.',
+      description: 'Supporting copy shown next to the image or video.',
       type: 'sectionBody',
       group: 'content',
     }),
     defineField({
       name: 'media',
       title: 'Media',
-      description: 'The image shown alongside the text.',
-      type: 'sectionImage',
+      description: 'The image or video shown alongside the text.',
+      type: 'sectionMedia',
       group: 'content',
     }),
     defineField({
@@ -55,15 +55,15 @@ export default defineType({
       name: 'layout',
       components: {input: VisualOptionsInput},
       title: 'Layout',
-      description: 'Choose how the image and text should be arranged.',
+      description: 'Choose how the media and text should be arranged.',
       type: 'string',
       initialValue: 'imageLeft',
       options: {
         list: [
-          {title: 'Image left', value: 'imageLeft'},
-          {title: 'Image right', value: 'imageRight'},
-          {title: 'Image top', value: 'imageTop'},
-          {title: 'Image bottom', value: 'imageBottom'},
+          {title: 'Media left', value: 'imageLeft'},
+          {title: 'Media right', value: 'imageRight'},
+          {title: 'Media top', value: 'imageTop'},
+          {title: 'Media bottom', value: 'imageBottom'},
         ],
         layout: 'radio',
       },
@@ -82,20 +82,20 @@ export default defineType({
       eyebrow: 'eyebrow',
       body: 'body',
       layout: 'layout',
-      media: 'media',
+      media: 'media.image',
     },
     prepare({body, eyebrow, layout, media, title}) {
       const layoutLabel =
         layout === 'imageRight'
-          ? 'Image right'
+          ? 'Media right'
           : layout === 'imageTop'
-            ? 'Image top'
+            ? 'Media top'
             : layout === 'imageBottom'
-              ? 'Image bottom'
-              : 'Image left'
+              ? 'Media bottom'
+              : 'Media left'
 
       return {
-        title: title || eyebrow || 'Image + text block',
+        title: title || eyebrow || 'Media + text block',
         subtitle: body ? layoutLabel : `${layoutLabel} • no body yet`,
         media,
       }

@@ -1,25 +1,32 @@
-"use client";
-
+import { eventLabel, formatEventDate } from "../../../shared/events";
 import type { Event } from "@/lib/content/types";
 import { ContentCard } from "@/components/content-card";
 import { BuiLink } from "@/components/ui/actions";
-import { createSanityDataAttribute } from "@/lib/sanity/preview";
+import {
+  cleanStegaString,
+  createSanityDataAttribute,
+} from "@/lib/sanity/preview";
 
 export function EventCard({ event }: { event: Event }) {
-  const cardAttr =
-    event._id && event._type
-      ? createSanityDataAttribute({ id: event._id, type: event._type, path: ["title"] })
-      : undefined;
-
   return (
     <ContentCard
       image={event.heroImage}
-      eyebrow={event.venueType || "Event"}
+      eyebrow={eventLabel(
+        cleanStegaString(event.eventType || ""),
+        cleanStegaString(event.status || ""),
+      )}
       title={event.title}
-      description={event.summary}
-      sanityData={cardAttr}
+      description={formatEventDate(event.startDateTime, event.endDateTime)}
+      sanityData={createSanityDataAttribute({
+        id: event._id,
+        type: event._type,
+        path: ["title"],
+      })}
     >
-      <BuiLink href={`/events/${event.slug.current}`} className="text-link">
+      <BuiLink
+        href={`/events/${cleanStegaString(event.slug.current)}`}
+        className="text-link"
+      >
         View event
       </BuiLink>
     </ContentCard>

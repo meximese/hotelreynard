@@ -1,4 +1,4 @@
-import { ImageFigure } from "@/components/image-figure";
+import { MediaFigure } from "@/components/media-figure";
 import { BuiText } from "@/components/ui/typography";
 import type { PageSection } from "@/lib/content/types";
 
@@ -9,8 +9,8 @@ export function ImageBlockSection({ section }: { section: PageSection }) {
       data-align={section.blockAlign || "center"}
       data-width={section.imageWidth || "full"}
     >
-      <ImageFigure
-        image={section.media}
+      <MediaFigure
+        media={section.media}
         alt={section.title}
         className="image-block__figure"
         sizes="(max-width: 767px) 100vw, 1000px"

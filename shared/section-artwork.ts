@@ -91,7 +91,6 @@ export interface ArtworkPlacement {
 }
 export interface SectionArtworkLayer {
   _key?: string;
-  title?: string;
   layer?: "background" | "foreground";
   mobile?: ArtworkPlacement;
   tablet?: ArtworkPlacement;

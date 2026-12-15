@@ -1,3 +1,4 @@
+import { hasMedia } from "@/components/media-figure";
 import { CustomGallerySection } from "@/components/custom-gallery-section";
 import { GridGallerySection } from "@/components/grid-gallery-section";
 import { ImageRepeaterGallery } from "@/components/image-repeater-gallery";
@@ -10,7 +11,8 @@ export function GalleryBlockSection({
 }: {
   section: PageSection;
 }) {
-  if (!section.images?.length) {
+  const images = section.images?.filter(hasMedia);
+  if (!images?.length) {
     return null;
   }
 
@@ -18,23 +20,23 @@ export function GalleryBlockSection({
     return (
       <StickyScrollGallery
         title={section.title}
-        images={section.images}
+        images={images}
         showGalleryProgress={section.showGalleryProgress}
       />
     );
   }
 
   if (section.displayMode === "repeater") {
-    return <ImageRepeaterGallery title={section.title} images={section.images} align={section.blockAlign} />;
+    return <ImageRepeaterGallery title={section.title} images={images} align={section.blockAlign} />;
   }
 
   if (section.displayMode === "vertical") {
-    return <VerticalGallerySection title={section.title} images={section.images} />;
+    return <VerticalGallerySection title={section.title} images={images} />;
   }
 
   if (section.displayMode === "custom") {
-    return <CustomGallerySection title={section.title} images={section.images} />;
+    return <CustomGallerySection title={section.title} images={images} />;
   }
 
-  return <GridGallerySection title={section.title} images={section.images} />;
+  return <GridGallerySection title={section.title} images={images} />;
 }

@@ -1,24 +1,24 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
 import {isUniquePageSlug, validateSlugSegment} from '../shared/pageRouting'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
+import {listingContentFields, pageGroups} from '../shared/pageFields'
 
 export default defineType({
   name: 'menu',
   title: 'Menu',
   icon: DocumentTextIcon,
-  description: 'A readable menu made up of ordered sections and items.',
+  description: 'A restaurant menu with dishes, prices, and other page content.',
   type: 'document',
-  groups: [
-    {name: 'menu', title: 'Menu', default: true},
-    {name: 'seo', title: 'SEO'},
-  ],
+  groups: pageGroups,
   fields: [
+    {...cmsNameField, group: 'details'},
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The internal and display name for this menu.',
+      description: 'The menu name shown on the website.',
       type: 'string',
-      group: 'menu',
+      group: 'details',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -26,27 +26,11 @@ export default defineType({
       title: 'Slug',
       description: 'The final part of the menu URL, such as lunch in /restaurant/lunch.',
       type: 'slug',
-      group: 'menu',
+      group: 'details',
       options: {source: 'title', maxLength: 96, isUnique: isUniquePageSlug},
       validation: (Rule) => Rule.required().custom(validateSlugSegment),
     }),
-    defineField({
-      name: 'intro',
-      title: 'Intro',
-      description: 'Optional short copy shown above the menu.',
-      type: 'text',
-      rows: 3,
-      group: 'menu',
-    }),
-    defineField({
-      name: 'sections',
-      title: 'Sections',
-      description: 'Add sections in the order they should appear on the menu.',
-      type: 'array',
-      of: [defineArrayMember({type: 'menuSection'})],
-      group: 'menu',
-      validation: (Rule) => Rule.required().min(1),
-    }),
+    ...listingContentFields,
     defineField({
       name: 'seo',
       title: 'SEO',
@@ -57,16 +41,19 @@ export default defineType({
   ],
   preview: {
     select: {
+      cmsName: 'cmsName',
       title: 'title',
       slug: 'slug.current',
       sections: 'sections',
+      media: 'heroImage',
     },
-    prepare({sections, slug, title}) {
-      const sectionCount = Array.isArray(sections) ? sections.length : 0
+    prepare({cmsName, media, sections, slug, title}) {
+      const count = Array.isArray(sections) ? sections.length : 0
 
       return {
-        title: title || 'Menu',
-        subtitle: `${slug ? `/restaurant/${slug} • ` : ''}${sectionCount} section${sectionCount === 1 ? '' : 's'}`,
+        title: cmsDisplayName('menu', cmsName, title),
+        subtitle: `${slug ? `/restaurant/${slug} • ` : ''}${count} section${count === 1 ? '' : 's'}`,
+        media,
       }
     },
   },

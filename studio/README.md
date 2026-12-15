@@ -18,6 +18,19 @@ npm run build
 npm run seed:import
 ```
 
+## Development scaffold
+
+Run `npm run seed:import` from the repository root with a signed-in Sanity CLI.
+It replaces the published documents in [siteScaffold.json](src/seed/siteScaffold.json)
+in `crk7lj2q/development` in a single transaction. Other documents and drafts are left alone.
+It requires the listed development media to exist without the `DELETE` tag. It never uploads
+or deletes media.
+
+The December 15, 2026 scaffold uses the production homepage, Dinner and Lunch, eight reusable
+menu sections, the two updated development demos, and development settings without navigation.
+The homepage and demos reuse existing development photos. The media list contains Sanity IDs
+only. Keep the development export for recovery if the dataset itself is removed.
+
 ## Environment
 
 Expected env vars:

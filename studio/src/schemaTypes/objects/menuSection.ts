@@ -1,14 +1,17 @@
+import {BookIcon} from '@sanity/icons/Book'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export default defineType({
   name: 'menuSection',
   title: 'Menu section',
+  icon: BookIcon,
+  description: 'A list of dishes or drinks with descriptions and prices.',
   type: 'object',
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'For example, First, Mains, Sides, Cocktails, or Wine.',
+      description: 'For example, Starters, Mains, Sides, Cocktails, or Wine.',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),

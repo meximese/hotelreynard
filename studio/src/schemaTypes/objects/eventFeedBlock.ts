@@ -5,7 +5,7 @@ import {sectionGroups} from './shared/sectionGroups'
 export default defineType({
   name: 'eventFeedBlock',
   title: 'Event feed block',
-  description: 'A section that shows upcoming events from the event content type.',
+  description: 'Automatically lists current and upcoming Event documents by start date.',
   type: 'object',
   groups: sectionGroups,
   fields: [
@@ -40,9 +40,10 @@ export default defineType({
     defineField({
       name: 'limit',
       title: 'Limit',
-      description: 'How many upcoming events to show.',
+      description: 'Show up to this many events in date order. Cancelled events and ordinary pages are excluded.',
       type: 'number',
       initialValue: 3,
+      validation: (Rule) => Rule.integer().positive(),
       group: 'layout',
     }),
   ],

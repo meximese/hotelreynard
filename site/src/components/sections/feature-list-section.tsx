@@ -1,10 +1,9 @@
 import { BuiText } from "@/components/ui/typography";
-import type { PageSection } from "@/lib/content/types";
 
 export function FeatureListSection({
   section,
 }: {
-  section: PageSection;
+  section: { items?: string[] };
 }) {
   if (!section.items?.length) {
     return null;

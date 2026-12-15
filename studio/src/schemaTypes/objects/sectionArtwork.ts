@@ -1,4 +1,5 @@
 import {defineField, defineType, type Image} from 'sanity'
+import {cmsDisplayName, cmsNameField} from '../shared/cmsName'
 import {ImageIcon} from '@sanity/icons/Image'
 
 type ArtworkValue = {mobile?: {image?: Image}; tablet?: {image?: Image}; desktop?: {image?: Image}}
@@ -11,12 +12,7 @@ export default defineType({
   description:
     'A decorative image behind or above the section content. Use normal image blocks for information guests need to read.',
   fields: [
-    defineField({
-      name: 'title',
-      title: 'Editor label',
-      description: 'A name to identify this background, badge, or sticker in Studio.',
-      type: 'string',
-    }),
+    cmsNameField,
     defineField({
       name: 'layer',
       title: 'Placement',
@@ -67,14 +63,14 @@ export default defineType({
     }),
   preview: {
     select: {
-      title: 'title',
+      cmsName: 'cmsName',
       layer: 'layer',
       mobile: 'mobile.image',
       tablet: 'tablet.image',
       desktop: 'desktop.image',
     },
-    prepare: ({title, layer, mobile, tablet, desktop}) => ({
-      title: title || 'Decorative artwork',
+    prepare: ({cmsName, layer, mobile, tablet, desktop}) => ({
+      title: cmsDisplayName('sectionArtwork', cmsName),
       subtitle: layer === 'foreground' ? 'Foreground' : 'Background',
       media: mobile || tablet || desktop,
     }),
