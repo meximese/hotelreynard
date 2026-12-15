@@ -4,22 +4,39 @@
     "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg",
     "image-0a841a645c48605b14464e25c67cab321405aeff-939x700-png",
     "image-0cdf31c1bd2ab5a7f21d4059dda55bbe1b0af39e-779x925-png",
+    "image-2bfdd12695fc25a178098af84c680243c7a40091-2667x4000-jpg",
+    "image-3862e50135f3cc10b8980daac70bd55c5e88e5fa-2667x4000-jpg",
     "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg",
     "image-3bf1675fc16f969bfde916a7bd7c2afa3e49dadb-1307x417-png",
+    "image-3e980a2e8a96ec2b6eea7e9dce0b9e61129ce002-4000x2667-jpg",
     "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg",
     "image-476aab8de0f4f9a7f2bed2df4215d965409ea97d-3871x5162-jpg",
     "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg",
+    "image-5a382bfd1f9c16d45728640c6e8a065cf5e88973-3239x2160-jpg",
+    "image-5ac8b23ebfea69b539396d185c250b864f5163ab-2667x4000-jpg",
+    "image-61d35e3421cf5e5f4b1fce6c1df2ebce0ce5b224-3238x2160-jpg",
     "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png",
     "image-692c686b7fe212ecbc56463542ec39691614aa40-3781x5672-jpg",
+    "image-6f6e95c6ebe55b9a0696a4a16dd49fee1b855fdc-2667x4000-jpg",
+    "image-706b0c32c8123e6b5db4b940ba887304383b9259-2667x4000-jpg",
+    "image-859ebe8de002bd665d1968853969582971c89744-2667x4000-jpg",
     "image-8d18e227b818d2a07dc5d02ef325e862df5b7322-626x950-png",
     "image-8d34952522f97eee5b8fdeae948d29695548aab6-3986x5979-jpg",
     "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg",
     "image-9624127d3db878cb4a8f1363afcca37c841a4c28-647x775-png",
     "image-98be854a105cea3b0f1148d75462d9fb4a264f14-3781x5672-jpg",
+    "image-a4b75fc70f0cec80b2369f7f1cef675d2bb5d2d4-2160x3239-jpg",
     "image-b198d64891f06a5045bcbb8e274c6f5d031d1e10-3966x5950-jpg",
+    "image-b1cccea7aa29f0d0366f899f9568e661ca49bfe4-2667x4000-jpg",
+    "image-b970cbef6dd75d837377324ea482bb09b7875d4b-2250x2813-png",
+    "image-dce6089bed8cf133149307b72eaabcc3a1d4b7d7-4000x2667-jpg",
     "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg",
     "image-e5c1adf050c26d5400b81f142b0f1052a8f8d45f-5823x3882-jpg",
-    "image-faba5fbfe31f1e16919f890f3f31f38d19ec565d-699x637-png"
+    "image-e797d8182ed58ac26e238a4ceda592c51db37e08-4000x2667-jpg",
+    "image-ead86d43916183a3d0d4d8a37b243a9320c8f003-2160x3238-jpg",
+    "image-f6b7a72b290a59aa1be602561249b6cc09fc22b6-2160x3083-jpg",
+    "image-faba5fbfe31f1e16919f890f3f31f38d19ec565d-699x637-png",
+    "image-fb66dede1732bc8b21a7077cf7a4e36a6a1cdb69-4000x2667-jpg"
   ],
   "documents": [
     {
@@ -766,12 +783,11 @@
         "enableContent": false,
         "media": {
           "_type": "sectionMedia",
-          "alt": "Sunlit seating beside a guest room window",
           "image": {
             "_type": "image",
             "asset": {
               "_type": "reference",
-              "_ref": "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg"
+              "_ref": "image-61d35e3421cf5e5f4b1fce6c1df2ebce0ce5b224-3238x2160-jpg"
             }
           }
         },
@@ -840,12 +856,25 @@
           "layout": "imageTop",
           "media": {
             "_type": "sectionMedia",
-            "alt": "Hotel Reynard restaurant dining room",
             "image": {
               "_type": "image",
               "asset": {
                 "_type": "reference",
-                "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                "_ref": "image-fb66dede1732bc8b21a7077cf7a4e36a6a1cdb69-4000x2667-jpg"
+              },
+              "crop": {
+                "_type": "sanity.imageCrop",
+                "bottom": 0.2132398762310921,
+                "left": 0.046558874361136766,
+                "right": 0.0631743230934252,
+                "top": 0.36232749040514106
+              },
+              "hotspot": {
+                "_type": "sanity.imageHotspot",
+                "height": 0.3548991100537493,
+                "width": 0.5196272799365583,
+                "x": 0.5218641038797033,
+                "y": 0.5492875567246462
               }
             }
           },
@@ -907,12 +936,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Plates to share at the restaurant",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                  "_ref": "image-3862e50135f3cc10b8980daac70bd55c5e88e5fa-2667x4000-jpg"
                 }
               }
             },
@@ -921,12 +949,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "A striped banquette beside the restaurant window",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                  "_ref": "image-b1cccea7aa29f0d0366f899f9568e661ca49bfe4-2667x4000-jpg"
                 }
               }
             },
@@ -935,12 +962,25 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Hotel Reynard restaurant dining room",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                  "_ref": "image-6f6e95c6ebe55b9a0696a4a16dd49fee1b855fdc-2667x4000-jpg"
+                },
+                "crop": {
+                  "_type": "sanity.imageCrop",
+                  "bottom": 0.1617302593843889,
+                  "left": 0,
+                  "right": 0.1873760115217184,
+                  "top": 0.15974773100729883
+                },
+                "hotspot": {
+                  "_type": "sanity.imageHotspot",
+                  "height": 0.5580613826070141,
+                  "width": 0.8039679865354641,
+                  "x": 0.4106399952105495,
+                  "y": 0.5173636443693468
                 }
               }
             },
@@ -949,12 +989,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Plates to share at the restaurant",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                  "_ref": "image-dce6089bed8cf133149307b72eaabcc3a1d4b7d7-4000x2667-jpg"
                 }
               }
             },
@@ -963,12 +1002,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Hotel Reynard restaurant dining room",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                  "_ref": "image-859ebe8de002bd665d1968853969582971c89744-2667x4000-jpg"
                 }
               }
             },
@@ -977,12 +1015,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "A striped banquette beside the restaurant window",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                  "_ref": "image-5ac8b23ebfea69b539396d185c250b864f5163ab-2667x4000-jpg"
                 }
               }
             },
@@ -991,12 +1028,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Plates to share at the restaurant",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                  "_ref": "image-e797d8182ed58ac26e238a4ceda592c51db37e08-4000x2667-jpg"
                 }
               }
             },
@@ -1005,12 +1041,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Hotel Reynard restaurant dining room",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                  "_ref": "image-2bfdd12695fc25a178098af84c680243c7a40091-2667x4000-jpg"
                 }
               }
             },
@@ -1019,12 +1054,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Plates to share at the restaurant",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                  "_ref": "image-706b0c32c8123e6b5db4b940ba887304383b9259-2667x4000-jpg"
                 }
               }
             },
@@ -1033,12 +1067,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "A striped banquette beside the restaurant window",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                  "_ref": "image-3e980a2e8a96ec2b6eea7e9dce0b9e61129ce002-4000x2667-jpg"
                 }
               }
             }
@@ -1070,12 +1103,26 @@
           "layout": "imageLeft",
           "media": {
             "_type": "sectionMedia",
-            "alt": "A striped banquette beside the restaurant window",
+            "alt": "Digital Gift Cards",
             "image": {
               "_type": "image",
               "asset": {
                 "_type": "reference",
-                "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                "_ref": "image-b970cbef6dd75d837377324ea482bb09b7875d4b-2250x2813-png"
+              },
+              "crop": {
+                "_type": "sanity.imageCrop",
+                "bottom": 0.2559800785190696,
+                "left": 0,
+                "right": 0,
+                "top": 0.2913664196617643
+              },
+              "hotspot": {
+                "_type": "sanity.imageHotspot",
+                "height": 0.45265350181916614,
+                "width": 1,
+                "x": 0.5,
+                "y": 0.5176931705713473
               }
             }
           },
@@ -1100,12 +1147,11 @@
           "layout": "imageTop",
           "media": {
             "_type": "sectionMedia",
-            "alt": "A guest room with a built-in banquette",
             "image": {
               "_type": "image",
               "asset": {
                 "_type": "reference",
-                "_ref": "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg"
+                "_ref": "image-5a382bfd1f9c16d45728640c6e8a065cf5e88973-3239x2160-jpg"
               }
             }
           },
@@ -1207,12 +1253,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "Sunlit seating beside a guest room window",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg"
+                  "_ref": "image-f6b7a72b290a59aa1be602561249b6cc09fc22b6-2160x3083-jpg"
                 }
               }
             },
@@ -1221,12 +1266,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "A chair beside the guest room window",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg"
+                  "_ref": "image-ead86d43916183a3d0d4d8a37b243a9320c8f003-2160x3238-jpg"
                 }
               }
             },
@@ -1235,12 +1279,11 @@
               "_type": "galleryItem",
               "fullWidth": false,
               "layout": "center",
-              "alt": "A guest room with a built-in banquette",
               "image": {
                 "_type": "image",
                 "asset": {
                   "_type": "reference",
-                  "_ref": "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg"
+                  "_ref": "image-a4b75fc70f0cec80b2369f7f1cef675d2bb5d2d4-2160x3239-jpg"
                 }
               }
             }

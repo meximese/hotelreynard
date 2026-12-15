@@ -12,7 +12,7 @@ test('the development scaffold is self-contained apart from retained media', () 
   assert.ok(ids.has('page-demo-stay-and-dine') && ids.has('page-demo-around-the-table'))
   const settings = documents.find((doc) => doc._id === 'siteSettings')
   assert.ok(settings && !('navigation' in settings))
-  assert.equal(assets.filter((id) => id.startsWith('image-')).length, 19)
+  assert.equal(assets.filter((id) => id.startsWith('image-')).length, 36)
   assert.equal(assets.filter((id) => id.startsWith('file-')).length, 1)
 
   function check(value: unknown) {

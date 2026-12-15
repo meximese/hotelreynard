@@ -28,8 +28,9 @@ or deletes media.
 
 The December 15, 2026 scaffold uses the production homepage, Dinner and Lunch, eight reusable
 menu sections, the two updated development demos, and development settings without navigation.
-The homepage and demos reuse existing development photos. The media list contains Sanity IDs
-only. Keep the development export for recovery if the dataset itself is removed.
+The homepage uses all 24 original production images. Seven were already in development
+and 17 were copied from the production export. The media list contains only Sanity IDs.
+Keep both December 15 exports for recovery if the dataset itself is removed.
 
 ## Environment
 
