@@ -51,7 +51,20 @@ export const roomCardFields = groq`
   ${listingCardFields}, status, highlights, isPublicPageEnabled
 `;
 
+// Keep image crop and hotspot on the same object as the optional video URL.
+const mediaProjection = groq`{
+  ...,
+  ...image,
+  "videoUrl": video.asset->url
+}`;
+
 const sectionContentProjection = groq`    ...,
+    _type in ["imageBlock", "imageTextBlock"] => {
+      media${mediaProjection}
+    },
+    _type == "galleryBlock" => {
+      images[]${mediaProjection}
+    },
     _type == "artistFeedBlock" => {
       "artists": (artists[]->{${listingCardFields}})[
         _type == "artist" && defined(slug.current) && slug.current != ""
@@ -78,7 +91,6 @@ const sectionContentProjection = groq`    ...,
       }
     },
     _type == "imageTextBlock" => {
-      ...,
       "callsToAction": callsToAction[]${linkProjection}
     },
     _type == "imageGridBlock" => {
@@ -128,9 +140,8 @@ export const pageSectionsProjection = groq`
 
 export const pageHeroProjection = groq`
   hero{
-    media,
+    media${mediaProjection},
     mobileMedia,
-    caption,
     enableContent,
     title,
     "body": coalesce(string(body), pt::text(body)),

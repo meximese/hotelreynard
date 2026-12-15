@@ -19,7 +19,7 @@ export default defineType({
     defineField({
       name: 'hero',
       title: 'Top hero',
-      description: 'The hero image and optional content shown at the top of the restaurant page.',
+      description: 'An image or video with optional text shown at the top of the restaurant page.',
       type: 'heroBlock',
       group: 'hero',
     }),
@@ -73,7 +73,7 @@ export default defineType({
       cmsName: 'cmsName',
       title: 'title',
       menus: 'menus',
-      media: 'hero.media',
+      media: 'hero.media.image',
     },
     prepare({cmsName, media, menus, title}) {
       const count = Array.isArray(menus) ? menus.length : 0

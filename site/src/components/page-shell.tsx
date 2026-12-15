@@ -3,7 +3,7 @@ import {PortableText} from "@portabletext/react";
 import {ContentSeparator} from "@/components/content-separator";
 import {CtaActions} from "@/components/cta-actions";
 import {portableTextComponents} from "@/components/portable-text";
-import {SanityImageView} from "@/components/sanity-image";
+import {hasMedia, MediaFigure} from "@/components/media-figure";
 import {BuiHeadline, BuiText} from "@/components/ui/typography";
 import type {PageHero, SanityImage} from "@/lib/content/types";
 import {createSanityDataAttribute} from "@/lib/sanity/preview";
@@ -29,7 +29,7 @@ export function PageShell({
   documentType?: string;
   children?: React.ReactNode;
 }) {
-  const image = heroImage ?? hero?.media;
+  const media = heroImage ?? hero?.media;
   const titleAttr =
     documentId && documentType
       ? createSanityDataAttribute({
@@ -57,19 +57,17 @@ export function PageShell({
 
   return (
     <main className="page-shell">
-      {image || hero?.title || hero?.body ? (
+      {hasMedia(media) || hero?.title || hero?.body ? (
         <section className="page-top-hero" data-sanity={heroAttr}>
-          {image ? (
-            <SanityImageView
-              image={image}
-              mobileImage={hero?.mobileMedia}
-              alt={heroImage?.alt || hero?.title || title}
-              width={1800}
-              height={1200}
-              sizes="100vw"
-              className="home-hero-image"
-            />
-          ) : null}
+          <MediaFigure
+            media={media}
+            mobileImage={hero?.mobileMedia}
+            alt={heroImage?.alt || hero?.title || title}
+            width={1800}
+            height={1200}
+            sizes="100vw"
+            mediaClassName="home-hero-image"
+          />
           {hero?.title || hero?.body ? (
             <div className="page-top-hero__caption">
               <BuiText as="span" className="home-hero-name">

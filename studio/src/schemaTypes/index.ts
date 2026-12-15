@@ -53,6 +53,7 @@ import seoImage from './objects/seoImage'
 import sectionBody from './objects/sectionBody'
 import sectionEyebrow from './objects/sectionEyebrow'
 import sectionImage from './objects/sectionImage'
+import sectionMedia from './objects/sectionMedia'
 import sectionTextAlign from './objects/sectionTextAlign'
 import sectionTitle from './objects/sectionTitle'
 import simplePortableText from './objects/simplePortableText'
@@ -97,6 +98,7 @@ export const schemaTypes = [
   sectionBody,
   sectionTextAlign,
   sectionImage,
+  sectionMedia,
   simplePortableText,
   socialLink,
   standardPortableText,

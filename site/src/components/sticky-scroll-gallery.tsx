@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ImageFigure } from "@/components/image-figure";
+import { MediaFigure } from "@/components/media-figure";
 import { BuiText } from "@/components/ui/typography";
-import type { SanityImage } from "@/lib/content/types";
+import type { GalleryItem } from "@/lib/content/types";
 
 const SCROLL_SPEED_MULTIPLIER = 1.8;
 const START_DELAY_FRACTION = 0.08;
@@ -26,7 +26,7 @@ export function StickyScrollGallery({
 }: {
   showGalleryProgress?: boolean;
   title?: string;
-  images: SanityImage[];
+  images: GalleryItem[];
 }) {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const stickyRef = useRef<HTMLDivElement | null>(null);
@@ -164,16 +164,16 @@ export function StickyScrollGallery({
         <div ref={trackRef} className="sticky-gallery__track">
           {images.map((image, index) => (
             <div
-              key={`${image.asset?._ref || "image"}-${index}`}
+              key={image._key || index}
               className={`sticky-gallery__item ${index % 2 === 1 ? "is-portrait" : "is-landscape"}`}
             >
-              <ImageFigure
-                image={image}
-                alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
+              <MediaFigure
+                media={image}
+                alt={`${title || "Gallery"} item ${index + 1}`}
                 width={1400}
                 height={1100}
                 sizes="(max-width: 900px) 80vw, 40vw"
-                imageClassName="sticky-gallery__image"
+                mediaClassName="sticky-gallery__image"
               />
             </div>
           ))}

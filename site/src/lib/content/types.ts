@@ -15,7 +15,15 @@ export interface SanityImage extends Image {
   credit?: string;
 }
 
-export interface GalleryImage extends SanityImage {
+export interface SanityMedia extends SanityImage {
+  videoUrl?: string | null;
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  controls?: boolean;
+}
+
+export interface GalleryItem extends SanityMedia {
   _key?: string;
   size?: "big" | "small";
   fullWidth?: boolean;
@@ -160,8 +168,8 @@ export interface PageSection {
   textAlign?: "left" | "center" | "right";
   showGalleryHeader?: boolean;
   showGalleryProgress?: boolean;
-  media?: SanityImage;
-  images?: GalleryImage[];
+  media?: SanityMedia;
+  images?: GalleryItem[];
   cards?: ImageGridCard[];
   items?: string[];
   questions?: FaqItem[];
@@ -182,9 +190,8 @@ export interface PageSection {
 
 export interface PageHero {
   enableContent?: boolean;
-  media?: SanityImage;
+  media?: SanityMedia;
   mobileMedia?: SanityImage;
-  caption?: string;
   title?: string;
   body?: string;
   callsToAction?: SanityLink[];

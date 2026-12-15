@@ -1,7 +1,7 @@
-import { ImageFigure } from "@/components/image-figure";
-import type { GalleryImage } from "@/lib/content/types";
+import { MediaFigure } from "@/components/media-figure";
+import type { GalleryItem } from "@/lib/content/types";
 
-function getCustomGalleryLayout(image: GalleryImage) {
+function getCustomGalleryLayout(image: GalleryItem) {
   if (image.fullWidth) {
     return "wide";
   }
@@ -18,7 +18,7 @@ export function CustomGallerySection({
   images,
 }: {
   title?: string;
-  images: GalleryImage[];
+  images: GalleryItem[];
 }) {
   return (
     <div aria-label={title || "Gallery"}>
@@ -28,12 +28,12 @@ export function CustomGallerySection({
 
           return (
             <div
-              key={`${image.asset?._ref || "image"}-${index}`}
+              key={image._key || index}
               className={`gallery-custom__item gallery-custom__item--${layout}`}
             >
-              <ImageFigure
-                image={image}
-                alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
+              <MediaFigure
+                media={image}
+                alt={`${title || "Gallery"} item ${index + 1}`}
                 width={1600}
                 height={1200}
                 sizes={
@@ -43,7 +43,7 @@ export function CustomGallerySection({
                       ? "(max-width: 767px) 100vw, 50vw"
                       : "(max-width: 767px) 100vw, 50vw"
                 }
-                imageClassName="gallery-image"
+                mediaClassName="gallery-image"
               />
             </div>
           );

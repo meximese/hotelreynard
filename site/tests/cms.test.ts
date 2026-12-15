@@ -1088,3 +1088,92 @@ test("room, offer and artist pages render the introduction and ordered sections"
     assert.doesNotMatch(html, /Private section/);
   }
 });
+
+test("media resolves Sanity files in heroes, mixed galleries, split sections and reusable columns", async () => {
+  const url = "https://cdn.sanity.io/files/example/production/clip.mp4";
+  const file = { _type: "sanity.fileAsset", _id: "file-clip-mp4", url };
+  const media = {
+    video: { asset: { _type: "reference", _ref: file._id } },
+    alt: "Fountain in the courtyard",
+    caption: "At dusk",
+    credit: "Hotel Reynard",
+  };
+  const image = {
+    asset: { _ref: "image-abc-1200x800-jpg", _type: "reference" },
+    crop: { top: 0.25, bottom: 0, left: 0, right: 0 },
+    hotspot: { x: 0.4, y: 0.6 },
+  };
+  const reusable = {
+    _id: "feature",
+    _type: "reusableSection",
+    sections: [{ _key: "clip", _type: "imageBlock", media }],
+  };
+  const page = {
+    _id: "page",
+    _type: "page",
+    title: "Courtyard",
+    hero: { media },
+    sections: [
+      { _type: "imageTextBlock", title: "An evening outside", media },
+      {
+        _type: "galleryBlock",
+        images: [
+          { _key: "still", image, alt: "The garden" },
+          { _key: "film", ...media, image, fullWidth: true },
+        ],
+      },
+      {
+        _type: "layoutRow",
+        columns: [{ content: [{ _type: "reference", _ref: reusable._id }] }],
+      },
+    ],
+  };
+  const query = parse(`*[_id == "page"][0]{..., ${pageHeroProjection}, ${pageSectionsProjection}}`);
+  const result = await (await evaluate(query, { dataset: [file, page, reusable] })).get();
+  const [split, gallery, row] = result.sections;
+  assert.equal(result.hero.media.videoUrl, url);
+  assert.equal(split.media.videoUrl, url);
+  assert.equal(row.columns[0].content[0].media.videoUrl, url);
+  const [still, film] = gallery.images;
+  assert.equal(still.videoUrl, null);
+  assert.equal(still.alt, "The garden");
+  assert.deepEqual(still.crop, image.crop);
+  assert.equal(film.videoUrl, url);
+  assert.deepEqual(film.asset, image.asset);
+  assert.deepEqual(film.hotspot, image.hotspot);
+  assert.equal(film.fullWidth, true);
+  assert.equal(film._key, "film");
+
+  const html = renderToStaticMarkup(createElement(PageTemplate, {
+    document: { ...result, sections: [split, row] },
+  }));
+  assert.equal(html.match(/<video /g)?.length, 3);
+  assert.match(html, /aria-label="Fountain in the courtyard"/);
+  assert.match(html, /src="https:\/\/cdn.sanity.io\/files\/example\/production\/clip.mp4"/);
+  assert.match(html, /controls=""/);
+  assert.match(html, /playsInline=""/i);
+  assert.doesNotMatch(html, / muted=""| loop=""/);
+  assert.match(html, /At dusk/);
+  assert.match(html, /Hotel Reynard/);
+});
+
+test("every gallery layout shows video-only items and provides playback without full controls", () => {
+  const clip = {
+    _key: "clip",
+    videoUrl: "https://cdn.sanity.io/files/example/production/clip.mp4",
+    autoplay: true,
+    loop: true,
+    muted: false,
+    controls: false,
+  };
+  for (const displayMode of ["grid", "repeater", "stickyScroll", "vertical", "custom"] as const) {
+    const html = renderToStaticMarkup(createElement(PageSections, {
+      sections: [{ _type: "galleryBlock", displayMode, images: [{}, clip] }],
+    }));
+    assert.equal(html.match(/<figure /g)?.length, 1, displayMode);
+    assert.match(html, /<video .*muted=""/, displayMode);
+    assert.match(html, / loop=""/);
+    assert.doesNotMatch(html, / controls=""/);
+    assert.match(html, /aria-label="Play video"/);
+  }
+});

@@ -4,7 +4,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import sharp from 'sharp';
 import {PageSections} from '../../site/src/components/page-sections';
-import {ImageFigure} from '../../site/src/components/image-figure';
+import {MediaFigure} from '../../site/src/components/media-figure';
 import {RoomCard} from '../../site/src/components/room-card';
 import {OfferCard} from '../../site/src/components/offer-card';
 import {ArtistCard} from '../../site/src/components/artist-card';
@@ -20,10 +20,15 @@ const photo: SanityImage = {
   credit: 'Sample project photography',
 };
 const render = (sections: PageSection[]) => renderToStaticMarkup(<PageSections sections={sections}/>);
-assert.equal(renderToStaticMarkup(<ImageFigure/>), '');
-assert.ok(!renderToStaticMarkup(<ImageFigure image={{...photo, caption: undefined, credit: undefined}}/>).includes('<figcaption'));
-assert.ok(renderToStaticMarkup(<ImageFigure image={photo}/>).includes('<figcaption'));
-assert.ok(renderToStaticMarkup(<ImageFigure image={{...photo, alt: ''}}/>).includes('alt=""'));
+assert.equal(renderToStaticMarkup(<MediaFigure/>), '');
+assert.ok(!renderToStaticMarkup(<MediaFigure media={{...photo, caption: undefined, credit: undefined}}/>).includes('<figcaption'));
+assert.ok(renderToStaticMarkup(<MediaFigure media={photo}/>).includes('<figcaption'));
+assert.ok(renderToStaticMarkup(<MediaFigure media={{...photo, alt: ''}}/>).includes('alt=""'));
+
+const film = renderToStaticMarkup(<MediaFigure media={{...photo, videoUrl: 'https://cdn.sanity.io/files/demo/production/clip.mp4'}}/>);
+assert.match(film, /<video .*poster="https:\/\/cdn.sanity.io\/images\//);
+assert.ok(!film.includes('<img'));
+assert.ok(film.includes('<figcaption'));
 
 const samples: Array<{id: string; section: PageSection}> = [];
 for (const layout of ['imageLeft', 'imageRight', 'imageTop', 'imageBottom'] as const) {

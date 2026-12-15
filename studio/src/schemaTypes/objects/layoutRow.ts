@@ -65,7 +65,7 @@ export default defineType({
             defineField({
               name: 'content',
               title: 'Content',
-              description: 'Add blocks that fill this column. Image + Text, grids, feeds, and galleries belong outside layout rows.',
+              description: 'Add blocks that fill this column. Media + Text, grids, feeds, and galleries belong outside layout rows.',
               type: 'array',
               of: [...columnSectionMembers, reusableSectionMember],
               options: {insertMenu: {filter: true, views: sectionInsertMenu.views}},

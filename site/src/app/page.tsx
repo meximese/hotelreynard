@@ -4,7 +4,7 @@ import { ContentSeparator } from "@/components/content-separator";
 import { CtaActions } from "@/components/cta-actions";
 import { portableTextComponents } from "@/components/portable-text";
 import { PageSections } from "@/components/page-sections";
-import { SanityImageView } from "@/components/sanity-image";
+import { hasMedia, MediaFigure } from "@/components/media-figure";
 import { SplashLayoutScaffold } from "@/components/splash/SplashLayoutScaffold";
 import { BuiText } from "@/components/ui/typography";
 import {
@@ -40,24 +40,17 @@ export default async function HomePage() {
   return (
     <SplashLayoutScaffold menu={resolveNavigationMenu(settings)}>
       <main className="home-shell">
-        {page.hero?.media && (
+        {hasMedia(page.hero?.media) && (
           <section className="page-top-hero" data-sanity={heroAttr}>
-            <SanityImageView
-              image={page.hero.media}
+            <MediaFigure
+              media={page.hero.media}
               mobileImage={page.hero.mobileMedia}
               alt={page.hero.title || page.title}
               width={1800}
               height={1200}
               sizes="100vw"
-              className="home-hero-image"
+              mediaClassName="home-hero-image"
             />
-            {page.hero.caption && (
-              <div className="page-top-hero__caption">
-                <BuiText as="span" className="home-hero-name">
-                  {page.hero.caption}
-                </BuiText>
-              </div>
-            )}
             {page.hero.enableContent && (
               <div className="page-top-hero__caption">
                 <BuiText as="span" className="home-hero-name">

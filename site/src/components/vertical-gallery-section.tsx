@@ -1,28 +1,28 @@
-import { ImageFigure } from "@/components/image-figure";
-import type { GalleryImage } from "@/lib/content/types";
+import { MediaFigure } from "@/components/media-figure";
+import type { GalleryItem } from "@/lib/content/types";
 
 export function VerticalGallerySection({
   title,
   images,
 }: {
   title?: string;
-  images: GalleryImage[];
+  images: GalleryItem[];
 }) {
   return (
     <div aria-label={title || "Gallery"}>
       <div className="gallery-vertical">
         {images.map((image, index) => (
           <div
-            key={`${image.asset?._ref || "image"}-${index}`}
+            key={image._key || index}
             className={`gallery-vertical__item${image.fullWidth ? " gallery-vertical__item--full" : ""}`}
           >
-            <ImageFigure
-              image={image}
-              alt={image.alt || `${title || "Gallery"} image ${index + 1}`}
+            <MediaFigure
+              media={image}
+              alt={`${title || "Gallery"} item ${index + 1}`}
               width={1400}
               height={1100}
               sizes={image.fullWidth ? "100vw" : "(max-width: 767px) 100vw, 50vw"}
-              imageClassName="gallery-image"
+              mediaClassName="gallery-image"
             />
           </div>
         ))}
