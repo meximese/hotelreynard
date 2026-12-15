@@ -16,7 +16,8 @@ test('the same media fields are available in heroes, media blocks, split blocks 
   assert.ok('fields' in item && item.fields)
   assert.deepEqual(item.fields.slice(0, media.fields.length), media.fields)
   assert.ok(item.validation)
-  assert.ok(block.fields.find(({name}) => name === 'media')?.validation)
+  const mediaField = block.fields.find(({name}) => name === 'media')
+  assert.ok(mediaField && 'validation' in mediaField && mediaField.validation)
 })
 
 test('required media accepts an image, a video, or both, and rejects empty settings', () => {

@@ -51,6 +51,7 @@ Studio config lives in [sanity.config.ts](/Users/vinh/dev/reynard/hotelreynard/s
 
 ## Notes
 
-- Studio is currently on `sanity@6`.
-- Presentation is configured in `sanity.config.ts`.
+- Studio uses Sanity 7 and requires Node.js 22.21 or later.
+- Both Studios use [src/config.ts](src/config.ts) for Presentation, plugins and schemas.
+  See [Embedded Studio](../README.md#embedded-studio) for the Next.js route.
 - Shared schema primitives live under `src/schemaTypes/objects`.

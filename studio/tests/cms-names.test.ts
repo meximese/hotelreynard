@@ -24,7 +24,7 @@ test('each link target has a separate optional CMS name and a public title', () 
     const entry = schema(type)
     const field = entry.fields.find(({name}) => name === 'cmsName')
     assert.equal(field?.title, 'CMS Name', type)
-    assert.equal(field?.validation, undefined)
+    assert.ok(field && !('validation' in field && field.validation))
     assert.ok(entry.fields.some(({name}) => name === 'title'))
     const display = (data: Record<string, string>) => preview(entry.preview, data).title
     assert.equal(display({cmsName: 'Staff', title: 'Public'}), 'Staff')

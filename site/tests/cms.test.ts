@@ -782,6 +782,14 @@ test("spacing preserves explicit zero and emits only recognized design tokens", 
   );
 });
 
+test("Studio routes stay out of the public sitemap and CMS redirects", () => {
+  const studio = { _id: "studio", _type: "page", slug: { current: "studio" } };
+  assert.deepEqual(buildSitemap([studio], "https://hotel.example"), []);
+  for (const source of ["/studio", "/studio/structure"]) {
+    assert.equal(resolveCmsRedirect(source, [{ source, destination: "/" }]), undefined);
+  }
+});
+
 test("redirects collapse chains, preserve temporary status, and reject cycles and unsafe addresses", () => {
   assert.deepEqual(
     resolveCmsRedirect("/old/", [

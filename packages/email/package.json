@@ -12,7 +12,7 @@
     "preview:build": "tsc --project tsconfig.preview.json && node --experimental-specifier-resolution=node .preview-build/scripts/render-previews.js"
   },
   "dependencies": {
-    "@portabletext/types": "^2.0.15",
+    "@portabletext/types": "^4.0.3",
     "@react-email/components": "^1.0.5",
     "@react-email/render": "^2.0.3",
     "react": "^19.2.4",
