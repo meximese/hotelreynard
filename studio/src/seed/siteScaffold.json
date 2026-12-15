@@ -1,0 +1,2837 @@
+{
+  "assets": [
+    "file-7838acfd320ce4bb303be274e068dced7041f801-mp4",
+    "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg",
+    "image-0a841a645c48605b14464e25c67cab321405aeff-939x700-png",
+    "image-0cdf31c1bd2ab5a7f21d4059dda55bbe1b0af39e-779x925-png",
+    "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg",
+    "image-3bf1675fc16f969bfde916a7bd7c2afa3e49dadb-1307x417-png",
+    "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg",
+    "image-476aab8de0f4f9a7f2bed2df4215d965409ea97d-3871x5162-jpg",
+    "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg",
+    "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png",
+    "image-692c686b7fe212ecbc56463542ec39691614aa40-3781x5672-jpg",
+    "image-8d18e227b818d2a07dc5d02ef325e862df5b7322-626x950-png",
+    "image-8d34952522f97eee5b8fdeae948d29695548aab6-3986x5979-jpg",
+    "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg",
+    "image-9624127d3db878cb4a8f1363afcca37c841a4c28-647x775-png",
+    "image-98be854a105cea3b0f1148d75462d9fb4a264f14-3781x5672-jpg",
+    "image-b198d64891f06a5045bcbb8e274c6f5d031d1e10-3966x5950-jpg",
+    "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg",
+    "image-e5c1adf050c26d5400b81f142b0f1052a8f8d45f-5823x3882-jpg",
+    "image-faba5fbfe31f1e16919f890f3f31f38d19ec565d-699x637-png"
+  ],
+  "documents": [
+    {
+      "_id": "siteSettings",
+      "_type": "siteSettings",
+      "announcement": "Open everyday, 11:00 am to 10:00 pm",
+      "hotel": {
+        "_type": "businessDetails",
+        "address": {
+          "locality": "Troutdale",
+          "postalCode": "97060",
+          "region": "Oregon",
+          "street": "302 Historic Columbia River Highway"
+        },
+        "name": "Hotel Reynard",
+        "phone": "503-755-5302"
+      },
+      "restaurant": {
+        "_type": "businessDetails",
+        "address": {
+          "locality": "Troutdale",
+          "postalCode": "97060",
+          "region": "Oregon",
+          "street": "302 E Historic Columbia River Highway"
+        },
+        "hours": {
+          "_type": "businessHours",
+          "entries": [
+            {
+              "_key": "51ff7dca5dff",
+              "hours": "11am - 10pm",
+              "label": "Open daily"
+            },
+            {
+              "_key": "64b1bbb6e659",
+              "hours": "11am - 3pm",
+              "label": "Lunch"
+            },
+            {
+              "_key": "0ce43866ab5d",
+              "hours": "4pm - close",
+              "label": "Dinner"
+            },
+            {
+              "_key": "c05bc879d7c8",
+              "days": "Saturday and Sunday",
+              "hours": "9am - 3pm",
+              "label": "Brunch",
+              "note": "Brunch starts November 21"
+            }
+          ]
+        },
+        "name": "Hotel Reynard",
+        "phone": "503-755-5302",
+        "tagline": "Neighborhood restaurant"
+      },
+      "seo": {
+        "_type": "seo",
+        "metaDescription": "Eight cozy rooms atop a little bar and restaurant in historic downtown Troutdale, Oregon. Open every day lunch and dinner.",
+        "metaTitle": "Hotel Reynard Restaurant Troutdale Oregon",
+        "noIndex": false
+      },
+      "siteTitle": "Hotel Reynard"
+    },
+    {
+      "_id": "3cefb612-f419-4c9e-b7e3-cc2d3967d5cd",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Dinner - Starters",
+      "sections": [
+        {
+          "_key": "first",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "little-oysters",
+              "_type": "menuItem",
+              "description": "lemon, fresh horseradish, mignonette",
+              "multiplePrices": true,
+              "name": "Little Oysters*",
+              "prices": [
+                {
+                  "_key": "5iCgK7UtP498L54H6BR9Gt",
+                  "_type": "menuPrice",
+                  "amount": 19,
+                  "label": "half"
+                },
+                {
+                  "_key": "5iCgK7UtP498L54H6BR9Ip",
+                  "_type": "menuPrice",
+                  "amount": 38,
+                  "label": "whole"
+                }
+              ]
+            },
+            {
+              "_key": "bread-herb-butter",
+              "_type": "menuItem",
+              "description": "Fressen sourdough, hôtel butter",
+              "multiplePrices": false,
+              "name": "Bread & Herb Butter",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 7
+              }
+            },
+            {
+              "_key": "chanterelles-soft-leeks-toast",
+              "_type": "menuItem",
+              "description": "arugula salad, honey vinegar",
+              "multiplePrices": false,
+              "name": "Chanterelles & Soft Leeks on Toast",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            },
+            {
+              "_key": "corn-crumpets-deviled-crab",
+              "_type": "menuItem",
+              "description": "Dungeness crab, mustard, chives",
+              "multiplePrices": false,
+              "name": "Corn Crumpets with Deviled Crab",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 17
+              }
+            }
+          ],
+          "title": "First"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-dinner-vegetables-and-salads",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Dinner - Vegetables and Salads",
+      "sections": [
+        {
+          "_key": "vegetables-and-salads",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "tomato-braised-winter-squash",
+              "_type": "menuItem",
+              "description": "leeks and olive oil",
+              "multiplePrices": false,
+              "name": "Tomato-Braised Winter Squash",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 13
+              }
+            },
+            {
+              "_key": "white-beans-winter-greens",
+              "_type": "menuItem",
+              "description": "great northern, lemon, olive oil",
+              "multiplePrices": false,
+              "name": "White Beans & Winter Greens",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            },
+            {
+              "_key": "crisp-greens-roasted-almonds",
+              "_type": "menuItem",
+              "description": "frisée, quince dressing, Spanish cheese",
+              "multiplePrices": false,
+              "name": "Crisp Greens & Roasted Almonds",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 17
+              }
+            },
+            {
+              "_key": "salad-greens-beets",
+              "_type": "menuItem",
+              "description": "local lettuces, fresh horseradish",
+              "multiplePrices": false,
+              "name": "Salad of Greens with Beets",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            },
+            {
+              "_key": "lemon-roasted-potatoes",
+              "_type": "menuItem",
+              "description": "garlic and chicken stock",
+              "multiplePrices": false,
+              "name": "Lemon-Roasted Potatoes",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            }
+          ],
+          "title": "Vegetables and Salads"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-dinner-fish-pasta-supper",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Dinner - Fish, Pasta and Supper",
+      "sections": [
+        {
+          "_key": "fish-pasta-supper",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "mussel-stew",
+              "_type": "menuItem",
+              "description": "tomato, anchovy, spicy piri piri, grilled sourdough",
+              "multiplePrices": false,
+              "name": "Mussel Stew"
+            },
+            {
+              "_key": "squid-ink-fideos",
+              "_type": "menuItem",
+              "description": "fresh squid, fennel sausage, aioli",
+              "multiplePrices": false,
+              "name": "Squid Ink Fideos",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 21
+              }
+            },
+            {
+              "_key": "fusilloni-fennel-pesto",
+              "_type": "menuItem",
+              "description": "walnuts, ricotta salata",
+              "multiplePrices": false,
+              "name": "Fusilloni Pasta with Fennel Pesto",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 25
+              }
+            },
+            {
+              "_key": "roast-chicken-warm-bread-salad",
+              "_type": "menuItem",
+              "description": "mustard greens, plumped currants",
+              "multiplePrices": true,
+              "name": "Roast Chicken with Warm Bread Salad",
+              "prices": [
+                {
+                  "_key": "5iCgK7UtP498L54H6BR9Kl",
+                  "_type": "menuPrice",
+                  "amount": 27,
+                  "label": "half"
+                },
+                {
+                  "_key": "5iCgK7UtP498L54H6BR9Mh",
+                  "_type": "menuPrice",
+                  "amount": 42,
+                  "label": "whole"
+                }
+              ]
+            },
+            {
+              "_key": "whole-trout-charcoal",
+              "_type": "menuItem",
+              "description": "crazy water, garlic, oregano and parsley",
+              "multiplePrices": false,
+              "name": "Whole Trout over Charcoal",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 34
+              }
+            },
+            {
+              "_key": "grilled-beef-crisp-potatoes",
+              "_type": "menuItem",
+              "description": "chuck flap, little smashed fried potatoes",
+              "multiplePrices": false,
+              "name": "Grilled Beef & Crisp Potatoes",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 36
+              }
+            }
+          ],
+          "title": "Fish, Pasta and Supper"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-dinner-cocktails",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Dinner - Cocktails",
+      "sections": [
+        {
+          "_key": "cocktails",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "girl-next-door",
+              "_type": "menuItem",
+              "description": "vodka, passion fruit, aperitivo, lime, vanilla",
+              "multiplePrices": false,
+              "name": "Girl Next Door",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "bramble",
+              "_type": "menuItem",
+              "description": "gin, lemon, crème de mûre",
+              "multiplePrices": false,
+              "name": "Bramble",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "pineapple-queens-park-swizzle",
+              "_type": "menuItem",
+              "description": "white rum, mint, pineapple, lime, bitters",
+              "multiplePrices": false,
+              "name": "Pineapple Queen's Park Swizzle",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "granny-mamie-taylor",
+              "_type": "menuItem",
+              "description": "applejack, scotch, ginger, lemon, soda",
+              "multiplePrices": false,
+              "name": "Granny Mamie Taylor",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "infante",
+              "_type": "menuItem",
+              "description": "blanco tequila, lime, orgeat",
+              "multiplePrices": false,
+              "name": "Infante",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "towanda",
+              "_type": "menuItem",
+              "description": "vodka, dry vermouth, pickled green tomato",
+              "multiplePrices": false,
+              "name": "Towanda!",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "white-negroni",
+              "_type": "menuItem",
+              "description": "gin, blanc vermouth, gentian liqueur",
+              "multiplePrices": false,
+              "name": "White Negroni",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "husband",
+              "_type": "menuItem",
+              "description": "blanco tequila, strawberry aperitif, aperitivo",
+              "multiplePrices": false,
+              "name": "Husband",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "red-hook",
+              "_type": "menuItem",
+              "description": "rye, sweet vermouth, maraschino",
+              "multiplePrices": false,
+              "name": "Red Hook",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "fox-river",
+              "_type": "menuItem",
+              "description": "Bourbon, cacao, peach bitters",
+              "multiplePrices": false,
+              "name": "Fox River",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            }
+          ],
+          "title": "Cocktails"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-lunch-to-begin",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Lunch - To Begin",
+      "sections": [
+        {
+          "_key": "to-begin",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "little-oysters",
+              "_type": "menuItem",
+              "description": "lemon, fresh horseradish, mignonette",
+              "multiplePrices": false,
+              "name": "Little Oysters*",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 19,
+                "label": "half dozen"
+              }
+            },
+            {
+              "_key": "white-cheese-pickled-vegetables",
+              "_type": "menuItem",
+              "description": "olive oil, toasted sourdough",
+              "multiplePrices": false,
+              "name": "White Cheese & Pickled Vegetables",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 12
+              }
+            },
+            {
+              "_key": "salad-greens-beets",
+              "_type": "menuItem",
+              "description": "celery, fresh horseradish",
+              "multiplePrices": false,
+              "name": "Salad of Greens with Beets",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            },
+            {
+              "_key": "crisp-greens-roasted-almonds",
+              "_type": "menuItem",
+              "description": "frisée, quince dressing, Spanish cheese",
+              "multiplePrices": false,
+              "name": "Crisp Greens & Roasted Almonds",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            },
+            {
+              "_key": "smoked-fish-spread",
+              "_type": "menuItem",
+              "description": "crudités and herbs",
+              "multiplePrices": false,
+              "name": "Smoked Fish Spread"
+            },
+            {
+              "_key": "chanterelles-soft-leeks-toast",
+              "_type": "menuItem",
+              "description": "arugula salad, honey vinegar",
+              "multiplePrices": false,
+              "name": "Chanterelles & Soft Leeks on Toast",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 15
+              }
+            }
+          ],
+          "title": "To Begin"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-lunch-sandwiches",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Lunch - Sandwiches",
+      "sections": [
+        {
+          "_key": "sandwiches",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "country-club",
+              "_type": "menuItem",
+              "description": "turkey, smoked ham, lettuce and aioli",
+              "multiplePrices": false,
+              "name": "“Country Club”",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 22
+              }
+            },
+            {
+              "_key": "avocado-cheddar",
+              "_type": "menuItem",
+              "description": "sprouts, pickled vegetables, sourdough",
+              "multiplePrices": false,
+              "name": "Avocado & Cheddar",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 23
+              }
+            },
+            {
+              "_key": "the-eagle",
+              "_type": "menuItem",
+              "description": "grilled beef, red-wine onions, aioli, a warm roll",
+              "multiplePrices": false,
+              "name": "The Eagle",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 26
+              }
+            }
+          ],
+          "title": "Sandwiches"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-lunch-and-more",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Lunch - And More",
+      "sections": [
+        {
+          "_key": "and-more",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "mussel-stew",
+              "_type": "menuItem",
+              "description": "tomato, anchovy, spicy piri piri, grilled sourdough",
+              "multiplePrices": false,
+              "name": "Mussel Stew"
+            },
+            {
+              "_key": "chicken-paillard",
+              "_type": "menuItem",
+              "description": "frisée, fennel, radishes and herbs",
+              "multiplePrices": false,
+              "name": "Chicken Paillard",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 30
+              }
+            },
+            {
+              "_key": "fusilloni-fennel-pesto",
+              "_type": "menuItem",
+              "description": "toasted walnuts, ricotta salata",
+              "multiplePrices": false,
+              "name": "Fusilloni Pasta with Fennel Pesto",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 25
+              }
+            },
+            {
+              "_key": "cold-sesame-noodles",
+              "_type": "menuItem",
+              "description": "celery, carrots, scallions, tahini. Add Dungeness crab for $6",
+              "multiplePrices": false,
+              "name": "Cold Sesame Noodles",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 24
+              }
+            }
+          ],
+          "title": "And More"
+        }
+      ]
+    },
+    {
+      "_id": "menu-section-lunch-cocktails",
+      "_type": "reusableSection",
+      "cmsName": "Menu - Lunch - Cocktails",
+      "sections": [
+        {
+          "_key": "cocktails",
+          "_type": "menuSection",
+          "items": [
+            {
+              "_key": "bloody-mary",
+              "_type": "menuItem",
+              "description": "vodka, tomato, lemon, seasonings, spices",
+              "multiplePrices": false,
+              "name": "Bloody Mary",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "little-prince",
+              "_type": "menuItem",
+              "description": "grapefruit, blanco tequila, aperitivo",
+              "multiplePrices": false,
+              "name": "Little Prince",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "corpse-reviver-no-blue",
+              "_type": "menuItem",
+              "description": "gin, lemon, quinquina, curaçao",
+              "multiplePrices": false,
+              "name": "Corpse Reviver No. Blue",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "pimms-cup",
+              "_type": "menuItem",
+              "description": "our Pimm's, ginger, citrus, bubbles",
+              "multiplePrices": false,
+              "name": "Pimm's Cup",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            },
+            {
+              "_key": "air-mail",
+              "_type": "menuItem",
+              "description": "rum, lime, honey, bubbles",
+              "multiplePrices": false,
+              "name": "Air Mail",
+              "price": {
+                "_type": "menuPrice",
+                "amount": 14
+              }
+            }
+          ],
+          "title": "Cocktails"
+        }
+      ]
+    },
+    {
+      "_id": "menu-dinner",
+      "_type": "menu",
+      "sections": [
+        {
+          "_type": "flowColumns",
+          "_key": "dinner-menu",
+          "columnCount": 2,
+          "contentWidth": "document",
+          "gap": "grid05",
+          "blocks": [
+            {
+              "_key": "first",
+              "_type": "reference",
+              "_ref": "3cefb612-f419-4c9e-b7e3-cc2d3967d5cd"
+            },
+            {
+              "_key": "vegetables-and-salads",
+              "_type": "reference",
+              "_ref": "menu-section-dinner-vegetables-and-salads"
+            },
+            {
+              "_key": "fish-pasta-supper",
+              "_type": "reference",
+              "_ref": "menu-section-dinner-fish-pasta-supper"
+            },
+            {
+              "_key": "cocktails",
+              "_type": "reference",
+              "_ref": "menu-section-dinner-cocktails"
+            }
+          ]
+        }
+      ],
+      "slug": {
+        "_type": "slug",
+        "current": "dinner"
+      },
+      "title": "Dinner"
+    },
+    {
+      "_id": "menu-lunch",
+      "_type": "menu",
+      "sections": [
+        {
+          "_type": "flowColumns",
+          "_key": "lunch-menu",
+          "columnCount": 2,
+          "contentWidth": "document",
+          "gap": "grid05",
+          "blocks": [
+            {
+              "_key": "to-begin",
+              "_type": "reference",
+              "_ref": "menu-section-lunch-to-begin"
+            },
+            {
+              "_key": "sandwiches",
+              "_type": "reference",
+              "_ref": "menu-section-lunch-sandwiches"
+            },
+            {
+              "_key": "and-more",
+              "_type": "reference",
+              "_ref": "menu-section-lunch-and-more"
+            },
+            {
+              "_key": "cocktails",
+              "_type": "reference",
+              "_ref": "menu-section-lunch-cocktails"
+            }
+          ]
+        }
+      ],
+      "slug": {
+        "_type": "slug",
+        "current": "lunch"
+      },
+      "title": "Lunch"
+    },
+    {
+      "_id": "homePage",
+      "_type": "homePage",
+      "hero": {
+        "_type": "heroBlock",
+        "enableContent": false,
+        "media": {
+          "_type": "sectionMedia",
+          "alt": "Sunlit seating beside a guest room window",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg"
+            }
+          }
+        },
+        "mobileMedia": {
+          "_type": "sectionImage",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg"
+          }
+        },
+        "textAlign": "center"
+      },
+      "sections": [
+        {
+          "_key": "a5c0d7dd8d24",
+          "_type": "richTextBlock",
+          "content": [
+            {
+              "_key": "c786ce4f6293",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "e1961b56dbef",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Hotel Reynard is an eight-room hotel above a neighborhood restaurant in Historic Downtown Troutdale. The building has served the town for a century; now it serves you for your date night dinner, your weekend away from Portland, or your exploration of the Columbia River Gorge."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "eyebrow": "Historic Downtown Troutdale",
+          "textAlign": "center",
+          "title": "HÔTEL REYNARD"
+        },
+        {
+          "_key": "016d26c74aee",
+          "_type": "imageTextBlock",
+          "body": "The Restaurant and Bar on the ground floor of the Hotel Reynard serves locals, travelers, and hotel guests in Historic Downtown Troutdale. The menu showcases the best of Oregon's vegetables, fruits, and seafood, changing with the seasons; bright, fresh flavors in dishes built for sharing and celebrating. The bar serves classic cocktails alongside a concise list of wine, beer, and spirits.",
+          "callsToAction": [
+            {
+              "_key": "7038ac323b5e",
+              "_type": "button",
+              "label": "Lunch Menu",
+              "linkType": "internal",
+              "openInNewTab": false,
+              "reference": {
+                "_type": "reference",
+                "_ref": "menu-lunch"
+              }
+            },
+            {
+              "_key": "2522c640cf27",
+              "_type": "button",
+              "label": "Dinner Menu",
+              "linkType": "internal",
+              "openInNewTab": false,
+              "reference": {
+                "_type": "reference",
+                "_ref": "menu-dinner"
+              }
+            }
+          ],
+          "eyebrow": "Downstairs",
+          "layout": "imageTop",
+          "media": {
+            "_type": "sectionMedia",
+            "alt": "Hotel Reynard restaurant dining room",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+              }
+            }
+          },
+          "textAlign": "center",
+          "title": "THE RESTAURANT"
+        },
+        {
+          "_key": "b44981d2f975",
+          "_type": "richTextBlock",
+          "content": [
+            {
+              "_key": "fde3e1e3b4ed",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "a02103aed223",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Brunch every weekend, 9:00 am until 3:00 pm - Brunch "
+                },
+                {
+                  "_key": "2648bea29431",
+                  "_type": "span",
+                  "marks": [
+                    "599b9232fbf2"
+                  ],
+                  "text": "Menu"
+                },
+                {
+                  "_key": "b57bdafa75c3",
+                  "_type": "span",
+                  "marks": [],
+                  "text": " "
+                }
+              ],
+              "markDefs": [
+                {
+                  "_key": "599b9232fbf2",
+                  "_type": "link",
+                  "href": "https://hotelreynard.com/menus/brunch",
+                  "linkType": "external",
+                  "openInNewTab": false
+                }
+              ],
+              "style": "normal"
+            }
+          ],
+          "textAlign": "center",
+          "title": "Brunch "
+        },
+        {
+          "_key": "e10d535e6445",
+          "_type": "galleryBlock",
+          "displayMode": "grid",
+          "eyebrow": "Food",
+          "images": [
+            {
+              "_key": "4ccea3047194",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Plates to share at the restaurant",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                }
+              }
+            },
+            {
+              "_key": "7d7f870b3b2f",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "A striped banquette beside the restaurant window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                }
+              }
+            },
+            {
+              "_key": "0e042ddf7148",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Hotel Reynard restaurant dining room",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                }
+              }
+            },
+            {
+              "_key": "f409439d0497",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Plates to share at the restaurant",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                }
+              }
+            },
+            {
+              "_key": "122aed08b256",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Hotel Reynard restaurant dining room",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                }
+              }
+            },
+            {
+              "_key": "689f770e5baa",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "A striped banquette beside the restaurant window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                }
+              }
+            },
+            {
+              "_key": "02c3e71424a6",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Plates to share at the restaurant",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                }
+              }
+            },
+            {
+              "_key": "7b73cadcc835",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Hotel Reynard restaurant dining room",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                }
+              }
+            },
+            {
+              "_key": "7af355ae1313",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Plates to share at the restaurant",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                }
+              }
+            },
+            {
+              "_key": "961b253ccc3f",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "A striped banquette beside the restaurant window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                }
+              }
+            }
+          ],
+          "showGalleryHeader": false,
+          "showGalleryProgress": true,
+          "textAlign": "center"
+        },
+        {
+          "_key": "d6647b046143",
+          "_type": "openTableEmbedBlock",
+          "buttonLabel": "Reserve a table",
+          "textAlign": "center"
+        },
+        {
+          "_key": "197b3ca9bcf7",
+          "_type": "imageTextBlock",
+          "body": "Looking to treat someone special? ",
+          "callsToAction": [
+            {
+              "_key": "b8528ca6f5bf",
+              "_type": "button",
+              "href": "https://order.toasttab.com/egiftcards/restaurant-hotel-reynard",
+              "label": "Restaurant Gift Cards ",
+              "linkType": "external",
+              "openInNewTab": true
+            }
+          ],
+          "layout": "imageLeft",
+          "media": {
+            "_type": "sectionMedia",
+            "alt": "A striped banquette beside the restaurant window",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+              }
+            }
+          },
+          "textAlign": "center",
+          "title": "Gift Cards"
+        },
+        {
+          "_key": "270223949c2d",
+          "_type": "imageTextBlock",
+          "body": "The hotel is eight rooms above the restaurant. No two are quite the same, but each has a very comfortable king size bed, good linens, a generously sized bathroom, and a few well-chosen things to read, look at, and drink.",
+          "callsToAction": [
+            {
+              "_key": "ed68a6ef7dfa",
+              "_type": "button",
+              "label": "Book a stay",
+              "linkType": "special",
+              "openInNewTab": false,
+              "specialAction": "bookingWidget"
+            }
+          ],
+          "eyebrow": "Upstairs",
+          "layout": "imageTop",
+          "media": {
+            "_type": "sectionMedia",
+            "alt": "A guest room with a built-in banquette",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg"
+              }
+            }
+          },
+          "textAlign": "center",
+          "title": "A Little Hotel"
+        },
+        {
+          "_key": "f4e008b78cf3",
+          "_type": "galleryBlock",
+          "displayMode": "vertical",
+          "eyebrow": "Eight Rooms",
+          "images": [
+            {
+              "_key": "c7e8bd0351fc",
+              "_type": "galleryItem",
+              "fullWidth": true,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-98be854a105cea3b0f1148d75462d9fb4a264f14-3781x5672-jpg"
+                }
+              },
+              "alt": "The entrance to a guest room"
+            },
+            {
+              "_key": "0b45f11aa3b0",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-476aab8de0f4f9a7f2bed2df4215d965409ea97d-3871x5162-jpg"
+                }
+              },
+              "alt": "Bathroom vanity and mirror"
+            },
+            {
+              "_key": "5d8eb41400ea",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-8d34952522f97eee5b8fdeae948d29695548aab6-3986x5979-jpg"
+                }
+              },
+              "alt": "Tiled shower with daylight from the window"
+            },
+            {
+              "_key": "a61c4d30a478",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-e5c1adf050c26d5400b81f142b0f1052a8f8d45f-5823x3882-jpg"
+                }
+              },
+              "alt": "A guest room at Hotel Reynard"
+            },
+            {
+              "_key": "28b44b4f916e",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-b198d64891f06a5045bcbb8e274c6f5d031d1e10-3966x5950-jpg"
+                }
+              },
+              "alt": "Coat hooks in a guest room"
+            },
+            {
+              "_key": "a4a50a343be3",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-692c686b7fe212ecbc56463542ec39691614aa40-3781x5672-jpg"
+                }
+              },
+              "alt": "The bed and bedside light in a guest room"
+            },
+            {
+              "_key": "f3db3cfb445d",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "Sunlit seating beside a guest room window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-3893cff43f6c839be397a6206ef6294a96c0736c-5923x3949-jpg"
+                }
+              }
+            },
+            {
+              "_key": "63d787e99175",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "A chair beside the guest room window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg"
+                }
+              }
+            },
+            {
+              "_key": "fbe30269fbdd",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "alt": "A guest room with a built-in banquette",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg"
+                }
+              }
+            }
+          ],
+          "showGalleryHeader": true,
+          "showGalleryProgress": true,
+          "textAlign": "center",
+          "title": "The rooms"
+        },
+        {
+          "_key": "98fcef9243ad",
+          "_type": "bookingEmbedBlock",
+          "bookingButton": {
+            "_type": "bookingButton",
+            "label": "Book a Room"
+          },
+          "textAlign": "center"
+        },
+        {
+          "_key": "099e4859c9c4",
+          "_type": "faqBlock",
+          "questions": [
+            {
+              "_key": "4e2679c3df34",
+              "_type": "faqItem",
+              "answer": [
+                {
+                  "_key": "372cbf5e1b3c",
+                  "_type": "block",
+                  "children": [
+                    {
+                      "_key": "78d32616619f",
+                      "_type": "span",
+                      "marks": [],
+                      "text": "Check-in is at 4pm.\nCheck-out is at noon."
+                    }
+                  ],
+                  "markDefs": [],
+                  "style": "normal"
+                }
+              ],
+              "question": "What time is check-in? Check-out?"
+            }
+          ],
+          "textAlign": "center",
+          "title": "Frequently asked questions"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "noIndex": false
+      },
+      "title": "Hotel Reynard"
+    },
+    {
+      "_type": "homeSettings",
+      "_id": "homeSettings",
+      "homePage": {
+        "_type": "reference",
+        "_ref": "homePage"
+      }
+    },
+    {
+      "_id": "page-demo-around-the-table",
+      "_type": "page",
+      "hero": {
+        "_type": "heroBlock",
+        "enableContent": false,
+        "media": {
+          "_type": "sectionMedia",
+          "alt": "The welcoming restaurant dining room at Hotel Reynard",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+            }
+          }
+        },
+        "mobileMedia": {
+          "_type": "sectionImage",
+          "alt": "The welcoming restaurant dining room at Hotel Reynard",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+          }
+        }
+      },
+      "pageIntro": [
+        {
+          "_key": "editorial-90",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "editorial-91",
+              "_type": "span",
+              "marks": [],
+              "text": "A long lunch, a dinner that runs late, a reason to get everyone together. There is a place for it at the restaurant inside Hotel Reynard."
+            }
+          ],
+          "markDefs": [],
+          "style": "intro"
+        }
+      ],
+      "section": "root",
+      "sections": [
+        {
+          "_key": "editorial-54",
+          "_type": "layoutRow",
+          "anchor": "welcome",
+          "columns": [
+            {
+              "_key": "editorial-50",
+              "_type": "layoutColumn",
+              "cmsName": "Welcome to the restaurant",
+              "content": [
+                {
+                  "_key": "editorial-49",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-45",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-46",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Some meals are the main event. Others begin with “one quick drink” and become the best part of the day. Our restaurant is a place for both."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    },
+                    {
+                      "_key": "editorial-47",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-48",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Meet a friend, bring the family, or make a night of it with a room upstairs. We will leave you to the important part: enjoying the people at your table."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "Good food. Better company.",
+                  "textAlign": "left",
+                  "title": "Come for a meal. Stay for the conversation."
+                }
+              ],
+              "verticalAlign": "center"
+            },
+            {
+              "_key": "editorial-53",
+              "_type": "layoutColumn",
+              "cmsName": "A table for two",
+              "content": [
+                {
+                  "_key": "editorial-52",
+                  "_type": "imageBlock",
+                  "artwork": [
+                    {
+                      "_key": "editorial-51",
+                      "_type": "sectionArtwork",
+                      "cmsName": "A floral sticker beside the banquette",
+                      "desktop": {
+                        "_type": "sectionArtworkPlacement",
+                        "offsetX": 24,
+                        "offsetY": 24,
+                        "rotation": -12,
+                        "width": 30
+                      },
+                      "layer": "foreground",
+                      "mobile": {
+                        "_type": "sectionArtworkPlacement",
+                        "image": {
+                          "_type": "image",
+                          "asset": {
+                            "_type": "reference",
+                            "_ref": "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png"
+                          }
+                        },
+                        "offsetX": -8,
+                        "offsetY": 12,
+                        "position": "bottomRight",
+                        "rotation": -8,
+                        "width": 30
+                      },
+                      "tablet": {
+                        "_type": "sectionArtworkPlacement",
+                        "offsetX": 18,
+                        "offsetY": 18,
+                        "rotation": -10,
+                        "width": 32
+                      }
+                    }
+                  ],
+                  "clipArtwork": false,
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "A striped restaurant banquette beside a tall window",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                      }
+                    }
+                  },
+                  "textAlign": "left"
+                }
+              ],
+              "verticalAlign": "center"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid075",
+          "layout": "66-33"
+        },
+        {
+          "_key": "editorial-61",
+          "_type": "layoutRow",
+          "anchor": "menus",
+          "columns": [
+            {
+              "_key": "editorial-57",
+              "_type": "layoutColumn",
+              "cmsName": "Lunch",
+              "content": [
+                {
+                  "_key": "editorial-56-image",
+                  "_type": "imageBlock",
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "Small plates and a sharing board on a restaurant table",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                      }
+                    }
+                  }
+                },
+                {
+                  "_key": "editorial-56",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-56-body",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-56-span",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "A catch-up that deserves more than a coffee. Something good to share, something cold to drink, and an afternoon with a little breathing room."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    },
+                    {
+                      "_key": "editorial-56-links",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-56-label-0",
+                          "_type": "span",
+                          "marks": [
+                            "editorial-56-link-0"
+                          ],
+                          "text": "See the lunch menu"
+                        }
+                      ],
+                      "markDefs": [
+                        {
+                          "_key": "editorial-56-link-0",
+                          "_type": "link",
+                          "linkType": "internal",
+                          "reference": {
+                            "_type": "reference",
+                            "_ref": "menu-lunch"
+                          }
+                        }
+                      ],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "The afternoon edition",
+                  "spacing": {
+                    "_type": "sectionSpacing",
+                    "base": {
+                      "right": "grid05"
+                    }
+                  },
+                  "textAlign": "right",
+                  "title": "Lunch without a hurry."
+                }
+              ],
+              "verticalAlign": "top"
+            },
+            {
+              "_key": "editorial-60",
+              "_type": "layoutColumn",
+              "cmsName": "Dinner",
+              "content": [
+                {
+                  "_key": "editorial-59-image",
+                  "_type": "imageBlock",
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "Hotel Reynard restaurant dining room",
+                    "autoplay": true,
+                    "loop": true,
+                    "video": {
+                      "_type": "file",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "file-7838acfd320ce4bb303be274e068dced7041f801-mp4"
+                      }
+                    },
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                      }
+                    }
+                  }
+                },
+                {
+                  "_key": "editorial-59",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-59-body",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-59-span",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Start with a drink and see where the evening goes. Explore the dinner menu, pick a few favorites, and let another story find its way around the table."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    },
+                    {
+                      "_key": "editorial-59-links",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-59-label-0",
+                          "_type": "span",
+                          "marks": [
+                            "editorial-59-link-0"
+                          ],
+                          "text": "See the dinner menu"
+                        }
+                      ],
+                      "markDefs": [
+                        {
+                          "_key": "editorial-59-link-0",
+                          "_type": "link",
+                          "linkType": "internal",
+                          "reference": {
+                            "_type": "reference",
+                            "_ref": "menu-dinner"
+                          }
+                        }
+                      ],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "An evening well spent",
+                  "spacing": {
+                    "_type": "sectionSpacing",
+                    "base": {
+                      "left": "grid05",
+                      "top": "grid0"
+                    },
+                    "desktop": {
+                      "right": "grid15",
+                      "top": "grid075"
+                    },
+                    "tablet": {
+                      "top": "grid075"
+                    }
+                  },
+                  "textAlign": "left",
+                  "title": "Stay for supper."
+                }
+              ],
+              "verticalAlign": "top"
+            }
+          ],
+          "contentWidth": "full",
+          "gap": "grid075",
+          "layout": "50-50"
+        },
+        {
+          "_key": "editorial-64",
+          "_type": "richTextBlock",
+          "content": [
+            {
+              "_key": "editorial-62",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "editorial-63",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "A birthday. A reunion. A long-overdue dinner with friends. You do not need a grand reason to gather the people you love around a table."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "contentWidth": "narrow",
+          "eyebrow": "An open invitation",
+          "textAlign": "center",
+          "title": "The occasion can be as simple as getting together."
+        },
+        {
+          "_key": "editorial-72",
+          "_type": "layoutRow",
+          "anchor": "gatherings",
+          "columns": [
+            {
+              "_key": "editorial-67",
+              "_type": "layoutColumn",
+              "cmsName": "A room for the night",
+              "content": [
+                {
+                  "_key": "editorial-66",
+                  "_type": "imageBlock",
+                  "artwork": [
+                    {
+                      "_key": "editorial-65",
+                      "_type": "sectionArtwork",
+                      "cmsName": "Flowers behind the guest-room photo",
+                      "desktop": {
+                        "_type": "sectionArtworkPlacement",
+                        "rotation": -20,
+                        "width": 45
+                      },
+                      "layer": "background",
+                      "mobile": {
+                        "_type": "sectionArtworkPlacement",
+                        "image": {
+                          "_type": "image",
+                          "asset": {
+                            "_type": "reference",
+                            "_ref": "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png"
+                          }
+                        },
+                        "offsetX": 0,
+                        "offsetY": 0,
+                        "position": "bottomLeft",
+                        "rotation": -15,
+                        "width": 32
+                      },
+                      "tablet": {
+                        "_type": "sectionArtworkPlacement",
+                        "width": 40
+                      }
+                    }
+                  ],
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "A cozy guest-room sitting area with an orange sofa",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-5150933cf47d31f5cfa6d2007912a3c58d8ec3d1-5953x3969-jpg"
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "_type": "sectionSpacing",
+                    "base": {
+                      "bottom": "grid025",
+                      "left": "grid025"
+                    }
+                  },
+                  "textAlign": "left"
+                }
+              ],
+              "verticalAlign": "center"
+            },
+            {
+              "_key": "editorial-71",
+              "_type": "layoutColumn",
+              "cmsName": "Stay together",
+              "content": [
+                {
+                  "_key": "editorial-70",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-70-body",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-70-span",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Turn a shared meal into a shared weekend. Bring your group together for dinner, then give everyone a place to settle in upstairs. Tell us what you have in mind and we can start the conversation."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    },
+                    {
+                      "_key": "editorial-70-links",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-70-label-0",
+                          "_type": "span",
+                          "marks": [
+                            "editorial-70-link-0"
+                          ],
+                          "text": "Talk to us about a group stay"
+                        },
+                        {
+                          "_key": "editorial-70-separator-1",
+                          "_type": "span",
+                          "marks": [],
+                          "text": " · "
+                        },
+                        {
+                          "_key": "editorial-70-label-1",
+                          "_type": "span",
+                          "marks": [
+                            "editorial-70-link-1"
+                          ],
+                          "text": "Explore the rooms"
+                        }
+                      ],
+                      "markDefs": [
+                        {
+                          "_key": "editorial-70-link-0",
+                          "_type": "link",
+                          "href": "tel:5037555302",
+                          "linkType": "external"
+                        },
+                        {
+                          "_key": "editorial-70-link-1",
+                          "_type": "link",
+                          "linkType": "internal",
+                          "reference": {
+                            "_type": "reference",
+                            "_ref": "page-demo-stay-and-dine"
+                          }
+                        }
+                      ],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "Gather here. Stay here.",
+                  "textAlign": "left",
+                  "title": "Make room for everyone."
+                }
+              ],
+              "verticalAlign": "center"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid075",
+          "layout": "33-66"
+        },
+        {
+          "_key": "editorial-77",
+          "_type": "layoutRow",
+          "anchor": "reservations",
+          "columns": [
+            {
+              "_key": "editorial-74",
+              "_type": "layoutColumn",
+              "cmsName": "Reserve a table",
+              "content": [
+                {
+                  "_key": "editorial-73",
+                  "_type": "openTableEmbedBlock",
+                  "body": "Choose your date, gather your people, and make a plan for a meal together.",
+                  "buttonLabel": "Reserve a table",
+                  "eyebrow": "Eat here",
+                  "openTableDisplay": "button",
+                  "textAlign": "left",
+                  "title": "We will save you a seat."
+                }
+              ],
+              "verticalAlign": "top"
+            },
+            {
+              "_key": "editorial-76",
+              "_type": "layoutColumn",
+              "cmsName": "Stay upstairs",
+              "content": [
+                {
+                  "_key": "editorial-75",
+                  "_type": "bookingEmbedBlock",
+                  "body": "A room upstairs makes it easy to keep the evening unhurried. Book a stay to go with your table.",
+                  "bookingButton": {
+                    "_type": "bookingButton",
+                    "label": "Find your room"
+                  },
+                  "eyebrow": "Sleep here",
+                  "textAlign": "left",
+                  "title": "Let dinner become a getaway."
+                }
+              ],
+              "verticalAlign": "top"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid075",
+          "layout": "50-50"
+        },
+        {
+          "_key": "editorial-87",
+          "_type": "faqBlock",
+          "contentWidth": "narrow",
+          "questions": [
+            {
+              "_key": "editorial-78",
+              "_type": "faqItem",
+              "answer": [
+                {
+                  "_key": "editorial-79",
+                  "_type": "block",
+                  "children": [
+                    {
+                      "_key": "editorial-80",
+                      "_type": "span",
+                      "marks": [],
+                      "text": "Of course. You do not need to be staying at the hotel to enjoy the restaurant. Make a table reservation and come on in."
+                    }
+                  ],
+                  "markDefs": [],
+                  "style": "normal"
+                }
+              ],
+              "question": "Can I come just for a meal?"
+            },
+            {
+              "_key": "editorial-81",
+              "_type": "faqItem",
+              "answer": [
+                {
+                  "_key": "editorial-82",
+                  "_type": "block",
+                  "children": [
+                    {
+                      "_key": "editorial-83",
+                      "_type": "span",
+                      "marks": [],
+                      "text": "Rooms and tables are booked separately. Reserve your room and your restaurant table so both parts of your visit are planned."
+                    }
+                  ],
+                  "markDefs": [],
+                  "style": "normal"
+                }
+              ],
+              "question": "Does booking a room also reserve a table?"
+            },
+            {
+              "_key": "editorial-84",
+              "_type": "faqItem",
+              "answer": [
+                {
+                  "_key": "editorial-85",
+                  "_type": "block",
+                  "children": [
+                    {
+                      "_key": "editorial-86",
+                      "_type": "span",
+                      "marks": [],
+                      "text": "Use the lunch and dinner links above to explore the current menus before your visit."
+                    }
+                  ],
+                  "markDefs": [],
+                  "style": "normal"
+                }
+              ],
+              "question": "Where can I find the menus?"
+            }
+          ],
+          "textAlign": "left",
+          "title": "Before you join us"
+        },
+        {
+          "_key": "editorial-89",
+          "_type": "imageBlock",
+          "anchor": "see-you-at-reynard",
+          "artwork": [
+            {
+              "_key": "4c507306c962",
+              "_type": "sectionArtwork",
+              "layer": "background",
+              "mobile": {
+                "_type": "sectionArtworkPlacement",
+                "image": {
+                  "_type": "image",
+                  "asset": {
+                    "_type": "reference",
+                    "_ref": "image-0a841a645c48605b14464e25c67cab321405aeff-939x700-png"
+                  }
+                },
+                "offsetX": 0,
+                "offsetY": -40,
+                "position": "centerRight",
+                "rotation": 0,
+                "width": 33
+              }
+            }
+          ],
+          "blockAlign": "left",
+          "clipArtwork": false,
+          "contentWidth": "narrow",
+          "hidden": false,
+          "imageWidth": "wide",
+          "media": {
+            "_type": "sectionMedia",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-3bf1675fc16f969bfde916a7bd7c2afa3e49dadb-1307x417-png"
+              }
+            }
+          },
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {
+              "left": "grid025",
+              "right": "grid025",
+              "top": "grid0"
+            }
+          },
+          "textAlign": "center"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "metaDescription": "A long lunch, a dinner that runs late, a reason to get everyone together. There is a place for it at the restaurant inside Hotel Reynard.",
+        "metaTitle": "Around the table | Hotel Reynard",
+        "noIndex": true
+      },
+      "slug": {
+        "_type": "slug",
+        "current": "demo-around-the-table"
+      },
+      "title": "Around the table"
+    },
+    {
+      "_id": "page-demo-stay-and-dine",
+      "_type": "page",
+      "hero": {
+        "_type": "heroBlock",
+        "enableContent": false,
+        "media": {
+          "_type": "sectionMedia",
+          "alt": "A Hotel Reynard guest room with an olive bedspread, warm wood and a red ceiling",
+          "image": {
+            "_type": "image",
+            "asset": {
+              "_type": "reference",
+              "_ref": "image-e5c1adf050c26d5400b81f142b0f1052a8f8d45f-5823x3882-jpg"
+            }
+          }
+        },
+        "mobileMedia": {
+          "_type": "sectionImage",
+          "alt": "A Hotel Reynard guest room with an olive bedspread, warm wood and a red ceiling",
+          "asset": {
+            "_type": "reference",
+            "_ref": "image-692c686b7fe212ecbc56463542ec39691614aa40-3781x5672-jpg"
+          }
+        }
+      },
+      "pageIntro": [
+        {
+          "_key": "editorial-43",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "editorial-44",
+              "_type": "span",
+              "marks": [],
+              "text": "A room to settle into. A restaurant to wander down to. A little time with nowhere else to be. Make yourself at home at Hotel Reynard."
+            }
+          ],
+          "markDefs": [],
+          "style": "intro"
+        }
+      ],
+      "section": "root",
+      "sections": [
+        {
+          "_key": "editorial-10",
+          "_type": "layoutRow",
+          "anchor": "settle-in",
+          "columns": [
+            {
+              "_key": "editorial-3",
+              "_type": "layoutColumn",
+              "cmsName": "A quiet corner",
+              "content": [
+                {
+                  "_key": "editorial-2",
+                  "_type": "imageBlock",
+                  "artwork": [
+                    {
+                      "_key": "editorial-1",
+                      "_type": "sectionArtwork",
+                      "cmsName": "Flowers over the photograph",
+                      "desktop": {
+                        "_type": "sectionArtworkPlacement",
+                        "offsetX": 24,
+                        "offsetY": 24,
+                        "rotation": -12,
+                        "width": 30
+                      },
+                      "layer": "foreground",
+                      "mobile": {
+                        "_type": "sectionArtworkPlacement",
+                        "image": {
+                          "_type": "image",
+                          "asset": {
+                            "_type": "reference",
+                            "_ref": "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png"
+                          }
+                        },
+                        "offsetX": -8,
+                        "offsetY": 12,
+                        "position": "bottomRight",
+                        "rotation": -8,
+                        "width": 30
+                      },
+                      "tablet": {
+                        "_type": "sectionArtworkPlacement",
+                        "offsetX": 18,
+                        "offsetY": 18,
+                        "rotation": -10,
+                        "width": 32
+                      }
+                    }
+                  ],
+                  "clipArtwork": false,
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "A sunlit armchair beside a guest-room window",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-91db6fd4145f192c4d0db2c94502bdde3d40d0f8-3905x5857-jpg"
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "_type": "sectionSpacing",
+                    "base": {
+                      "left": "grid075"
+                    },
+                    "desktop": {
+                      "left": "grid0"
+                    },
+                    "tablet": {}
+                  },
+                  "textAlign": "left"
+                }
+              ],
+              "verticalAlign": "center"
+            },
+            {
+              "_key": "editorial-9",
+              "_type": "layoutColumn",
+              "cmsName": "The invitation",
+              "content": [
+                {
+                  "_key": "editorial-8",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-4",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-5",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Put down your bags, find your favorite corner, and let the weekend find its own rhythm. Warm colors, thoughtful details, and a room that feels like yours for a while."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    },
+                    {
+                      "_key": "editorial-6",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-7",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Start with a wander. Come back for a drink. Let dinner turn into a long conversation, with your room just upstairs."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "Check in. Settle in.",
+                  "textAlign": "left",
+                  "title": "Less on the agenda. More to remember."
+                }
+              ],
+              "verticalAlign": "center"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid075",
+          "layout": "33-66",
+          "reverseOnMobile": true,
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {},
+            "desktop": {
+              "bottom": "grid0"
+            }
+          }
+        },
+        {
+          "_key": "editorial-13",
+          "_type": "richTextBlock",
+          "content": [
+            {
+              "_key": "editorial-11",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "editorial-12",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "There is room here for a little of everything: a book you have been meaning to finish, a walk with no particular destination, and a table worth lingering over. Pick a few favorites. Leave the rest open."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "contentWidth": "narrow",
+          "eyebrow": "Your time, your pace",
+          "textAlign": "center",
+          "title": "The best plan is a loose one."
+        },
+        {
+          "_key": "editorial-26",
+          "_type": "layoutRow",
+          "anchor": "your-weekend",
+          "columns": [
+            {
+              "_key": "editorial-17",
+              "_type": "layoutColumn",
+              "cmsName": "01 · Arrive",
+              "content": [
+                {
+                  "_key": "editorial-16",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-14",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-15",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Unpack a little. Get comfortable. Trade the journey for a quiet moment in your room."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "01 / Arrive",
+                  "textAlign": "left",
+                  "title": "Make yourself at home."
+                }
+              ],
+              "verticalAlign": "top"
+            },
+            {
+              "_key": "editorial-21",
+              "_type": "layoutColumn",
+              "cmsName": "02 · Explore",
+              "content": [
+                {
+                  "_key": "editorial-20",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-18",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-19",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Head out for a walk, find something unexpected, and take the long way back. The afternoon is yours."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "02 / Explore",
+                  "textAlign": "left",
+                  "title": "Follow your curiosity."
+                }
+              ],
+              "verticalAlign": "top"
+            },
+            {
+              "_key": "editorial-25",
+              "_type": "layoutColumn",
+              "cmsName": "03 · Gather",
+              "content": [
+                {
+                  "_key": "editorial-24",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-22",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-23",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Meet downstairs, order something to share, and settle into the good part of the evening."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "03 / Gather",
+                  "textAlign": "left",
+                  "title": "Save room for dinner."
+                }
+              ],
+              "verticalAlign": "top"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid05",
+          "layout": "thirds"
+        },
+        {
+          "_key": "editorial-28",
+          "_type": "imageBlock",
+          "anchor": "downstairs",
+          "artwork": [
+            {
+              "_key": "editorial-27",
+              "_type": "sectionArtwork",
+              "cmsName": "Flowers tucked into the dining-room corner",
+              "desktop": {
+                "_type": "sectionArtworkPlacement",
+                "offsetX": -32,
+                "offsetY": 38,
+                "width": 15
+              },
+              "layer": "foreground",
+              "mobile": {
+                "_type": "sectionArtworkPlacement",
+                "image": {
+                  "_type": "image",
+                  "asset": {
+                    "_type": "reference",
+                    "_ref": "image-67062bd64955dcf88e9155065d4622f7effb5f88-1122x948-png"
+                  }
+                },
+                "offsetX": -18,
+                "offsetY": 20,
+                "position": "bottomLeft",
+                "rotation": 14,
+                "width": 28
+              },
+              "tablet": {
+                "_type": "sectionArtworkPlacement",
+                "offsetX": -28,
+                "offsetY": 30,
+                "width": 20
+              }
+            }
+          ],
+          "blockAlign": "center",
+          "clipArtwork": false,
+          "contentWidth": "bleed",
+          "imageWidth": "full",
+          "media": {
+            "_type": "sectionMedia",
+            "alt": "The restaurant dining room at Hotel Reynard, with wood tables and tall windows",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+              }
+            }
+          },
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {
+              "bottom": "grid0"
+            }
+          },
+          "textAlign": "left"
+        },
+        {
+          "_key": "cb849c394aae",
+          "_type": "imageTextBlock",
+          "artwork": [
+            {
+              "_key": "8a976fdae872",
+              "_type": "sectionArtwork",
+              "layer": "background",
+              "mobile": {
+                "_type": "sectionArtworkPlacement",
+                "hidden": true,
+                "image": {
+                  "_type": "image",
+                  "asset": {
+                    "_type": "reference",
+                    "_ref": "image-0a841a645c48605b14464e25c67cab321405aeff-939x700-png"
+                  }
+                },
+                "offsetX": 30,
+                "offsetY": 50,
+                "position": "topRight",
+                "width": 35
+              }
+            }
+          ],
+          "body": "Come hungry, bring your favorite person, and make an evening of it. Staying upstairs means you can leave the journey home out of the conversation.",
+          "clipArtwork": false,
+          "contentWidth": "document",
+          "hidden": false,
+          "layout": "imageLeft",
+          "media": {
+            "_type": "sectionMedia",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+              },
+              "crop": {
+                "_type": "sanity.imageCrop",
+                "bottom": 0.14681765524257692,
+                "left": 0,
+                "right": 0,
+                "top": 0.10338345864661655
+              },
+              "hotspot": {
+                "_type": "sanity.imageHotspot",
+                "height": 0.7497988861108065,
+                "width": 1,
+                "x": 0.5,
+                "y": 0.4782829017020198
+              }
+            },
+            "alt": "Plates to share at the restaurant"
+          },
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {}
+          },
+          "textAlign": "left",
+          "title": "Dinner is served",
+          "verticalAlign": "bottom"
+        },
+        {
+          "_key": "3b4c6cd07cdf",
+          "_type": "layoutRow",
+          "clipArtwork": true,
+          "columns": [
+            {
+              "_key": "51ede9c9361f",
+              "_type": "layoutColumn",
+              "content": [
+                {
+                  "_key": "7f6b772a67b1",
+                  "_type": "imageBlock",
+                  "clipArtwork": true,
+                  "hidden": false,
+                  "media": {
+                    "_type": "sectionMedia",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-9624127d3db878cb4a8f1363afcca37c841a4c28-647x775-png"
+                      }
+                    }
+                  },
+                  "textAlign": "center"
+                },
+                {
+                  "_key": "c3db622f5d5f",
+                  "_type": "quoteBlock",
+                  "attribution": "confused",
+                  "clipArtwork": true,
+                  "hidden": false,
+                  "quote": "what is this quote in a grid?",
+                  "textAlign": "center"
+                }
+              ],
+              "verticalAlign": "bottom"
+            },
+            {
+              "_key": "8fba9d9eec8b",
+              "_type": "layoutColumn",
+              "content": [
+                {
+                  "_key": "2d01ce0e1ce3",
+                  "_type": "openTableEmbedBlock",
+                  "buttonLabel": "Reserve a table",
+                  "clipArtwork": true,
+                  "hidden": false,
+                  "openTableDisplay": "widget",
+                  "textAlign": "center"
+                }
+              ],
+              "verticalAlign": "center"
+            },
+            {
+              "_key": "112685e4f000",
+              "_type": "layoutColumn",
+              "content": [
+                {
+                  "_key": "76c6000e7021",
+                  "_type": "imageBlock",
+                  "clipArtwork": true,
+                  "hidden": false,
+                  "media": {
+                    "_type": "sectionMedia",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-8d18e227b818d2a07dc5d02ef325e862df5b7322-626x950-png"
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "_type": "sectionSpacing",
+                    "base": {
+                      "left": "grid0",
+                      "right": "grid0"
+                    }
+                  },
+                  "textAlign": "center"
+                },
+                {
+                  "_key": "619fd120e6b4",
+                  "_type": "quoteBlock",
+                  "attribution": "confused",
+                  "clipArtwork": true,
+                  "hidden": false,
+                  "quote": "what is this quote in a grid?",
+                  "textAlign": "center"
+                }
+              ],
+              "verticalAlign": "bottom"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid075",
+          "hidden": false,
+          "layout": "thirds",
+          "reverseOnMobile": false
+        },
+        {
+          "_key": "96260a3cc36c",
+          "_type": "galleryBlock",
+          "blockAlign": "left",
+          "clipArtwork": true,
+          "contentWidth": "document",
+          "displayMode": "grid",
+          "hidden": false,
+          "images": [
+            {
+              "_key": "4093e62f3b74",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "size": "big",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-dd8b6e8328bcac0ae4928aad9d702d0d858fc8fd-3531x2160-jpg"
+                }
+              },
+              "alt": "Hotel Reynard restaurant dining room"
+            },
+            {
+              "_key": "4daff962281c",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "size": "big",
+              "alt": "A striped banquette beside the restaurant window",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                }
+              }
+            },
+            {
+              "_key": "cd4c6f1370d9",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "size": "big",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-09e82434d0cf941ff6a7ba6e985f5eb6d18b26fa-2160x3238-jpg"
+                }
+              },
+              "alt": "A striped banquette beside the restaurant window"
+            },
+            {
+              "_key": "b34dcb8f9cf4",
+              "_type": "galleryItem",
+              "fullWidth": false,
+              "layout": "center",
+              "size": "big",
+              "alt": "Plates to share at the restaurant",
+              "image": {
+                "_type": "image",
+                "asset": {
+                  "_type": "reference",
+                  "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                }
+              }
+            }
+          ],
+          "showGalleryHeader": false,
+          "showGalleryProgress": true,
+          "textAlign": "center"
+        },
+        {
+          "_key": "editorial-35",
+          "_type": "layoutRow",
+          "artwork": [
+            {
+              "_key": "63d55eb7109d",
+              "_type": "sectionArtwork",
+              "desktop": {
+                "_type": "sectionArtworkPlacement",
+                "hidden": false
+              },
+              "layer": "background",
+              "mobile": {
+                "_type": "sectionArtworkPlacement",
+                "hidden": true
+              },
+              "tablet": {
+                "_type": "sectionArtworkPlacement",
+                "image": {
+                  "_type": "image",
+                  "asset": {
+                    "_type": "reference",
+                    "_ref": "image-faba5fbfe31f1e16919f890f3f31f38d19ec565d-699x637-png"
+                  }
+                },
+                "offsetX": -80,
+                "offsetY": 20,
+                "position": "topLeft",
+                "width": 28
+              }
+            }
+          ],
+          "clipArtwork": false,
+          "columns": [
+            {
+              "_key": "editorial-32",
+              "_type": "layoutColumn",
+              "cmsName": "Dinner downstairs",
+              "content": [
+                {
+                  "_key": "editorial-31",
+                  "_type": "richTextBlock",
+                  "content": [
+                    {
+                      "_key": "editorial-31-body",
+                      "_type": "block",
+                      "children": [
+                        {
+                          "_key": "editorial-31-span",
+                          "_type": "span",
+                          "marks": [],
+                          "text": "Come hungry, bring your favorite person, and make an evening of it. Staying upstairs means you can leave the journey home out of the conversation."
+                        }
+                      ],
+                      "markDefs": [],
+                      "style": "normal"
+                    }
+                  ],
+                  "eyebrow": "From your room to your table",
+                  "textAlign": "left",
+                  "title": "Dinner is already downstairs."
+                }
+              ],
+              "verticalAlign": "bottom"
+            },
+            {
+              "_key": "editorial-34",
+              "_type": "layoutColumn",
+              "cmsName": "Something to share",
+              "content": [
+                {
+                  "_key": "editorial-33",
+                  "_type": "imageBlock",
+                  "media": {
+                    "_type": "sectionMedia",
+                    "alt": "A spread of plates ready to share at the restaurant",
+                    "image": {
+                      "_type": "image",
+                      "asset": {
+                        "_type": "reference",
+                        "_ref": "image-404bc0cf9d91f21c3d77ff8a89347e7630d35a9d-3024x4032-jpg"
+                      },
+                      "crop": {
+                        "_type": "sanity.imageCrop",
+                        "bottom": 0.15450027995520715,
+                        "left": 0,
+                        "right": 0,
+                        "top": 0.09558470644696848
+                      },
+                      "hotspot": {
+                        "_type": "sanity.imageHotspot",
+                        "height": 0.40379539273716203,
+                        "width": 0.5105449794699513,
+                        "x": 0.5070988641817309,
+                        "y": 0.47087965925451947
+                      }
+                    }
+                  },
+                  "textAlign": "left"
+                }
+              ],
+              "verticalAlign": "center"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid025",
+          "layout": "50-50",
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {},
+            "desktop": {}
+          }
+        },
+        {
+          "_key": "editorial-40",
+          "_type": "layoutRow",
+          "anchor": "plan-your-stay",
+          "columns": [
+            {
+              "_key": "editorial-37",
+              "_type": "layoutColumn",
+              "cmsName": "Book a room",
+              "content": [
+                {
+                  "_key": "editorial-36",
+                  "_type": "bookingEmbedBlock",
+                  "body": "Choose a room for your next little escape. Bring a book, good company, or just yourself.",
+                  "bookingButton": {
+                    "_type": "bookingButton",
+                    "label": "Find your room"
+                  },
+                  "eyebrow": "Sleep here",
+                  "textAlign": "center",
+                  "title": "Make a weekend of it."
+                }
+              ],
+              "verticalAlign": "top"
+            },
+            {
+              "_key": "editorial-39",
+              "_type": "layoutColumn",
+              "cmsName": "Book a table",
+              "content": [
+                {
+                  "_key": "editorial-38",
+                  "_type": "openTableEmbedBlock",
+                  "body": "Plan dinner alongside your stay. Rooms and restaurant tables are reserved separately, so choose a time that suits your evening.",
+                  "buttonLabel": "Reserve a table",
+                  "eyebrow": "Eat here",
+                  "openTableDisplay": "button",
+                  "textAlign": "center",
+                  "title": "Pull up a chair."
+                }
+              ],
+              "verticalAlign": "top"
+            }
+          ],
+          "contentWidth": "document",
+          "gap": "grid125",
+          "layout": "50-50"
+        },
+        {
+          "_key": "81c209454244",
+          "_type": "imageBlock",
+          "artwork": [
+            {
+              "_key": "4c507306c962",
+              "_type": "sectionArtwork",
+              "layer": "background",
+              "mobile": {
+                "_type": "sectionArtworkPlacement",
+                "image": {
+                  "_type": "image",
+                  "asset": {
+                    "_type": "reference",
+                    "_ref": "image-0a841a645c48605b14464e25c67cab321405aeff-939x700-png"
+                  }
+                },
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "centerRight",
+                "rotation": 0,
+                "width": 33
+              }
+            }
+          ],
+          "blockAlign": "left",
+          "clipArtwork": false,
+          "contentWidth": "narrow",
+          "hidden": false,
+          "imageWidth": "wide",
+          "media": {
+            "_type": "sectionMedia",
+            "image": {
+              "_type": "image",
+              "asset": {
+                "_type": "reference",
+                "_ref": "image-3bf1675fc16f969bfde916a7bd7c2afa3e49dadb-1307x417-png"
+              }
+            }
+          },
+          "spacing": {
+            "_type": "sectionSpacing",
+            "base": {
+              "right": "grid025"
+            }
+          },
+          "textAlign": "center"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "metaDescription": "A room to settle into. A restaurant to wander down to. A little time with nowhere else to be. Make yourself at home at Hotel Reynard.",
+        "metaTitle": "A weekend, unhurried | Hotel Reynard",
+        "noIndex": true
+      },
+      "slug": {
+        "_type": "slug",
+        "current": "demo-stay-and-dine"
+      },
+      "title": "A weekend, unhurried"
+    }
+  ]
+}
